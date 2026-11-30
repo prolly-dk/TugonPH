@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "code": "en",
+    "name": "English"
+  },
+
+  "common": {
+    "brand": "Tugon",
+    "tagline": "Barangay Manuyo Tres Online Service Desk",
+    "logoLabel": "Tugon home",
+    "nav": {
+      "label": "Main",
+      "services": "Services",
+      "news": "News",
+      "documents": "Documents",
+      "report": "Report"
+    },
+    "account": {
+      "signUp": "Sign-Up",
+      "logIn": "Log-In",
+      "menu": "Account",
+      "switchAccount": "Switch Account",
+      "logOut": "Log Out"
+    },
+    "tools": {
+      "aiAssistant": "AI assistant",
+      "language": "Language"
+    },
+    "errors": {
+      "serverDown": "Cannot reach the server. Please try again later",
+      "generic": "Something went wrong. Please try again"
+    },
+    "social": {
+      "google": "Continue with Google",
+      "facebook": "Continue with Facebook",
+      "or": "or"
+    },
+    "footer": {
+      "logoAlt": "Tugon – Barangay Manuyo Tres Online Service Desk",
+      "aboutUs": "About Us",
+      "contactUs": "Contact Us",
+      "documentRequest": "Document Request",
+      "services": "Services",
+      "reportIssues": "Report Issues",
+      "news": "News",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "email": "tugon@gov.ph",
+      "phone": "+6395-3579-5425"
+    }
+  },
+
+  "services": {
+    "latestNews": {
+      "title": "Latest News",
+      "body": "Tugon delivers up-to-date news regarding what is currently happening in the barangay"
+    },
+    "documentRequest": {
+      "title": "Document Request",
+      "body": "Tugon provides a system to request various documents from the respective barangay"
+    },
+    "reportIssues": {
+      "title": "Report Issues",
+      "body": "Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has reached the admins or solved"
+    }
+  },
+
+  "landing": {
+    "pageTitle": "TugonPH – Barangay Online Service Desk",
+    "hero": {
+      "titleLine1": "Barangay Services",
+      "titleLine2": "At the Convenience of your Own Home",
+      "text1": "Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!",
+      "text2": "No need to wait for long queues and deal with the hassle of commuting",
+      "signUp": "Sign-Up"
+    },
+    "services": {
+      "title": "Services Offered",
+      "intro": "Tugon provides several services that a barangay hall can offer, but this time it’s fully digital!"
+    },
+    "why": {
+      "title": "Why Tugon?",
+      "digital": {
+        "title": "Digital",
+        "body": "Tugon brings the services of the barangay hall online, from requesting documents to reporting issues, without the paperwork and the long queues"
+      },
+      "easySetup": {
+        "title": "Easy to set up",
+        "body": "Creating an account only takes 3 steps. Choose your respective barangay, sign up using your registered Barangay ID and you are ready to go"
+      },
+      "liveUpdates": {
+        "title": "Live updates",
+        "body": "Tugon keeps you updated on your requests and reports, so you always know whether they have reached the admins or are already solved"
+      },
+      "anytime": {
+        "title": "Accessible anytime",
+        "body": "Tugon is available any time of the day on your phone or computer, so you can reach your barangay from the convenience of your own home"
+      }
+    },
+    "signup": {
+      "heading": "Quickly Access Your Account",
+      "stepsTitle": "3 Step Account Creation!",
+      "step1": "Choose your respective Barangay",
+      "step1Alt": "Step 1",
+      "step2": "Sign-Up using your Registered Barangay ID",
+      "step2Alt": "Step 2",
+      "step3": "And enjoy your seamless Barangay Service!",
+      "step3Alt": "Step 3",
+      "button": "Sign-Up"
+    },
+    "privacy": {
+      "title": "Ensures Data Privacy",
+      "body": "Tugon makes sure that sensitive and personal data and documents will stay safe and secured within our system"
+    }
+  },
+
+  "login": {
+    "pageTitle": "Log In – Tugon",
+    "title": "Log In",
+    "loginLabel": "E-mail or Phone Number",
+    "passwordLabel": "Password",
+    "forgotPassword": "Forgot Password?",
+    "submit": "Log In",
+    "createAccount": "Create Account",
+    "errors": {
+      "invalid": "Incorrect e-mail, phone number or password"
+    }
+  },
+
+  "signup": {
+    "pageTitle": "Sign Up – Tugon",
+    "title": "Sign Up",
+    "next": "Next",
+    "back": "Back",
+    "exit": "Exit",
+    "logIn": "Log In",
+    "step1": {
+      "subtitle": "E-mail address & Phone number",
+      "email": "E-mail address",
+      "emailConfirm": "Confirm E-mail address",
+      "phone": "Phone Number"
+    },
+    "step2": {
+      "subtitle": "Barangay ID Credentials",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "idNumber": "ID No.",
+      "agreeTerms": "I agree to Terms and Conditions",
+      "termsLink": "Terms and Conditions",
+      "agreePrivacy": "Read & consent to Data Privacy Act",
+      "privacyLink": "Data Privacy Act",
+      "consentHint": "Check both boxes to continue"
+    },
+    "password": {
+      "subtitle": "Create a Password",
+      "password": "Password",
+      "passwordConfirm": "Confirm Password",
+      "hint": "At least 8 characters",
+      "submit": "Create Account"
+    },
+    "finished": {
+      "subtitle": "Finished!"
+    },
+    "errors": {
+      "emailMismatch": "E-mail addresses do not match",
+      "emailTaken": "This e-mail address already has an account",
+      "phoneTaken": "This phone number already has an account",
+      "idNotFound": "Barangay ID not found",
+      "nameMismatch": "The name does not match the Barangay ID",
+      "idTaken": "This Barangay ID already has an account",
+      "passwordMismatch": "Passwords do not match"
+    }
+  },
+
+  "terms": {
+    "updated": "Last updated: November 2026",
+    "sections": [
+      {
+        "title": "1. About Tugon",
+        "body": "Tugon is the online service desk of Barangay Manuyo Tres. It lets registered residents read barangay news, request barangay documents and report issues within the barangay without going to the barangay hall."
+      },
+      {
+        "title": "2. Your account",
+        "items": [
+          "You must be a resident of Barangay Manuyo Tres with a registered Barangay ID to create an account.",
+          "The information you give must be true, complete and your own. Each resident may only have one account.",
+          "Keep your password private. You are responsible for everything done using your account."
+        ]
+      },
+      {
+        "title": "3. Document requests",
+        "body": "Sending a request through Tugon does not guarantee that it will be approved. Requests are reviewed by barangay staff under the same requirements as requests made at the barangay hall. You may be asked to show a valid ID or pay the usual fees when claiming a document."
+      },
+      {
+        "title": "4. Reporting issues",
+        "body": "Reports must be truthful and about matters within the barangay. Each report is tracked so you can see whether it has reached the admins or has been solved. False, malicious or abusive reports may lead to your account being suspended and may be referred to the proper authorities."
+      },
+      {
+        "title": "5. Proper use",
+        "body": "Do not pretend to be someone else, try to access other residents' accounts, upload harmful or offensive content, or interfere with how Tugon works."
+      },
+      {
+        "title": "6. Availability",
+        "body": "The barangay aims to keep Tugon available at all times, but it may be unavailable during maintenance or for reasons beyond its control. The barangay hall stays open for in-person transactions."
+      },
+      {
+        "title": "7. Suspension",
+        "body": "The barangay may suspend or close accounts that break these terms."
+      },
+      {
+        "title": "8. Changes to these terms",
+        "body": "These terms may be updated from time to time. Changes will be posted on Tugon, and using Tugon after a change means you accept the updated terms."
+      },
+      {
+        "title": "9. Contact",
+        "body": "For questions about these terms, visit the Barangay Manuyo Tres hall or use the contact details on the Tugon home page."
+      }
+    ]
+  },
+
+  "privacyNotice": {
+    "intro": "Barangay Manuyo Tres values your privacy and handles your personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173) and the rules of the National Privacy Commission.",
+    "sections": [
+      {
+        "title": "What we collect",
+        "items": [
+          "Your e-mail address and phone number",
+          "Your first, middle and last name and your Barangay ID number",
+          "The details you include in your document requests and issue reports"
+        ]
+      },
+      {
+        "title": "Why we collect it",
+        "items": [
+          "To confirm that you are a resident and to create and manage your account",
+          "To process your document requests and issue reports",
+          "To send you updates on your requests and reports, and barangay news"
+        ]
+      },
+      {
+        "title": "Who can see it",
+        "body": "Only authorized barangay personnel can access your personal data, and only to provide Tugon's services. Your data will never be sold. It is shared with other government offices only when the law requires it."
+      },
+      {
+        "title": "How we keep it safe",
+        "body": "Your data is protected by organizational, physical and technical security measures. It is kept only for as long as it is needed for the purposes above or as required by law, and is then disposed of securely."
+      },
+      {
+        "title": "Your rights",
+        "body": "Under the Data Privacy Act, you have the right to be informed, to access your data, to object to its processing, to have it corrected, to have it blocked or erased, to data portability, to claim damages, and to file a complaint with the National Privacy Commission."
+      },
+      {
+        "title": "Contact our Data Protection Officer",
+        "body": "To use any of these rights or ask about your data, contact the Data Protection Officer at the Barangay Manuyo Tres hall."
+      }
+    ]
+  },
+
+  "home": {
+    "pageTitle": "Home – Tugon",
+    "profile": {
+      "overviewLabel": "Account overview",
+      "changePicture": "Change profile picture",
+      "pictureAlt": "Profile picture",
+      "name": "Name",
+      "barangayId": "Barangay ID No.",
+      "address": "Address"
+    },
+    "activity": {
+      "heading": "Document requests and reports",
+      "empty": "No document requests or reports yet",
+      "type": "Type",
+      "item": "Item",
+      "dateFiled": "Date Filed",
+      "status": "Status",
+      "types": {
+        "documentRequest": "Document Request",
+        "report": "Report"
+      },
+      "statuses": {
+        "processing": "Processing",
+        "reachedAdmins": "Reached the admins",
+        "readyForPickup": "Ready for pick-up",
+        "solved": "Solved"
+      }
+    },
+    "services": {
+      "title": "Services"
+    }
+  }
+}

@@ -3,135 +3,189 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TugonPH – Barangay Online Service Desk</title>
+  <title data-i18n="landing.pageTitle">TugonPH – Barangay Online Service Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/landing_page.css">
+  <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
 </head>
 <body>
 <div class="parallax">
   <header class="header">
-    <a class="header__logos" href="#" aria-label="Tugon home">
-      <div class="crop logo-icon"><img src="assets/Logo/tugon-logo-sheet.png" alt=""></div>
-      <div class="crop logo-text"><img src="assets/Logo/tugon-logo-sheet.png" alt=""></div>
+    <a class="header__logos" href="#" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="assets/Logo/tugon-logo-icon.svg">
+        <img src="assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
     </a>
 
     <!-- Desktop navigation -->
-    <nav class="header__nav" aria-label="Main">
-      <a class="text-button" href="pages/login.html">News</a>
-      <a class="text-button" href="pages/login.html">Documents</a>
-      <a class="text-button" href="pages/login.html">Report</a>
+    <nav class="header__nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="text-button" href="pages/login.html" data-i18n="common.nav.news">News</a>
+      <a class="text-button" href="pages/login.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="text-button" href="pages/login.html" data-i18n="common.nav.report">Report</a>
     </nav>
 
     <!-- Mobile navigation -->
     <details class="header__menu">
       <summary class="text-button header__menu-toggle">
-        Services
+        <span data-i18n="common.nav.services">Services</span>
         <img class="header__menu-arrow" src="assets/Icons/icon-dropdown.svg" alt="">
       </summary>
-      <nav class="header__menu-list" aria-label="Main">
-        <a class="text-button" href="pages/login.html">News</a>
-        <a class="text-button" href="pages/login.html">Document</a>
-        <a class="text-button" href="pages/login.html">Report</a>
+      <nav class="header__menu-list" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="text-button" href="pages/login.html" data-i18n="common.nav.news">News</a>
+        <a class="text-button" href="pages/login.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="text-button" href="pages/login.html" data-i18n="common.nav.report">Report</a>
       </nav>
     </details>
 
     <!-- Account controls -->
     <div class="header__account">
-      <a class="text-button text-button--bold" href="pages/signup.html">Sign-Up</a>
+      <a class="text-button text-button--bold" href="pages/signup.html" data-i18n="common.account.signUp">Sign-Up</a>
       <a class="red-button red-button--sm" href="pages/login.html">
         <img class="red-button__box" src="assets/Buttons/button-box-sm.svg" alt="">
         <img class="red-button__box red-button__box--hover" src="assets/Buttons/red-button-sm-hover.svg" alt="">
         <img class="red-button__box red-button__box--pressed" src="assets/Buttons/red-button-sm-pressed.svg" alt="">
-        <span class="red-button__label">Log-In</span>
+        <span class="red-button__label" data-i18n="common.account.logIn">Log-In</span>
       </a>
     </div>
   </header>
 
   <main>
     <section class="panel-1">
-      <img class="panel-1__logo" src="assets/Logo/tugon-logo-full.png" alt="Tugon – Barangay Manuyo Tres Online Service Desk">
-    </section>
-
-    <section class="services">
-      <h1 class="services__title">Barangay Services at the Convenience of your Own Home</h1>
-      <div>
-        <p>Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!</p>
-        <p>No need to wait for long queues and deal with the hassle of commuting</p>
-      </div>
-      <div class="services__cards">
-        <article class="card" id="latest-news">
-          <div class="crop card__icon icon-latest-news"><img src="assets/Icons/icon-latest-news.png" alt=""></div>
-          <h2 class="card__title">Latest News</h2>
-          <p class="card__body">Tugon delivers up-to-date news regarding what is currently happening in the barangay</p>
-        </article>
-        <article class="card" id="document-request">
-          <div class="crop card__icon icon-document-request"><img src="assets/Icons/icon-document-request.png" alt=""></div>
-          <h2 class="card__title">Document Request</h2>
-          <p class="card__body">Tugon provides a system to request various documents from the respective barangay</p>
-        </article>
-        <article class="card" id="report-issues">
-          <div class="crop card__icon icon-report-issues"><img src="assets/Icons/icon-report-issues.png" alt=""></div>
-          <h2 class="card__title">Report Issues</h2>
-          <p class="card__body">Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has reached the admins or solved</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="signup">
-      <div class="steps">
-        <h2 class="steps__title">3 Step Account Creation!</h2>
-        <div class="step">
-          <div class="step__numeral"><img src="assets/Icons/numeral-1.svg" alt="Step 1"></div>
-          <p class="step__text">Choose your respective Barangay</p>
+      <div class="hero">
+        <h1 class="hero__title">
+          <span data-i18n="landing.hero.titleLine1">Barangay Services</span>
+          <span data-i18n="landing.hero.titleLine2">At the Convenience of your Own Home</span>
+        </h1>
+        <div class="hero__text">
+          <p data-i18n="landing.hero.text1">Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!</p>
+          <p data-i18n="landing.hero.text2">No need to wait for long queues and deal with the hassle of commuting</p>
         </div>
-        <div class="step">
-          <div class="step__numeral"><img src="assets/Icons/numeral-2.svg" alt="Step 2"></div>
-          <p class="step__text">Sign-Up using your Registered Barangay ID</p>
-        </div>
-        <div class="step">
-          <div class="step__numeral"><img src="assets/Icons/numeral-3.svg" alt="Step 3"></div>
-          <p class="step__text">And enjoy your seamless Barangay Service!</p>
-        </div>
-        <div class="steps__button">
+        <div class="hero__action">
           <a class="red-button red-button--lg" href="pages/signup.html">
             <img class="red-button__box" src="assets/Buttons/button-box-lg.svg" alt="">
             <img class="red-button__box red-button__box--hover" src="assets/Buttons/red-button-hover.svg" alt="">
             <img class="red-button__box red-button__box--pressed" src="assets/Buttons/red-button-pressed.svg" alt="">
-            <span class="red-button__label">Sign-Up</span>
+            <span class="red-button__label" data-i18n="landing.hero.signUp">Sign-Up</span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <h2 class="services__title" data-i18n="landing.services.title">Services Offered</h2>
+      <p data-i18n="landing.services.intro">Tugon provides several services that a barangay hall can offer, but this time it’s fully digital!</p>
+      <div class="services__cards">
+        <article class="card" id="latest-news">
+          <div class="crop card__icon icon-latest-news"><img src="assets/Icons/icon-latest-news.png" alt=""></div>
+          <h2 class="card__title" data-i18n="services.latestNews.title">Latest News</h2>
+          <p class="card__body" data-i18n="services.latestNews.body">Tugon delivers up-to-date news regarding what is currently happening in the barangay</p>
+        </article>
+        <article class="card" id="document-request">
+          <div class="crop card__icon icon-document-request"><img src="assets/Icons/icon-document-request.png" alt=""></div>
+          <h2 class="card__title" data-i18n="services.documentRequest.title">Document Request</h2>
+          <p class="card__body" data-i18n="services.documentRequest.body">Tugon provides a system to request various documents from the respective barangay</p>
+        </article>
+        <article class="card" id="report-issues">
+          <div class="crop card__icon icon-report-issues"><img src="assets/Icons/icon-report-issues.png" alt=""></div>
+          <h2 class="card__title" data-i18n="services.reportIssues.title">Report Issues</h2>
+          <p class="card__body" data-i18n="services.reportIssues.body">Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has reached the admins or solved</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="why">
+      <h2 class="why__title" data-i18n="landing.why.title">Why Tugon?</h2>
+      <ul class="why__list">
+        <li class="why__item">
+          <img class="why__icon" src="assets/Icons/icon-digital.svg" alt="">
+          <div>
+            <h3 class="why__item-title" data-i18n="landing.why.digital.title">Digital</h3>
+            <p data-i18n="landing.why.digital.body">Tugon brings the services of the barangay hall online, from requesting documents to reporting issues, without the paperwork and the long queues</p>
+          </div>
+        </li>
+        <li class="why__item">
+          <img class="why__icon" src="assets/Icons/icon-easy-setup.svg" alt="">
+          <div>
+            <h3 class="why__item-title" data-i18n="landing.why.easySetup.title">Easy to set up</h3>
+            <p data-i18n="landing.why.easySetup.body">Creating an account only takes 3 steps. Choose your respective barangay, sign up using your registered Barangay ID and you are ready to go</p>
+          </div>
+        </li>
+        <li class="why__item">
+          <img class="why__icon" src="assets/Icons/icon-live-updates.svg" alt="">
+          <div>
+            <h3 class="why__item-title" data-i18n="landing.why.liveUpdates.title">Live updates</h3>
+            <p data-i18n="landing.why.liveUpdates.body">Tugon keeps you updated on your requests and reports, so you always know whether they have reached the admins or are already solved</p>
+          </div>
+        </li>
+        <li class="why__item">
+          <img class="why__icon" src="assets/Icons/icon-anytime.svg" alt="">
+          <div>
+            <h3 class="why__item-title" data-i18n="landing.why.anytime.title">Accessible anytime</h3>
+            <p data-i18n="landing.why.anytime.body">Tugon is available any time of the day on your phone or computer, so you can reach your barangay from the convenience of your own home</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="signup">
+      <div class="signup__intro">
+        <h2 class="signup__heading" data-i18n="landing.signup.heading">Quickly Access Your Account</h2>
+        <div class="steps">
+          <h3 class="steps__title" data-i18n="landing.signup.stepsTitle">3 Step Account Creation!</h3>
+          <div class="step">
+            <div class="step__numeral"><img src="assets/Icons/numeral-1.svg" alt="Step 1" data-i18n-alt="landing.signup.step1Alt"></div>
+            <p class="step__text" data-i18n="landing.signup.step1">Choose your respective Barangay</p>
+          </div>
+          <div class="step">
+            <div class="step__numeral"><img src="assets/Icons/numeral-2.svg" alt="Step 2" data-i18n-alt="landing.signup.step2Alt"></div>
+            <p class="step__text" data-i18n="landing.signup.step2">Sign-Up using your Registered Barangay ID</p>
+          </div>
+          <div class="step">
+            <div class="step__numeral"><img src="assets/Icons/numeral-3.svg" alt="Step 3" data-i18n-alt="landing.signup.step3Alt"></div>
+            <p class="step__text" data-i18n="landing.signup.step3">And enjoy your seamless Barangay Service!</p>
+          </div>
+          <div class="steps__button">
+            <a class="red-button red-button--lg" href="pages/signup.html">
+              <img class="red-button__box" src="assets/Buttons/button-box-lg.svg" alt="">
+              <img class="red-button__box red-button__box--hover" src="assets/Buttons/red-button-hover.svg" alt="">
+              <img class="red-button__box red-button__box--pressed" src="assets/Buttons/red-button-pressed.svg" alt="">
+              <span class="red-button__label" data-i18n="landing.signup.button">Sign-Up</span>
+            </a>
+          </div>
         </div>
       </div>
 
       <article class="card privacy-card">
         <div class="crop card__icon icon-data-privacy"><img src="assets/Icons/icon-data-privacy.png" alt=""></div>
-        <h2 class="card__title">Ensures Data Privacy</h2>
-        <p class="card__body">Tugon makes sure that sensitive and personal data and documents will stay safe and secured within our system</p>
+        <h2 class="card__title" data-i18n="landing.privacy.title">Ensures Data Privacy</h2>
+        <p class="card__body" data-i18n="landing.privacy.body">Tugon makes sure that sensitive and personal data and documents will stay safe and secured within our system</p>
       </article>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer__brand">
-      <div class="crop footer__logo"><img src="assets/Logo/tugon-logo-full.png" alt="Tugon – Barangay Manuyo Tres Online Service Desk"></div>
+      <img class="footer__logo" src="assets/Logo/tugon-logo.svg" alt="Tugon – Barangay Manuyo Tres Online Service Desk" data-i18n-alt="common.footer.logoAlt">
     </div>
     <div class="footer__links">
       <div class="footer__column">
-        <a href="#">About Us</a>
-        <a href="#">Contact Us</a>
+        <a href="#" data-i18n="common.footer.aboutUs">About Us</a>
+        <a href="#" data-i18n="common.footer.contactUs">Contact Us</a>
       </div>
       <div class="footer__column footer__column--pages">
-        <a href="#">Document Request</a>
-        <a href="#">Services</a>
-        <a href="#">Report Issues</a>
-        <a href="#">News</a>
+        <a href="#" data-i18n="common.footer.documentRequest">Document Request</a>
+        <a href="#" data-i18n="common.footer.services">Services</a>
+        <a href="#" data-i18n="common.footer.reportIssues">Report Issues</a>
+        <a href="#" data-i18n="common.footer.news">News</a>
       </div>
       <div class="footer__column footer__socials">
-        <a class="social" href="#"><img src="assets/Icons/icon-facebook.svg" alt="">Facebook</a>
-        <a class="social" href="#"><img src="assets/Icons/icon-instagram.svg" alt="">Instagram</a>
-        <a class="social" href="mailto:tugonPH@gov.ph"><img src="assets/Icons/icon-mail.svg" alt="">tugon@gov.ph</a>
-        <a class="social" href="tel:+639535795425"><img src="assets/Icons/icon-phone.svg" alt="">+6395-3579-5425</a>
+        <a class="social" href="#"><img src="assets/Icons/icon-facebook.svg" alt=""><span data-i18n="common.footer.facebook">Facebook</span></a>
+        <a class="social" href="#"><img src="assets/Icons/icon-instagram.svg" alt=""><span data-i18n="common.footer.instagram">Instagram</span></a>
+        <a class="social" href="mailto:tugonPH@gov.ph"><img src="assets/Icons/icon-mail.svg" alt=""><span data-i18n="common.footer.email">tugon@gov.ph</span></a>
+        <a class="social" href="tel:+639535795425"><img src="assets/Icons/icon-phone.svg" alt=""><span data-i18n="common.footer.phone">+6395-3579-5425</span></a>
       </div>
     </div>
   </footer>
