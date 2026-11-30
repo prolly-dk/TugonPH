@@ -2,41 +2,56 @@ package com.barangay.system;
 
 public class Resident {
 
-    private String name;
-    private String barangayId;
-    private String password;
-    private int age;
+    private String brngyID;
+    private String nameFirst;
+    private String nameMiddle;
+    private String nameLast;
+    private String address;
 
+    public Resident() {
 
-    public String getName(){
-        return name;
-    }
-    
-    public void setName(String name){
-        this.name = name;
     }
 
-    public String getBarangayId(){
-        return barangayId;
+    public Resident(String brngyID, String nameFirst, String nameMiddle, String nameLast, String address) {
+        this.brngyID = brngyID;
+        this.nameFirst = nameFirst;
+        this.nameMiddle = nameMiddle;
+        this.nameLast = nameLast;
+        this.address = address;
     }
 
-    public void setBarangayId(String barangayId){
-        this.barangayId = barangayId;
+    public String getBrngyID() {
+        return brngyID;
+    }
+    public void setBrngyID(String brngyID) {
+        this.brngyID = brngyID;
     }
 
-    public String getPassword(){
-        return password;
+    public String getNameFirst() {
+        return nameFirst;
+    }
+    public void setNameFirst(String nameFirst) {
+        this.nameFirst = nameFirst;
     }
 
-    public void setPassword(String password){
-        this.password = password;
+    public String getNameMiddle() {
+        return nameMiddle;
+    }
+    public void setNameMiddle(String nameMiddle) {
+        this.nameMiddle = nameMiddle;
     }
 
-    public int getAge(){
-        return age;
+    public String getNameLast() {
+        return nameLast;
+    }
+    public void setNameLast(String nameLast) {
+        this.nameLast = nameLast;
     }
 
-    public void setAge(int age){  
-        this.age = age;
+    public String getAddress() {
+        return address;
+    }
+    public void setAddress(String address) {
+        this.address = address;
     }
 }
