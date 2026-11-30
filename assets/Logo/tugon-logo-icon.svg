@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Tugon">
+<rect width="300" height="300" rx="64" fill="#1B3A9A"/>
+<rect x="40" y="52" width="220" height="82" rx="26" fill="#FFFFFF"/>
+<polygon points="96.0,74.0 100.7,86.5 114.1,87.1 103.6,95.5 107.2,108.4 96.0,101.0 84.8,108.4 88.4,95.5 77.9,87.1 91.3,86.5" fill="#FBBF1C" stroke="#FBBF1C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="150.0,74.0 154.7,86.5 168.1,87.1 157.6,95.5 161.2,108.4 150.0,101.0 138.8,108.4 142.4,95.5 131.9,87.1 145.3,86.5" fill="#FBBF1C" stroke="#FBBF1C" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="204.0,74.0 208.7,86.5 222.1,87.1 211.6,95.5 215.2,108.4 204.0,101.0 192.8,108.4 196.4,95.5 185.9,87.1 199.3,86.5" fill="#FBBF1C" stroke="#FBBF1C" stroke-width="2" stroke-linejoin="round"/>
+<rect x="136" y="128" width="28" height="134" rx="9" fill="#FFFFFF"/>
+</svg>

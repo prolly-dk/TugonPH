@@ -3,53 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up – Tugon</title>
+  <title data-i18n="signup.pageTitle">Sign Up – Tugon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/account_pages.css">
+  <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
 </head>
 <body>
   <main class="auth">
-    <a class="auth__logo" href="../index.html" aria-label="Tugon home">
-      <div class="crop logo-text"><img src="../assets/Logo/tugon-logo-sheet.png" alt=""></div>
+    <a class="auth__logo" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <img src="../assets/Logo/tugon-logo-header.svg" alt="">
     </a>
 
     <!-- Sign up, step 2  -->
-    <form class="auth-box auth-box--signup auth-box--step-2" aria-labelledby="signup-title">
+    <!-- Backend: handles this form (see HANDOFF.md) -->
+    <form class="auth-box auth-box--signup auth-box--step-2" method="post" aria-labelledby="signup-title">
       <div class="auth-heading auth-heading--spaced">
-        <h1 class="auth-title" id="signup-title">Sign Up</h1>
-        <p class="auth-subtitle">Barangay ID Credentials</p>
+        <h1 class="auth-title" id="signup-title" data-i18n="signup.title">Sign Up</h1>
+        <p class="auth-subtitle" data-i18n="signup.step2.subtitle">Barangay ID Credentials</p>
       </div>
 
       <div class="auth-fields">
         <div class="auth-field">
-          <label for="signup-first-name">First Name</label>
-          <input class="auth-input" id="signup-first-name" name="first_name" type="text" autocomplete="given-name">
+          <label for="signup-first-name" data-i18n="signup.step2.firstName">First Name</label>
+          <input class="auth-input" id="signup-first-name" name="first_name" type="text" autocomplete="given-name" required>
         </div>
         <div class="auth-field">
-          <label for="signup-middle-name">Middle Name</label>
+          <label for="signup-middle-name" data-i18n="signup.step2.middleName">Middle Name</label>
           <input class="auth-input" id="signup-middle-name" name="middle_name" type="text" autocomplete="additional-name">
         </div>
         <div class="auth-field">
-          <label for="signup-last-name">Last Name</label>
-          <input class="auth-input" id="signup-last-name" name="last_name" type="text" autocomplete="family-name">
+          <label for="signup-last-name" data-i18n="signup.step2.lastName">Last Name</label>
+          <input class="auth-input" id="signup-last-name" name="last_name" type="text" autocomplete="family-name" required>
         </div>
         <div class="auth-field">
-          <label for="signup-id-number">ID No.</label>
-          <input class="auth-input" id="signup-id-number" name="barangay_id" type="text" autocomplete="off">
+          <label for="signup-id-number" data-i18n="signup.step2.idNumber">ID No.</label>
+          <input class="auth-input" id="signup-id-number" name="barangay_id" type="text" autocomplete="off" required>
         </div>
       </div>
 
+      <!-- Both boxes must be checked before Next appears (see .auth-next in account_pages.css);
+           they are also required, so the form can't be sent without them -->
+      <div class="consent">
+        <div class="consent__item">
+          <label class="consent__check">
+            <input type="checkbox" id="agree-terms" name="agree_terms" required>
+            <span data-i18n="signup.step2.agreeTerms">I agree to Terms and Conditions</span>
+          </label>
+          <details class="consent__details">
+            <summary data-i18n="signup.step2.termsLink">Terms and Conditions</summary>
+            <div class="consent__text">
+              <p class="consent__updated" data-i18n="terms.updated">Last updated: November 2026</p>
+              <div data-i18n-sections="terms.sections">
+                <h2>1. About Tugon</h2>
+                <p>Tugon is the online service desk of Barangay Manuyo Tres. It lets registered residents read barangay news, request barangay documents and report issues within the barangay without going to the barangay hall.</p>
+                <h2>2. Your account</h2>
+                <ul>
+                  <li>You must be a resident of Barangay Manuyo Tres with a registered Barangay ID to create an account.</li>
+                  <li>The information you give must be true, complete and your own. Each resident may only have one account.</li>
+                  <li>Keep your password private. You are responsible for everything done using your account.</li>
+                </ul>
+                <h2>3. Document requests</h2>
+                <p>Sending a request through Tugon does not guarantee that it will be approved. Requests are reviewed by barangay staff under the same requirements as requests made at the barangay hall. You may be asked to show a valid ID or pay the usual fees when claiming a document.</p>
+                <h2>4. Reporting issues</h2>
+                <p>Reports must be truthful and about matters within the barangay. Each report is tracked so you can see whether it has reached the admins or has been solved. False, malicious or abusive reports may lead to your account being suspended and may be referred to the proper authorities.</p>
+                <h2>5. Proper use</h2>
+                <p>Do not pretend to be someone else, try to access other residents' accounts, upload harmful or offensive content, or interfere with how Tugon works.</p>
+                <h2>6. Availability</h2>
+                <p>The barangay aims to keep Tugon available at all times, but it may be unavailable during maintenance or for reasons beyond its control. The barangay hall stays open for in-person transactions.</p>
+                <h2>7. Suspension</h2>
+                <p>The barangay may suspend or close accounts that break these terms.</p>
+                <h2>8. Changes to these terms</h2>
+                <p>These terms may be updated from time to time. Changes will be posted on Tugon, and using Tugon after a change means you accept the updated terms.</p>
+                <h2>9. Contact</h2>
+                <p>For questions about these terms, visit the Barangay Manuyo Tres hall or use the contact details on the Tugon home page.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="consent__item">
+          <label class="consent__check">
+            <input type="checkbox" id="agree-privacy" name="agree_privacy" required>
+            <span data-i18n="signup.step2.agreePrivacy">Read &amp; consent to Data Privacy Act</span>
+          </label>
+          <details class="consent__details">
+            <summary data-i18n="signup.step2.privacyLink">Data Privacy Act</summary>
+            <div class="consent__text">
+              <p data-i18n="privacyNotice.intro">Barangay Manuyo Tres values your privacy and handles your personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173) and the rules of the National Privacy Commission.</p>
+              <div data-i18n-sections="privacyNotice.sections">
+                <h2>What we collect</h2>
+                <ul>
+                  <li>Your e-mail address and phone number</li>
+                  <li>Your first, middle and last name and your Barangay ID number</li>
+                  <li>The details you include in your document requests and issue reports</li>
+                </ul>
+                <h2>Why we collect it</h2>
+                <ul>
+                  <li>To confirm that you are a resident and to create and manage your account</li>
+                  <li>To process your document requests and issue reports</li>
+                  <li>To send you updates on your requests and reports, and barangay news</li>
+                </ul>
+                <h2>Who can see it</h2>
+                <p>Only authorized barangay personnel can access your personal data, and only to provide Tugon's services. Your data will never be sold. It is shared with other government offices only when the law requires it.</p>
+                <h2>How we keep it safe</h2>
+                <p>Your data is protected by organizational, physical and technical security measures. It is kept only for as long as it is needed for the purposes above or as required by law, and is then disposed of securely.</p>
+                <h2>Your rights</h2>
+                <p>Under the Data Privacy Act, you have the right to be informed, to access your data, to object to its processing, to have it corrected, to have it blocked or erased, to data portability, to claim damages, and to file a complaint with the National Privacy Commission.</p>
+                <h2>Contact our Data Protection Officer</h2>
+                <p>To use any of these rights or ask about your data, contact the Data Protection Officer at the Barangay Manuyo Tres hall.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <p class="consent__hint" data-i18n="signup.step2.consentHint">Check both boxes to continue</p>
+      </div>
+
+      <p class="auth-error" role="alert"></p>
+
       <div class="auth-actions">
-        <a class="blue-button" href="signup_finished.html">
+        <button class="blue-button auth-next" type="submit">
           <picture>
             <source media="(max-width: 48rem)" srcset="../assets/Buttons/blue-button-box-mobile.svg">
             <img class="blue-button__box" src="../assets/Buttons/blue-button-box.svg" alt="">
           </picture>
-          <span class="blue-button__label">Next</span>
-        </a>
-        <a class="text-link text-link--red" href="signup.html">Back</a>
+          <span class="blue-button__label" data-i18n="signup.next">Next</span>
+        </button>
+        <span class="blue-button auth-next-locked" aria-disabled="true">
+          <picture>
+            <source media="(max-width: 48rem)" srcset="../assets/Buttons/blue-button-box-mobile.svg">
+            <img class="blue-button__box" src="../assets/Buttons/blue-button-box.svg" alt="">
+          </picture>
+          <span class="blue-button__label" data-i18n="signup.next">Next</span>
+        </span>
+        <a class="text-link text-link--red" href="signup.html" data-i18n="signup.back">Back</a>
       </div>
     </form>
   </main>
