@@ -7,11 +7,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css"> <!-- buttons and back-to-top arrow -->
   <link rel="stylesheet" href="../css/main_page.css">
   <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
 </head>
 <body>
-  <header class="header">
+  <header class="header" id="top">
     <a class="header__logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
       <picture>
         <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
@@ -21,8 +22,8 @@
 
     <!-- Desktop navigation ) -->
     <nav class="header__nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
-      <a class="text-button" href="#" data-i18n="common.nav.news">News</a>
-      <a class="text-button" href="#" data-i18n="common.nav.documents">Documents</a>
+      <a class="text-button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="text-button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
       <a class="text-button" href="#" data-i18n="common.nav.report">Report</a>
     </nav>
 
@@ -33,8 +34,8 @@
         <img class="header__menu-arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
       </summary>
       <nav class="header__menu-list" aria-label="Main" data-i18n-aria-label="common.nav.label">
-        <a class="text-button" href="#" data-i18n="common.nav.news">News</a>
-        <a class="text-button" href="#" data-i18n="common.nav.documents">Documents</a>
+        <a class="text-button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="text-button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
         <a class="text-button" href="#" data-i18n="common.nav.report">Report</a>
       </nav>
     </details>
@@ -54,86 +55,36 @@
           <img class="account-menu__icon" src="../assets/Icons/icon-account.svg" alt="">
           <img class="account-menu__arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
         </summary>
-        <nav class="account-menu__list" aria-label="Account" data-i18n-aria-label="common.account.menu">
-          <a class="account-menu__item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
-          <a class="account-menu__item account-menu__item--logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
-        </nav>
+        <div class="account-menu__panel">
+          <!-- SAMPLE DATA: the logged-in user's picture and name. Clicking the picture opens the file picker -->
+          <div class="account-menu__user">
+            <label class="account-menu__photo" for="profile-photo" title="Change profile picture" data-i18n-title="home.profile.changePicture">
+              <img class="account-menu__avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="account-menu__edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="visually-hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*">
+            </label>
+            <p class="account-menu__name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <nav class="account-menu__list" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <a class="account-menu__item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <a class="account-menu__item account-menu__item--logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
       </details>
     </div>
   </header>
 
   <main class="home">
-    <!-- Profile and requests of the logged-in user. The values below are SAMPLE DATA:
-         the backend fills them in (see "Main page" in HANDOFF.md) -->
-    <section class="overview" aria-label="Account overview" data-i18n-aria-label="home.profile.overviewLabel">
-      <div class="profile">
-        <label class="profile__photo" for="profile-photo" title="Change profile picture" data-i18n-title="home.profile.changePicture">
-          <img class="profile__avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
-          <span class="profile__edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
-          <input class="visually-hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*">
-        </label>
-
-        <dl class="profile__details">
-          <div class="profile__field">
-            <dt data-i18n="home.profile.name">Name</dt>
-            <dd data-user="name">Juan Perez Dela Cruz</dd>
-          </div>
-          <div class="profile__field">
-            <dt data-i18n="home.profile.barangayId">Barangay ID No.</dt>
-            <dd data-user="brngyID">MT3-2024-0003</dd>
-          </div>
-          <div class="profile__field profile__field--wide">
-            <dt data-i18n="home.profile.address">Address</dt>
-            <dd data-user="address">123 Sample St., Barangay Manuyo Tres</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div class="activity">
-        <h2 class="visually-hidden" data-i18n="home.activity.heading">Document requests and reports</h2>
-        <!-- One <li> per row of user_service_requests for this user, newest first.
-             The box scrolls once there are more than two items. -->
-        <ul class="activity__list">
-          <li class="activity__item">
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Document Request</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Barangay Clearance</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-27">Nov 27, 2026</time></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--processing" data-field="status">Processing</span></div>
-          </li>
-          <li class="activity__item">
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Report</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Broken streetlight</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-24">Nov 24, 2026</time></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--received" data-field="status">Reached the admins</span></div>
-          </li>
-          <li class="activity__item">
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Document Request</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Certificate of Residency</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-10">Nov 10, 2026</time></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--done" data-field="status">Ready for pick-up</span></div>
-          </li>
-          <li class="activity__item">
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Report</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Clogged drainage</span></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-10-30">Oct 30, 2026</time></div>
-            <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--done" data-field="status">Solved</span></div>
-          </li>
-        </ul>
-        <!-- Shown instead of the list for "no requests yet" or a loading error; hidden while empty -->
-        <p class="activity__note" role="status"></p>
-      </div>
-    </section>
-
     <section class="services" aria-labelledby="services-title">
       <h2 class="services__title" id="services-title" data-i18n="home.services.title">Services</h2>
-      <!-- Service pages are not built yet -->
+      <!-- Report Issues page is not built yet -->
       <div class="services__cards">
-        <a class="service-card" href="#">
+        <a class="service-card" href="news_page.html">
           <div class="crop service-card__icon icon-latest-news"><img src="../assets/Icons/icon-latest-news.png" alt=""></div>
           <h3 class="service-card__title" data-i18n="services.latestNews.title">Latest News</h3>
           <p class="visually-hidden" data-i18n="services.latestNews.body">Tugon delivers up-to-date news regarding what is currently happening in the barangay</p>
         </a>
-        <a class="service-card" href="#">
+        <a class="service-card" href="document_request.html">
           <div class="crop service-card__icon icon-document-request"><img src="../assets/Icons/icon-document-request.png" alt=""></div>
           <h3 class="service-card__title" data-i18n="services.documentRequest.title">Document Request</h3>
           <p class="visually-hidden" data-i18n="services.documentRequest.body">Tugon provides a system to request various documents from the respective barangay</p>
@@ -145,6 +96,55 @@
         </a>
       </div>
     </section>
+
+    <!-- The logged-in user's requests and reports. The rows below are SAMPLE DATA: the backend fills them in -->
+    <section class="activity-section" aria-labelledby="activity-title">
+      <h2 class="activity-section__title" id="activity-title" data-i18n="home.activity.heading">Document Requests and Reports</h2>
+      <div class="overview">
+        <div class="activity">
+          <!-- One <li> per row of user_service_requests for this user, newest first.
+               The box shows two at a time and scrolls; "Show all" below opens it to its full height -->
+          <ul class="activity__list" id="activity-list">
+            <li class="activity__item">
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Document Request</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Barangay Clearance</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-27">Nov 27, 2026</time></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--processing" data-field="status">Processing</span></div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Report</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Broken streetlight</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-24">Nov 24, 2026</time></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--received" data-field="status">Reached the admins</span></div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Document Request</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Certificate of Residency</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-10">Nov 10, 2026</time></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--done" data-field="status">Ready for pick-up</span></div>
+            </li>
+            <li class="activity__item">
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.type">Type</span><span data-field="type">Report</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.item">Item</span><span data-field="item">Clogged drainage</span></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-10-30">Oct 30, 2026</time></div>
+              <div class="activity__cell"><span class="activity__label" data-i18n="home.activity.status">Status</span><span class="status status--done" data-field="status">Solved</span></div>
+            </li>
+          </ul>
+          <!-- Shown instead of the list for "no requests yet" or a loading error; hidden while empty -->
+          <p class="activity__note" role="status"></p>
+        </div>
+      </div>
+      <!-- Opens the box to show every request (CSS only). Only shown when there are more than two -->
+      <label class="activity-toggle">
+        <input class="visually-hidden" type="checkbox" id="activity-expand" aria-controls="activity-list">
+        <span class="activity-toggle__more" data-i18n="home.activity.showAll">Show all</span>
+        <span class="activity-toggle__less" data-i18n="home.activity.showLess">Show less</span>
+      </label>
+    </section>
   </main>
+  <!-- Back to the top of the page -->
+  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
 </body>
 </html>

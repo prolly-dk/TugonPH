@@ -7,11 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css"> <!-- buttons and back-to-top arrow -->
   <link rel="stylesheet" href="../css/account_pages.css">
   <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
 </head>
 <body>
-  <main class="auth">
+  <main class="auth" id="top">
+    <!-- Back one step -->
+    <a class="back-link" href="../index.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
     <a class="auth__logo" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
       <img src="../assets/Logo/tugon-logo-header.svg" alt="">
     </a>
@@ -19,7 +22,7 @@
     <!-- Sign up, step 1 -->
     <!-- Backend: handles this form (see HANDOFF.md) -->
     <form class="auth-box auth-box--signup auth-box--step-1" method="post" aria-labelledby="signup-title">
-      <div class="auth-heading">
+      <div class="auth-heading auth-heading--spaced">
         <h1 class="auth-title" id="signup-title" data-i18n="signup.title">Sign Up</h1>
         <p class="auth-subtitle" data-i18n="signup.step1.subtitle">E-mail address &amp; Phone number</p>
       </div>
@@ -28,10 +31,6 @@
         <div class="auth-field">
           <label for="signup-email" data-i18n="signup.step1.email">E-mail address</label>
           <input class="auth-input" id="signup-email" name="email" type="email" autocomplete="email" required>
-        </div>
-        <div class="auth-field">
-          <label for="signup-email-confirm" data-i18n="signup.step1.emailConfirm">Confirm E-mail address</label>
-          <input class="auth-input" id="signup-email-confirm" name="email_confirm" type="email" autocomplete="email" required>
         </div>
         <div class="auth-field">
           <label for="signup-phone" data-i18n="signup.step1.phone">Phone Number</label>
@@ -49,15 +48,15 @@
         </div>
         <p class="auth-or" data-i18n="common.social.or">or</p>
         <button class="blue-button" type="submit">
-          <picture>
-            <source media="(max-width: 48rem)" srcset="../assets/Buttons/blue-button-box-mobile.svg">
-            <img class="blue-button__box" src="../assets/Buttons/blue-button-box.svg" alt="">
-          </picture>
-          <span class="blue-button__label" data-i18n="signup.next">Next</span>
+          <span data-i18n="signup.next">Next</span>
         </button>
         <a class="text-link text-link--red" href="../index.html" data-i18n="signup.exit">Exit</a>
       </div>
     </form>
   </main>
+  <!-- Back to the top of the page -->
+  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
 </body>
 </html>

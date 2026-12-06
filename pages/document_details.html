@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="documents.details.pageTitle">Request Details – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- main_page.css gives the shared header and colors; document_request.css the document pages -->
+  <link rel="stylesheet" href="../css/shared.css"> <!-- buttons and back-to-top arrow -->
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/document_request.css">
+  <!-- data-i18n attributes give each text's key in lang/en_lang.json -->
+</head>
+<body>
+  <header class="header" id="top">
+    <a class="header__logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- Desktop navigation (Report page is not built yet) -->
+    <nav class="header__nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="text-button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="text-button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
+      <a class="text-button" href="#" data-i18n="common.nav.report">Report</a>
+    </nav>
+
+    <!-- Mobile navigation -->
+    <details class="header__menu">
+      <summary class="text-button header__menu-toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="header__menu-arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="header__menu-list" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="text-button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="text-button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
+        <a class="text-button" href="#" data-i18n="common.nav.report">Report</a>
+      </nav>
+    </details>
+
+    <!-- AI assistant and language: not connected yet -->
+    <div class="header__tools">
+      <button class="icon-button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
+        <img src="../assets/Icons/icon-chat.svg" alt="">
+      </button>
+      <button class="icon-button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
+
+      <!-- Account: switch account goes to Log In, log out goes to the landing page -->
+      <details class="account-menu">
+        <summary class="account-menu__toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="account-menu__icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="account-menu__arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        </summary>
+        <div class="account-menu__panel">
+          <!-- SAMPLE DATA: the logged-in user's picture and name. Clicking the picture opens the file picker -->
+          <div class="account-menu__user">
+            <label class="account-menu__photo" for="profile-photo" title="Change profile picture" data-i18n-title="home.profile.changePicture">
+              <img class="account-menu__avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="account-menu__edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="visually-hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*">
+            </label>
+            <p class="account-menu__name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <nav class="account-menu__list" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <a class="account-menu__item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <a class="account-menu__item account-menu__item--logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="details">
+    <!-- Back one step -->
+    <a class="back-link" href="document_request.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
+    <!-- Backend: handles this form (method="post"; set action to your endpoint).
+         Submit Request only opens the fee panel; Confirm Request in the panel sends the form.
+         formmethod="get" and formaction="main_page.html" on Confirm Request only let the static
+         preview go back to the main page: remove both. -->
+    <form class="request-form details-form" method="post" aria-labelledby="details-title">
+      <!-- Pressing Enter in a field would send the form without the fee panel:
+           this disabled first submit button stops that -->
+      <button type="submit" disabled hidden></button>
+
+      <!-- SAMPLE DATA: the document chosen on the previous page. The backend fills in the value
+           and the name below. The fee panel shows the free text when the value is certificateOfIndigency -->
+      <input type="hidden" name="document_type" value="barangayCertificate">
+
+      <div class="details__heading">
+        <h1 class="details__title" id="details-title" data-i18n="documents.details.title">Request Details</h1>
+        <p class="details__document">
+          <span class="details__document-label" data-i18n="documents.details.document">Document</span>
+          <span data-document="name">Barangay Certificate</span>
+        </p>
+      </div>
+
+      <!-- The backend can pre-fill the names and address from the user's account (value attribute).
+           Middle name is optional, as on sign-up -->
+      <div class="details__fields">
+        <div class="field">
+          <label for="details-first-name" data-i18n="documents.details.firstName">First Name</label>
+          <input class="field-input" id="details-first-name" name="first_name" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="details-middle-name" data-i18n="documents.details.middleName">Middle Name</label>
+          <input class="field-input" id="details-middle-name" name="middle_name" type="text" autocomplete="additional-name">
+        </div>
+        <div class="field">
+          <label for="details-last-name" data-i18n="documents.details.lastName">Last Name</label>
+          <input class="field-input" id="details-last-name" name="last_name" type="text" autocomplete="family-name" required>
+        </div>
+        <div class="field field--wide">
+          <label for="details-address" data-i18n="documents.details.address">Address</label>
+          <input class="field-input" id="details-address" name="address" type="text" autocomplete="street-address" required>
+        </div>
+        <div class="field">
+          <label for="details-age" data-i18n="documents.details.age">Age</label>
+          <input class="field-input" id="details-age" name="age" type="number" inputmode="numeric" min="1" max="120" required>
+        </div>
+        <fieldset class="field">
+          <legend data-i18n="documents.details.sex">Sex</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="sex" value="male" required><span data-i18n="documents.details.male">Male</span></label>
+            <label class="choice"><input type="radio" name="sex" value="female" required><span data-i18n="documents.details.female">Female</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="details-birth-date" data-i18n="documents.details.birthDate">Birth Date</label>
+          <input class="field-input" id="details-birth-date" name="birth_date" type="date" autocomplete="bday" required>
+        </div>
+      </div>
+
+      <p class="form-error" role="alert"></p>
+
+      <!-- Submit Request stays locked until every field is filled in -->
+      <div class="form-actions">
+        <p class="form-hint" data-i18n="documents.details.completeHint">Fill in all the fields to continue</p>
+        <button class="yellow-button yellow-button--wide form-next" type="button" popovertarget="fee-panel">
+          <span data-i18n="documents.details.submit">Submit Request</span>
+        </button>
+        <span class="yellow-button yellow-button--wide form-next-locked" aria-disabled="true">
+          <span data-i18n="documents.details.submit">Submit Request</span>
+        </span>
+      </div>
+
+      <!-- Fee disclaimer. Closes with Go Back, Esc or a click outside -->
+      <div class="fee-panel" id="fee-panel" popover role="dialog" aria-labelledby="fee-panel-title">
+        <h2 class="fee-panel__title" id="fee-panel-title" data-i18n="documents.fee.title">Before you submit</h2>
+        <div class="fee-panel__fee fee-panel__fee--paid">
+          <p class="fee-panel__amount" data-i18n="documents.fee.amount">₱50.00</p>
+          <p data-i18n="documents.fee.paid">You will pay a fee of ₱50.00 before you receive your document.</p>
+        </div>
+        <div class="fee-panel__fee fee-panel__fee--free">
+          <p class="fee-panel__amount" data-i18n="documents.fee.free">Free</p>
+          <p data-i18n="documents.fee.freeText">The Certificate of Indigency has no fee. You don't pay anything to receive it.</p>
+        </div>
+        <div class="fee-panel__actions">
+          <button class="yellow-button yellow-button--wide" type="submit" formmethod="get" formaction="main_page.html">
+            <span data-i18n="documents.fee.confirm">Confirm Request</span>
+          </button>
+          <button class="text-link text-link--red" type="button" popovertarget="fee-panel" popovertargetaction="hide" autofocus data-i18n="documents.fee.cancel">Go Back</button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <!-- Back to the top of the page -->
+  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

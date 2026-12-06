@@ -8,6 +8,8 @@
     "brand": "Tugon",
     "tagline": "Barangay Manuyo Tres Online Service Desk",
     "logoLabel": "Tugon home",
+    "toTop": "Back to top",
+    "back": "Back",
     "nav": {
       "label": "Main",
       "services": "Services",
@@ -68,11 +70,14 @@
   "landing": {
     "pageTitle": "TugonPH – Barangay Online Service Desk",
     "hero": {
+      "titlePlace": "Manuyo Tres",
       "titleLine1": "Barangay Services",
       "titleLine2": "At the Convenience of your Own Home",
       "text1": "Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!",
       "text2": "No need to wait for long queues and deal with the hassle of commuting",
-      "signUp": "Sign-Up"
+      "signUp": "Sign-Up",
+      "services": "Our Services",
+      "why": "Why Use Us?"
     },
     "services": {
       "title": "Services Offered",
@@ -86,7 +91,7 @@
       },
       "easySetup": {
         "title": "Easy to set up",
-        "body": "Creating an account only takes 3 steps. Choose your respective barangay, sign up using your registered Barangay ID and you are ready to go"
+        "body": "Creating an account only takes 3 steps. Enter your e-mail address and phone number, sign up using your registered Barangay ID and you are ready to go"
       },
       "liveUpdates": {
         "title": "Live updates",
@@ -100,13 +105,17 @@
     "signup": {
       "heading": "Quickly Access Your Account",
       "stepsTitle": "3 Step Account Creation!",
-      "step1": "Choose your respective Barangay",
+      "step1": "Enter your E-mail Address and Phone Number",
       "step1Alt": "Step 1",
       "step2": "Sign-Up using your Registered Barangay ID",
       "step2Alt": "Step 2",
       "step3": "And enjoy your seamless Barangay Service!",
       "step3Alt": "Step 3",
       "button": "Sign-Up"
+    },
+    "news": {
+      "title": "Latest News",
+      "seeAll": "See All News"
     },
     "privacy": {
       "title": "Ensures Data Privacy",
@@ -137,7 +146,6 @@
     "step1": {
       "subtitle": "E-mail address & Phone number",
       "email": "E-mail address",
-      "emailConfirm": "Confirm E-mail address",
       "phone": "Phone Number"
     },
     "step2": {
@@ -163,7 +171,6 @@
       "subtitle": "Finished!"
     },
     "errors": {
-      "emailMismatch": "E-mail addresses do not match",
       "emailTaken": "This e-mail address already has an account",
       "phoneTaken": "This phone number already has an account",
       "idNotFound": "Barangay ID not found",
@@ -260,16 +267,14 @@
   "home": {
     "pageTitle": "Home – Tugon",
     "profile": {
-      "overviewLabel": "Account overview",
       "changePicture": "Change profile picture",
-      "pictureAlt": "Profile picture",
-      "name": "Name",
-      "barangayId": "Barangay ID No.",
-      "address": "Address"
+      "pictureAlt": "Profile picture"
     },
     "activity": {
-      "heading": "Document requests and reports",
+      "heading": "Document Requests and Reports",
       "empty": "No document requests or reports yet",
+      "showAll": "Show all",
+      "showLess": "Show less",
       "type": "Type",
       "item": "Item",
       "dateFiled": "Date Filed",
@@ -287,6 +292,94 @@
     },
     "services": {
       "title": "Services"
+    }
+  },
+
+  "news": {
+    "pageTitle": "News – Tugon",
+    "title": "Latest News",
+    "empty": "No news yet",
+    "close": "Close"
+  },
+
+  "documents": {
+    "pageTitle": "Document Request – Tugon",
+    "title": "Document Request",
+    "chooseLabel": "Document to request",
+    "choose": "Choose a document to request",
+    "chooseHint": "The requirements of the document you choose will show here",
+    "requirements": "Requirements",
+    "optional": "Optional",
+    "next": "Next",
+    "completeHint": "Complete the requirements to continue",
+    "types": {
+      "barangayCertificate": "Barangay Certificate",
+      "certificateOfResidency": "Certificate of Residency",
+      "certificateOfIndigency": "Certificate of Indigency",
+      "firstTimeJobSeeker": "First-Time Job Seeker Certification",
+      "communityTaxCertificate": "Community Tax Certificate (Cedula)"
+    },
+    "items": {
+      "validId": {
+        "name": "Valid ID",
+        "hint": "Any government-issued ID with your photo"
+      },
+      "validIdOrPsa": {
+        "name": "Valid ID",
+        "hint": "No valid ID? Upload your PSA birth certificate instead"
+      },
+      "proofOfResidency": {
+        "name": "Proof of Residency",
+        "hint": "A water or electric bill that shows your address"
+      },
+      "cedula": {
+        "name": "Cedula",
+        "hint": "Your Community Tax Certificate"
+      },
+      "proofOfEducation": {
+        "name": "Proof of Educational Completion",
+        "hint": "Your diploma, certificate of completion or transcript of records"
+      },
+      "proofOfIncome": {
+        "name": "Proof of Income",
+        "hint": "A payslip, certificate of employment or income tax return"
+      }
+    },
+    "purpose": {
+      "title": "Purpose",
+      "hint": "What you will use the certificate for",
+      "medicalAssistance": "Medical Assistance",
+      "educationalAssistance": "Educational Assistance",
+      "financialAid": "Financial Aid",
+      "burialAid": "Burial Aid",
+      "other": "Other",
+      "otherLabel": "Other purpose",
+      "otherPlaceholder": "Type the purpose"
+    },
+    "details": {
+      "pageTitle": "Request Details – Tugon",
+      "title": "Request Details",
+      "document": "Document",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "address": "Address",
+      "age": "Age",
+      "sex": "Sex",
+      "male": "Male",
+      "female": "Female",
+      "birthDate": "Birth Date",
+      "submit": "Submit Request",
+      "completeHint": "Fill in all the fields to continue"
+    },
+    "fee": {
+      "title": "Before you submit",
+      "amount": "₱50.00",
+      "paid": "You will pay a fee of ₱50.00 before you receive your document.",
+      "free": "Free",
+      "freeText": "The Certificate of Indigency has no fee. You don't pay anything to receive it.",
+      "confirm": "Confirm Request",
+      "cancel": "Go Back"
     }
   }
 }

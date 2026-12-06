@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="news.pageTitle">News – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <!-- main_page.css gives the header and colors, news_cards.css the news cards and panel,
+       news_page.css the page layout and its public header -->
+  <link rel="stylesheet" href="../css/shared.css"> <!-- buttons and back-to-top arrow -->
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/news_cards.css">
+  <link rel="stylesheet" href="../css/news_page.css">
+  <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
+</head>
+<body>
+  <!-- Public header: anyone can read the news. Documents and Report need an account, so they go to Log In.
+       Backend: for a logged-in user, show the signed-in header of main_page.html instead -->
+  <header class="header" id="top">
+    <a class="header__logos" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav class="header__nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="text-button" href="news_page.html" aria-current="page" data-i18n="common.nav.news">News</a>
+      <a class="text-button" href="login.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="text-button" href="login.html" data-i18n="common.nav.report">Report</a>
+    </nav>
+
+    <!-- Mobile navigation -->
+    <details class="header__menu">
+      <summary class="text-button header__menu-toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="header__menu-arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="header__menu-list" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="text-button" href="news_page.html" aria-current="page" data-i18n="common.nav.news">News</a>
+        <a class="text-button" href="login.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="text-button" href="login.html" data-i18n="common.nav.report">Report</a>
+      </nav>
+    </details>
+
+    <!-- Account controls -->
+    <div class="header__account">
+      <a class="text-button text-button--bold" href="signup.html" data-i18n="common.account.signUp">Sign-Up</a>
+      <a class="yellow-button yellow-button--sm" href="login.html">
+        <span data-i18n="common.account.logIn">Log-In</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="news">
+    <h1 class="news__title" data-i18n="news.title">Latest News</h1>
+
+    <!-- The news below is SAMPLE DATA: the backend fills it in, newest first.
+         Each card has a button that opens the panel with the same id (popovertarget="news-<newsID>"). -->
+    <ul class="news-list">
+      <li class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
+          <h2 class="news-card__headline">
+            <button class="news-card__open" type="button" popovertarget="news-10000006" data-news="headline">Barangay Hall Holiday Schedule</button>
+          </h2>
+        </div>
+        <p class="news-card__summary" data-news="summary">The barangay hall closes on December 24, 25, 30 and 31. Tugon stays open for requests.</p>
+      </li>
+      <li class="news-card">
+        <div class="news-card__media">
+          <h2 class="news-card__headline">
+            <button class="news-card__open" type="button" popovertarget="news-10000005" data-news="headline">Free Check-Up for Senior Citizens</button>
+          </h2>
+        </div>
+        <p class="news-card__summary" data-news="summary">Senior citizens can get a free check-up at the health center on December 10.</p>
+      </li>
+      <li class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
+          <h2 class="news-card__headline">
+            <button class="news-card__open" type="button" popovertarget="news-10000004" data-news="headline">Free Anti-Rabies Vaccination for Pets</button>
+          </h2>
+        </div>
+        <p class="news-card__summary" data-news="summary">Bring your dogs and cats to the barangay covered court on December 5, from 8:00 AM to 12:00 NN.</p>
+      </li>
+      <li class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
+          <h2 class="news-card__headline">
+            <button class="news-card__open" type="button" popovertarget="news-10000003" data-news="headline">Barangay Clean-Up Drive This December</button>
+          </h2>
+        </div>
+        <p class="news-card__summary" data-news="summary">Join the community clean-up on December 12. Gloves and sacks will be provided.</p>
+      </li>
+      <li class="news-card">
+        <div class="news-card__media">
+          <img class="news-card__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
+          <h2 class="news-card__headline">
+            <button class="news-card__open" type="button" popovertarget="news-10000002" data-news="headline">Christmas Parol-Making Contest</button>
+          </h2>
+        </div>
+        <p class="news-card__summary" data-news="summary">Every purok can join the parol-making contest. Entries are due on December 15.</p>
+      </li>
+      <!-- A news item without a picture: leave out the <img> and the blue background shows instead -->
+      <li class="news-card">
+        <div class="news-card__media">
+          <h2 class="news-card__headline">
+            <button class="news-card__open" type="button" popovertarget="news-10000001" data-news="headline">Scheduled Water Service Interruption</button>
+          </h2>
+        </div>
+        <p class="news-card__summary" data-news="summary">Water will be cut in some streets on November 19, from 10:00 PM to 5:00 AM, for pipe repairs.</p>
+      </li>
+    </ul>
+    <!-- Shown instead of the list when there is no news yet; hidden while empty -->
+    <p class="news__note" role="status"></p>
+
+    <!-- One panel per news item. It opens over the page (no new page) and closes with the X,
+         the Esc key or a click outside it. -->
+    <div class="news-panel" id="news-10000006" popover role="dialog" aria-labelledby="news-10000006-title">
+      <div class="news-panel__media">
+        <img class="news-panel__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
+        <h2 class="news-panel__headline" id="news-10000006-title" data-news="headline">Barangay Hall Holiday Schedule</h2>
+      </div>
+      <button class="news-panel__close" type="button" popovertarget="news-10000006" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="news-panel__body" data-news="body">
+        <time class="news-panel__date" datetime="2026-11-30" data-news="datePublished">Nov 30, 2026</time>
+        <p>The barangay hall will be closed on December 24 and 25 and on December 30 and 31 for the holidays. Regular office hours start again on January 4.</p>
+        <p>You can still send document requests and reports through Tugon during the holidays. They will be processed when the office opens again.</p>
+      </div>
+    </div>
+
+    <div class="news-panel" id="news-10000005" popover role="dialog" aria-labelledby="news-10000005-title">
+      <div class="news-panel__media">
+        <h2 class="news-panel__headline" id="news-10000005-title" data-news="headline">Free Check-Up for Senior Citizens</h2>
+      </div>
+      <button class="news-panel__close" type="button" popovertarget="news-10000005" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="news-panel__body" data-news="body">
+        <time class="news-panel__date" datetime="2026-11-29" data-news="datePublished">Nov 29, 2026</time>
+        <p>The barangay health center will hold a free check-up for senior citizens on Thursday, December 10, from 8:00 AM to 3:00 PM. Nurses will check blood pressure and blood sugar, and a doctor will be there for questions about maintenance medicines.</p>
+        <p>Please bring your senior citizen ID and the medicines you are taking. A family member may come along to help.</p>
+      </div>
+    </div>
+
+    <div class="news-panel" id="news-10000004" popover role="dialog" aria-labelledby="news-10000004-title">
+      <div class="news-panel__media">
+        <img class="news-panel__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
+        <h2 class="news-panel__headline" id="news-10000004-title" data-news="headline">Free Anti-Rabies Vaccination for Pets</h2>
+      </div>
+      <button class="news-panel__close" type="button" popovertarget="news-10000004" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="news-panel__body" data-news="body">
+        <time class="news-panel__date" datetime="2026-11-28" data-news="datePublished">Nov 28, 2026</time>
+        <p>The barangay, together with the city veterinary office, will hold a free anti-rabies vaccination for dogs and cats on Saturday, December 5, from 8:00 AM to 12:00 NN at the barangay covered court.</p>
+        <p>Pets must be at least 3 months old. Please bring your pet's vaccination card if it has one, and keep dogs on a leash and cats in a carrier.</p>
+        <p>Vaccines are given on a first come, first served basis while supplies last.</p>
+      </div>
+    </div>
+
+    <div class="news-panel" id="news-10000003" popover role="dialog" aria-labelledby="news-10000003-title">
+      <div class="news-panel__media">
+        <img class="news-panel__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
+        <h2 class="news-panel__headline" id="news-10000003-title" data-news="headline">Barangay Clean-Up Drive This December</h2>
+      </div>
+      <button class="news-panel__close" type="button" popovertarget="news-10000003" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="news-panel__body" data-news="body">
+        <time class="news-panel__date" datetime="2026-11-25" data-news="datePublished">Nov 25, 2026</time>
+        <p>Residents are invited to join the barangay clean-up drive on Saturday, December 12, starting at 6:00 AM. We will meet at the barangay hall before heading to the streets and canals given to each purok.</p>
+        <p>Gloves, sacks and drinking water will be provided. Please wear comfortable clothes and closed shoes.</p>
+        <p>You can sign up at the barangay hall or simply show up on the day.</p>
+      </div>
+    </div>
+
+    <div class="news-panel" id="news-10000002" popover role="dialog" aria-labelledby="news-10000002-title">
+      <div class="news-panel__media">
+        <img class="news-panel__image" src="../assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
+        <h2 class="news-panel__headline" id="news-10000002-title" data-news="headline">Christmas Parol-Making Contest</h2>
+      </div>
+      <button class="news-panel__close" type="button" popovertarget="news-10000002" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="news-panel__body" data-news="body">
+        <time class="news-panel__date" datetime="2026-11-20" data-news="datePublished">Nov 20, 2026</time>
+        <p>To celebrate the season, the barangay is holding a parol-making contest open to every purok. Each purok may send one entry made mostly from recycled materials.</p>
+        <p>Bring your entry to the barangay hall by December 15. The winners will be announced at the barangay Christmas party on December 20, and every entry will be displayed along the main road.</p>
+      </div>
+    </div>
+
+    <div class="news-panel" id="news-10000001" popover role="dialog" aria-labelledby="news-10000001-title">
+      <div class="news-panel__media">
+        <h2 class="news-panel__headline" id="news-10000001-title" data-news="headline">Scheduled Water Service Interruption</h2>
+      </div>
+      <button class="news-panel__close" type="button" popovertarget="news-10000001" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="news-panel__body" data-news="body">
+        <time class="news-panel__date" datetime="2026-11-16" data-news="datePublished">Nov 16, 2026</time>
+        <p>The water provider will repair a main pipe on Sampaguita St. Water service will be cut on November 19 from 10:00 PM until 5:00 AM the next day.</p>
+        <p>Affected streets: Sampaguita St., Ilang-Ilang St. and Rosal St. Please store enough water ahead of time.</p>
+      </div>
+    </div>
+  </main>
+  <!-- Back to the top of the page -->
+  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

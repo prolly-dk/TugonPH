@@ -1,0 +1,191 @@
+/* News cards and the news panel, used by the news page and the landing page's news section.
+   Colors and text sizes come from the page's own stylesheet (main_page.css or landing_page.css) */
+
+/* ---------- News card: picture with the headline on it, short description below ---------- */
+.news-card {
+  position: relative; /* the headline button's ::after covers the whole card */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 0.3125rem solid var(--main-blue);
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  box-shadow: 0 0.25rem 1rem rgba(12, 25, 102, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.news-card:hover,
+.news-card:has(.news-card__open:focus-visible) {
+  transform: translateY(-0.1875rem);
+  box-shadow: 0 0.5rem 1.5rem rgba(12, 25, 102, 0.25);
+}
+.news-card:has(.news-card__open:focus-visible) { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.25rem; }
+.news-card:has(.news-card__open:active) { transform: none; }
+
+/* Picture, blue gradient and headline are stacked in one grid cell */
+.news-card__media,
+.news-panel__media {
+  display: grid;
+  background: linear-gradient(135deg, var(--main-blue), var(--dark-blue)); /* shows when there is no picture */
+}
+.news-card__media > *,
+.news-card__media::before,
+.news-panel__media > *,
+.news-panel__media::before { grid-area: 1 / 1; }
+.news-card__media { aspect-ratio: 9 / 5; } /* 405 × 225 in the design */
+
+.news-card__image,
+.news-panel__image {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+/* Blue translucent gradient so the white headline stays readable on any picture */
+.news-card__media::before,
+.news-panel__media::before {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(to top, rgba(12, 25, 102, 0.9) 0%, rgba(0, 56, 168, 0.5) 45%, rgba(0, 56, 168, 0) 80%);
+}
+
+.news-card__headline {
+  z-index: 2;
+  align-self: end;
+  margin: 0 1.5rem 1.1875rem;
+  font-size: var(--text-header);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.news-card__open {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--main-white);
+  text-align: left;
+  text-shadow: 0 0.0625rem 0.25rem rgba(12, 25, 102, 0.5);
+  cursor: pointer;
+}
+.news-card__open:focus-visible { outline: none; } /* the whole card gets the outline instead */
+.news-card__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Margin, not padding: a clamped line would still show through padding */
+.news-card__summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 2.9375rem; /* with the margins, the 75px description area of the design */
+  margin: 0.875rem 1.5rem;
+  line-height: 1.4;
+  color: var(--dark-blue);
+}
+
+/* ---------- News panel: opens over the page with the full news ---------- */
+.news-panel {
+  width: min(50rem, 100% - 2.5rem);
+  max-height: min(90svh, 100% - 2.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  color: var(--black);
+  box-shadow: 0 1rem 3rem rgba(12, 25, 102, 0.4);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.2s, transform 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.news-panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .news-panel:popover-open { opacity: 0; transform: translateY(1rem); }
+}
+
+.news-panel::backdrop {
+  background: rgba(12, 25, 102, 0);
+  transition: background 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.news-panel:popover-open::backdrop { background: rgba(12, 25, 102, 0.6); }
+@starting-style {
+  .news-panel:popover-open::backdrop { background: rgba(12, 25, 102, 0); }
+}
+
+/* The page behind doesn't scroll while a panel is open */
+body:has(.news-panel:popover-open) { overflow: hidden; }
+
+.news-panel__media {
+  flex: none;
+  height: min(18.75rem, 35svh);
+}
+.news-panel__headline {
+  z-index: 2;
+  align-self: end;
+  margin: 0 2.5rem 1.5rem;
+  font-size: var(--text-subtitle);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--main-white);
+  text-shadow: 0 0.0625rem 0.25rem rgba(12, 25, 102, 0.5);
+}
+
+.news-panel__close {
+  position: absolute;
+  top: 0.9375rem;
+  right: 0.9375rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(12, 25, 102, 0.6);
+  cursor: pointer;
+}
+.news-panel__close img { width: 1.75rem; height: 1.75rem; }
+.news-panel__close:hover { background: rgba(12, 25, 102, 0.85); }
+.news-panel__close:focus-visible { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.125rem; }
+
+.news-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 2.5rem 2.5rem;
+  overflow-y: auto;
+  line-height: 1.6;
+  scrollbar-color: var(--main-blue) transparent;
+  scrollbar-width: thin;
+}
+.news-panel__date { font-size: 0.875rem; font-weight: 500; color: var(--light-grey); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 48rem) {
+  .news-panel { width: calc(100% - 1.25rem); max-height: calc(100svh - 1.25rem); }
+  .news-panel__headline { margin: 0 1.25rem 1.25rem; font-size: var(--text-header); }
+  .news-panel__body { padding: 1.25rem 1.25rem 1.875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card,
+  .news-panel,
+  .news-panel::backdrop { transition: none; }
+  .news-card:hover,
+  .news-card:has(.news-card__open:focus-visible) { transform: none; }
+}

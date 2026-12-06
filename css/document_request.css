@@ -1,0 +1,428 @@
+/* Document Request pages (signed in): choosing a document, then the request details.
+   Colors, header and account menu come from main_page.css */
+
+/* ---------- Page ---------- */
+.docs {
+  width: min(78.0625rem, 100% - 2.5rem); /* 1249 in the design */
+  margin: 1.875rem auto 5rem;
+}
+.docs > .back-link,
+.details > .back-link { margin-bottom: 1.25rem; }
+
+/* ---------- Document dropdown (the grey box of the design) ---------- */
+.doc-picker { position: relative; }
+.doc-picker__select {
+  width: 100%;
+  height: 4.375rem;
+  padding: 0 4.375rem 0 1.875rem;
+  border: 0;
+  border-block: 0.1875rem solid var(--main-blue); /* top and bottom; same thickness as the service card lines */
+  border-radius: 0.9375rem;
+  background: var(--main-white);
+  box-shadow: 0 0.25rem 1rem rgba(12, 25, 102, 0.15);
+  font: inherit;
+  font-size: var(--text-header);
+  font-weight: 700;
+  color: var(--dark-blue);
+  text-overflow: ellipsis;
+  appearance: none;
+  cursor: pointer;
+}
+.doc-picker__select:invalid { font-weight: 500; color: var(--light-grey); } /* nothing chosen yet */
+.doc-picker__select option { font-size: inherit; font-weight: 500; color: var(--black); } /* list items: same size as the box */
+.doc-picker__select:hover { box-shadow: 0 0.5rem 1.5rem rgba(12, 25, 102, 0.25); }
+.doc-picker__select:focus-visible { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.25rem; }
+
+.doc-picker__arrow {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--main-blue);
+  transform: translateY(-50%);
+  pointer-events: none; /* clicks go to the dropdown */
+}
+.doc-picker__arrow img { width: 1.5rem; height: 1.5rem; }
+
+.docs__hint {
+  margin-top: 2.5rem;
+  padding: 3.125rem 1.25rem;
+  border: 0.125rem dashed rgba(12, 25, 102, 0.2);
+  border-radius: 1.25rem;
+  color: var(--light-grey);
+  text-align: center;
+}
+
+/* ---------- One form per document; only the chosen one shows ----------
+   Browsers without :has() show every form instead, each still works on its own */
+.doc-form {
+  flex-direction: column;
+  gap: 1.5625rem;
+  margin-top: 3.125rem;
+}
+.doc-form { display: flex; }
+@supports selector(:has(*)) {
+  .doc-form { display: none; }
+  .docs:not(:has(#doc-type option[value=""]:checked)) .docs__hint { display: none; }
+  .docs:has(#doc-type option[value="barangayCertificate"]:checked) #doc-barangayCertificate,
+  .docs:has(#doc-type option[value="certificateOfResidency"]:checked) #doc-certificateOfResidency,
+  .docs:has(#doc-type option[value="certificateOfIndigency"]:checked) #doc-certificateOfIndigency,
+  .docs:has(#doc-type option[value="firstTimeJobSeeker"]:checked) #doc-firstTimeJobSeeker,
+  .docs:has(#doc-type option[value="communityTaxCertificate"]:checked) #doc-communityTaxCertificate { display: flex; }
+}
+
+.doc-form__title {
+  font-size: var(--text-subtitle);
+  font-weight: 800;
+  color: var(--dark-blue);
+}
+
+/* ---------- Requirement cards ---------- */
+/* Cards share each row equally, whether a document has 2 or 3 of them */
+.requirements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.requirement {
+  display: flex;
+  flex: 1 1 min(100%, 22.5rem);
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5625rem;
+  border-inline: 0.3125rem solid var(--main-blue); /* left and right */
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  box-shadow: 0 0.25rem 1rem rgba(12, 25, 102, 0.15);
+}
+.requirement--wide { flex-basis: 100%; }
+
+.requirement__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0;
+  font-size: var(--text-header);
+  font-weight: 700;
+  color: var(--dark-blue);
+}
+.requirement__tag {
+  padding: 0.125rem 0.625rem;
+  border-radius: 62.5rem;
+  background: rgba(107, 107, 107, 0.12);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--light-grey);
+}
+.requirement__hint { font-size: 0.875rem; line-height: 1.4; color: var(--light-grey); }
+
+/* Required fields get a red asterisk after their name (requirement cards, Purpose, and the
+   request details fields). Screen readers already say "required", so it is hidden from them */
+.requirement:has(.requirement__file:required) .requirement__name > span:first-child::after,
+.requirement__group:has(input:required) > legend::after,
+.field:has(input:required) > label::after,
+.field:has(input:required) > legend::after {
+  content: " *";
+  content: " *" / "";
+  color: var(--main-red);
+}
+
+.requirement__file {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--light-grey);
+  cursor: pointer;
+}
+.requirement__file::file-selector-button {
+  margin-right: 0.75rem;
+  padding: 0.625rem 1.125rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: var(--main-blue);
+  font: inherit;
+  font-weight: 700;
+  color: var(--main-white);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.requirement__file:hover::file-selector-button { background: var(--dark-blue); }
+.requirement__file:focus-visible { outline: none; }
+.requirement__file:focus-visible::file-selector-button { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.125rem; }
+/* A required file has been chosen */
+.requirement:has(.requirement__file:required:valid) { border-inline-color: var(--light-blue); }
+
+/* Purpose (Certificate of Indigency) */
+.requirement__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.requirement__group > legend { margin-bottom: 0.5rem; } /* a legend ignores the fieldset's gap */
+
+/* ---------- Pill-shaped choices (purpose, sex) ---------- */
+.choices { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.choices { padding-top: 0.25rem; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 0.125rem solid var(--main-blue);
+  border-radius: 62.5rem;
+  font-weight: 500;
+  color: var(--main-blue);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.choice input {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--main-blue);
+  cursor: pointer;
+}
+.choice:hover { background: rgba(0, 56, 168, 0.06); }
+.choice:has(input:checked) { background: rgba(0, 56, 168, 0.12); font-weight: 700; color: var(--dark-blue); }
+.choice:has(input:focus-visible) { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.125rem; }
+
+/* "Other" purpose: the text box shows once Other is picked */
+.purpose-other { max-width: 31.25rem; margin-top: 0.375rem; }
+@supports selector(:has(*)) {
+  .purpose-other { display: none; }
+  .requirement__group:has(.choice--other input:checked) .purpose-other { display: block; }
+}
+
+/* ---------- Text fields ---------- */
+.field-input {
+  width: 100%;
+  height: 3.125rem;
+  padding: 0 0.75rem;
+  border: 0.125rem solid var(--main-blue);
+  border-radius: 0.625rem;
+  background: var(--main-white);
+  font: inherit;
+  color: var(--black);
+}
+.field-input::placeholder { color: var(--light-grey); }
+.field-input:focus-visible { outline: 0.1875rem solid rgba(0, 56, 168, 0.3); outline-offset: 0; border-color: var(--dark-blue); }
+
+/* ---------- Next / Submit, error and hint ---------- */
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* Problem found when the form is sent (e.g. a file too big); hidden while empty */
+.form-error { font-size: 0.875rem; color: var(--main-red); text-align: center; }
+.form-error:empty { display: none; }
+
+
+.text-link {
+  display: flex;
+  padding: 0.625rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.text-link--red { color: var(--main-red); }
+.text-link:hover,
+.text-link:focus-visible {
+  text-decoration: underline from-font;
+  text-underline-position: from-font;
+}
+
+/* Next stays locked until the form is complete (like sign-up step 2): the real button
+   is hidden and a greyed-out copy takes its place, with a hint above it */
+.form-next-locked { display: none; cursor: not-allowed; opacity: 0.45; }
+.form-hint { display: none; font-size: var(--text-small); color: var(--main-red); text-align: center; }
+.request-form:invalid .form-next { display: none; }
+.request-form:invalid .form-next-locked { display: flex; }
+.request-form:invalid .form-hint { display: block; }
+@supports selector(:has(*)) {
+  /* "Other" purpose picked but not typed in */
+  .request-form:has(.choice--other input:checked):has(.purpose-other:placeholder-shown) .form-next { display: none; }
+  .request-form:has(.choice--other input:checked):has(.purpose-other:placeholder-shown) .form-next-locked { display: flex; }
+  .request-form:has(.choice--other input:checked):has(.purpose-other:placeholder-shown) .form-hint { display: block; }
+}
+
+/* ======================================================================
+   Request details page (document_details.html)
+   ====================================================================== */
+.details {
+  width: min(56.25rem, 100% - 2.5rem);
+  margin: 1.875rem auto 5rem;
+}
+.details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1875rem;
+  padding: 3.125rem;
+  border-block: 0.3125rem solid var(--main-blue); /* top and bottom */
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  box-shadow: 0 0.25rem 1rem rgba(12, 25, 102, 0.15);
+}
+
+.details__heading { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.details__title {
+  font-size: var(--text-title);
+  line-height: 3.125rem;
+  font-weight: 800;
+  color: var(--dark-blue);
+}
+.details__document {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 62.5rem;
+  background: rgba(0, 56, 168, 0.08);
+  font-weight: 700;
+  color: var(--main-blue);
+}
+.details__document-label { font-size: var(--text-small); font-weight: 500; color: var(--light-grey); }
+
+.details__fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5625rem 1.875rem;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field--wide { grid-column: 1 / -1; }
+.field > label,
+.field > legend {
+  padding: 0;
+  font-weight: 500;
+  color: var(--dark-blue);
+}
+.field > legend { margin-bottom: 0.625rem; } /* a legend ignores the fieldset's gap */
+.field .choices { flex-wrap: nowrap; padding-top: 0; }
+.field .choice { flex: 1; justify-content: center; min-height: 3.125rem; padding: 0 0.75rem; }
+
+.details-form .form-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end; /* Submit Request on the right; Back is at the top of the page */
+}
+.details-form .form-hint { flex: 1; text-align: right; }
+
+/* ---------- Fee panel: opens over the page before the request is sent ---------- */
+.fee-panel {
+  width: min(28.125rem, 100% - 2.5rem);
+  margin: auto;
+  padding: 2.5rem 2.1875rem 1.875rem;
+  border: 0;
+  border-block: 0.3125rem solid var(--main-blue); /* top and bottom */
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  color: var(--black);
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgba(12, 25, 102, 0.4);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.2s, transform 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.fee-panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .fee-panel:popover-open { opacity: 0; transform: translateY(1rem); }
+}
+.fee-panel::backdrop {
+  background: rgba(12, 25, 102, 0);
+  transition: background 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.fee-panel:popover-open::backdrop { background: rgba(12, 25, 102, 0.6); }
+@starting-style {
+  .fee-panel:popover-open::backdrop { background: rgba(12, 25, 102, 0); }
+}
+body:has(.fee-panel:popover-open) { overflow: hidden; } /* the page behind doesn't scroll */
+
+.fee-panel__title { font-size: var(--text-header); font-weight: 700; color: var(--dark-blue); }
+.fee-panel__fee { display: flex; flex-direction: column; gap: 0.625rem; line-height: 1.5; }
+.fee-panel__amount {
+  font-size: var(--text-title);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--main-red);
+}
+.fee-panel__fee--free .fee-panel__amount { color: var(--main-blue); }
+.fee-panel__actions { display: flex; flex-direction: column; align-items: center; gap: 0.625rem; margin-top: 0.625rem; }
+
+/* The fee text, or the free text for a Certificate of Indigency (from the document_type value) */
+.fee-panel__fee--free { display: none; }
+@supports selector(:has(*)) {
+  .details-form:has(input[name="document_type"][value="certificateOfIndigency"]) .fee-panel__fee--paid { display: none; }
+  .details-form:has(input[name="document_type"][value="certificateOfIndigency"]) .fee-panel__fee--free { display: flex; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 48rem) {
+  .docs { margin: 1.875rem auto 2.5rem; }
+  .doc-picker__select {
+    height: 3.5rem;
+    padding: 0 3.5rem 0 1.25rem;
+    font-size: var(--text-body);
+  }
+  .doc-picker__arrow { right: 0.875rem; width: 1.875rem; height: 1.875rem; }
+  .doc-picker__arrow img { width: 1.25rem; height: 1.25rem; }
+  .docs__hint { margin-top: 1.875rem; padding: 2.5rem 1.25rem; }
+
+  .doc-form { margin-top: 2.5rem; gap: 1.25rem; }
+  .doc-form__title { font-size: var(--text-header); }
+  .requirements { gap: 1.25rem; }
+  .requirement { padding: 1.25rem; }
+  .choice { flex: 1 1 auto; justify-content: center; }
+
+
+  .details { margin: 1.875rem auto 2.5rem; }
+  .details-form { gap: 1.875rem; padding: 1.875rem 1.25rem; }
+  .details__title { font-size: var(--text-subtitle); line-height: 2.5rem; }
+  .details__fields { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .details-form .form-actions { flex-direction: column; justify-content: center; }
+  .details-form .form-hint { flex: none; text-align: center; }
+
+  .fee-panel { width: calc(100% - 2.5rem); padding: 2.1875rem 1.25rem 1.5625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fee-panel,
+  .fee-panel::backdrop,
+  .choice,
+  .requirement__file::file-selector-button { transition: none; }
+}
