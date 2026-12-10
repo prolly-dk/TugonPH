@@ -1,0 +1,131 @@
+/* ------ SECTION 1: REPORT FORM ---- */
+/* FIELDS */
+.Report_Fields { display: flex; flex-direction: column; gap: 1.5625rem; }
+
+/* FIELD HINTS */
+.Field_Hint { font-size: 0.875rem; line-height: 1.4; color: var(--light-grey); }
+.Field_Label_Row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+/* ISSUE DROPDOWN */
+.Select_Wrap { position: relative; }
+.Select_Wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-right: 0.1875rem solid var(--main-blue);
+  border-bottom: 0.1875rem solid var(--main-blue);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.Field_Select {
+  padding-right: 3rem;
+  font-weight: 500;
+  color: var(--dark-blue);
+  appearance: none;
+  cursor: pointer;
+}
+.Field_Select:invalid { color: var(--light-grey); }
+.Field_Select option { color: var(--black); }
+
+/* OTHER ISSUE BOX */
+@supports selector(:has(*)) {
+  .Report_Other { display: none; }
+  .Field:has(.Field_Select option[value="other"]:checked) .Report_Other { display: block; }
+}
+
+/* Report button, locked while the Others box is empty */
+@supports selector(:has(*)) {
+  .Report_Form:has(#report-title option[value="other"]:checked):has(#report-title-other:placeholder-shown) .Form_Next { display: none; }
+  .Report_Form:has(#report-title option[value="other"]:checked):has(#report-title-other:placeholder-shown) .Form_Next_Locked { display: flex; }
+  .Report_Form:has(#report-title option[value="other"]:checked):has(#report-title-other:placeholder-shown) .Form_Hint { display: block; }
+}
+
+/* ACTIONS */
+.Report_Form .Form_Actions { gap: 1rem; }
+/* Report button */
+.Report_Form .Form_Actions .Red_Button_Wide { width: 12.5rem; }
+/* Clear button */
+.Report_Clear { align-items: center; gap: 0.5rem; border-radius: 0.375rem; }
+.Report_Clear:active { background: rgba(206, 17, 38, 0.06); text-decoration: underline from-font; }
+.Report_Clear:focus-visible { outline: 0.1875rem solid var(--dark-blue); outline-offset: 0.125rem; }
+.Report_Clear_Icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  -webkit-mask: url('../assets/Icons/icon-clear.svg') center / contain no-repeat;
+  mask: url('../assets/Icons/icon-clear.svg') center / contain no-repeat;
+}
+
+/* ------ SECTION 2: CONFIRMATION PANEL ---- */
+.Report_Panel {
+  width: min(28.125rem, 100% - 2.5rem);
+  margin: auto;
+  padding: 2.5rem 2.1875rem 1.875rem;
+  border: 0;
+  border-block: 0.3125rem solid var(--main-blue);
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  color: var(--black);
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgba(12, 25, 102, 0.4);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.2s, transform 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.Report_Panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .Report_Panel:popover-open { opacity: 0; transform: translateY(1rem); }
+}
+/* BACKDROP */
+.Report_Panel::backdrop {
+  background: rgba(12, 25, 102, 0);
+  transition: background 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.Report_Panel:popover-open::backdrop { background: rgba(12, 25, 102, 0.6); }
+@starting-style {
+  .Report_Panel:popover-open::backdrop { background: rgba(12, 25, 102, 0); }
+}
+/* PAGE BEHIND THE PANEL */
+body:has(.Report_Panel:popover-open) { overflow: hidden; }
+
+.Report_Panel_Title { font-size: var(--text-header); font-weight: 700; color: var(--dark-blue); }
+.Report_Panel p { line-height: 1.5; }
+/* PANEL ACTIONS */
+.Report_Panel_Actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.625rem;
+}
+
+/* CONFIRM OR DONE */
+.Report_Panel .Report_Panel_Done { display: none; }
+.Report_Form:invalid .Report_Panel_Confirm { display: none; }
+.Report_Form:invalid .Report_Panel .Report_Panel_Done { display: revert; }
+.Report_Form:invalid .Report_Panel .Report_Panel_Actions.Report_Panel_Done { display: flex; }
+
+/* ------ SECTION 3: PHONES ---- */
+@media (max-width: 48rem) {
+  .Report_Fields { gap: 1.25rem; }
+  .Report_Form .Form_Actions { gap: 0.75rem; }
+  .Report_Form .Form_Actions .Red_Button_Wide { width: 15.1654rem; }
+  .Report_Clear { order: 1; }
+  .Report_Panel { width: calc(100% - 2.5rem); padding: 2.1875rem 1.25rem 1.5625rem; }
+}
+
+/* ------ SECTION 4: REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+  .Report_Panel,
+  .Report_Panel::backdrop { transition: none; }
+}

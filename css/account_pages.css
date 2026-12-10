@@ -1,4 +1,4 @@
-/* Log In and Sign Up pages */
+/* ------ SECTION 1: COLORS AND TEXT SIZES ---- */
 :root {
   --main-blue: #0038a8;
   --dark-blue: #0c1966;
@@ -7,19 +7,20 @@
   --light-grey: #6b6b6b;
   --black: #000000;
 
-  --text-subtitle: 1.75rem; 
-  --text-header: 1.375rem;  
-  --text-body: 1rem;        
-  --text-small: 0.75rem;    
+  --text-subtitle: 1.75rem;
+  --text-header: 1.375rem;
+  --text-body: 1rem;
+  --text-small: 0.75rem;
 }
 
+/* ------ SECTION 2: PAGE BASICS ---- */
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
   background:
     linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
-    linear-gradient(to bottom, rgba(1, 156, 239, 0.25), rgba(0, 56, 168, 0.25) 99.99%), /* Light Blue to Main Blue, at 25% */
+    linear-gradient(to bottom, rgba(1, 156, 239, 0.25), rgba(0, 56, 168, 0.25) 99.99%),
     var(--main-white);
   font-family: 'Roboto', sans-serif;
   font-size: var(--text-body);
@@ -31,9 +32,9 @@ p, h1 { margin: 0; }
 a { color: inherit; text-decoration: none; }
 img { display: block; }
 
-
-.auth {
-  position: relative; /* the Back button sits in its upper left corner */
+/* ------ SECTION 3: PAGE LAYOUT ---- */
+.Auth {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -44,58 +45,58 @@ img { display: block; }
   padding: 1.5rem 0.375rem;
 }
 
-.auth > .back-link { position: absolute; top: 1.5rem; left: 1.5rem; }
-.auth__logo { display: block; }
-.auth__logo img { width: 10.0383rem; height: 3.8125rem; } /* header logo, 421.28 × 160 */
+/* Back button */
+.Auth > .Back_Link { position: absolute; top: 1.5rem; left: 1.5rem; }
+/* LOGO */
+.Auth_Logo { display: block; }
+.Auth_Logo img { width: 10.0383rem; height: 3.8125rem; }
 
-.auth-box {
+/* ------ SECTION 4: FORM BOX ---- */
+.Auth_Box {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5625rem; /* minimum spacing once the content fills the box */
+  gap: 1.5625rem;
   padding: 3.125rem;
   background: var(--main-white);
   border-radius: 0.9375rem;
 }
-.auth-box--login { width: 25rem; min-height: 31.25rem; }
-.auth-box--signup { width: 31.25rem; min-height: 46.875rem; }
+.Auth_Box_Login { width: 25rem; min-height: 31.25rem; }
+.Auth_Box_Signup { width: 31.25rem; min-height: 46.875rem; }
 
-/* Password step has little content: keep the fields right under the heading
-   (same spacing as the Barangay ID step) and the buttons at the bottom */
-.auth-box--step-password { justify-content: flex-start; }
-.auth-box--step-password .auth-actions { margin-top: auto; }
+.Auth_Box_Step_Password { justify-content: flex-start; }
+.Auth_Box_Step_Password .Auth_Actions { margin-top: auto; }
 
-/* ---------- Heading ---------- */
-.auth-heading {
+/* HEADING */
+.Auth_Heading {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2.5625rem;
   color: var(--dark-blue);
   text-align: center;
-
   white-space: nowrap;
 }
-.auth-heading--spaced { gap: 4.875rem; }
-.auth-title { font-size: var(--text-subtitle); font-weight: 500; color: var(--dark-blue); }
-.auth-subtitle { font-size: var(--text-header); font-style: italic; }
+.Auth_Heading_Spaced { gap: 4.875rem; }
+.Auth_Title { font-size: var(--text-subtitle); font-weight: 500; color: var(--dark-blue); }
+.Auth_Subtitle { font-size: var(--text-header); font-style: italic; }
 
-/* ---------- Fields ---------- */
-.auth-fields {
+/* FIELDS */
+.Auth_Fields {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.625rem;
   width: 100%;
 }
-.auth-field {
+.Auth_Field {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
   width: 100%;
 }
-.auth-input {
+.Auth_Input {
   width: 100%;
   height: 3.125rem;
   padding: 0 0.75rem;
@@ -105,59 +106,59 @@ img { display: block; }
   font: inherit;
   color: var(--black);
 }
-/* Required fields on the log in and sign-up pages get a red asterisk (fields and the two consent
-   boxes). Screen readers already say "required", so the asterisk is hidden from them (the "/ ''" part) */
-.auth-field:has(.auth-input:required) > label::after,
-.consent__check:has(input:required) > span::after {
+/* REQUIRED ASTERISK */
+.Auth_Field:has(.Auth_Input:required) > label::after,
+.Consent_Check:has(input:required) > span::after {
   content: " *";
   content: " *" / "";
   color: var(--main-red);
 }
-.auth-hint { font-size: var(--text-small); color: var(--light-grey); }
-.auth-forgot { align-self: flex-end; font-size: var(--text-small); color: var(--main-red); } /* under the right edge of the field */
+.Auth_Hint { font-size: var(--text-small); color: var(--light-grey); }
+/* Forgot Password link */
+.Auth_Forgot { align-self: flex-end; font-size: var(--text-small); color: var(--main-red); }
 
-/* Problem found when the form is sent (e.g. Barangay ID not found); hidden while empty */
-.auth-error {
+/* ERROR MESSAGE */
+.Auth_Error {
   width: 100%;
   font-size: 0.875rem;
   color: var(--main-red);
   text-align: center;
 }
-.auth-error:empty { display: none; }
-.auth-forgot:hover { text-decoration: underline; }
+.Auth_Error:empty { display: none; }
+.Auth_Forgot:hover { text-decoration: underline; }
 
-.auth-check { width: 9.375rem; height: 9.375rem; }
+/* CHECK MARK */
+.Auth_Check { width: 9.375rem; height: 9.375rem; }
 
-/* ---------- Buttons ---------- */
-/* Everything here is as wide as the fields above, so all the edges line up */
-.auth-actions {
+/* ACTIONS */
+.Auth_Actions {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.625rem;
   width: 100%;
 }
-.auth-actions .blue-button { width: 100%; }
+.Auth_Actions .Blue_Button { width: 100%; }
 
-
-/* Text Button: Create Account, Exit, Back */
-.text-link { display: flex; padding: 0.625rem; }
-.text-link--blue { color: var(--main-blue); }
-.text-link--red { color: var(--main-red); }
-.text-link:hover,
-.text-link:focus-visible {
+/* Text link buttons (Create Account, Exit, Back) */
+.Text_Link { display: flex; padding: 0.625rem; }
+.Text_Link_Blue { color: var(--main-blue); }
+.Text_Link_Red { color: var(--main-red); }
+.Text_Link:hover,
+.Text_Link:focus-visible {
   text-decoration: underline from-font;
   text-underline-position: from-font;
 }
 
-/* ---------- Continue with Google / Facebook (visual only) ---------- */
-.social-login {
+/* ------ SECTION 5: SOCIAL LOG IN ---- */
+.Social_Login {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
   width: 100%;
 }
-.social-button {
+/* Google and Facebook buttons */
+.Social_Button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,11 +174,11 @@ img { display: block; }
   color: var(--black);
   cursor: pointer;
 }
-.social-button:hover { background: rgba(0, 56, 168, 0.05); }
-.social-button img { width: 1.25rem; height: 1.25rem; }
+.Social_Button:hover { background: rgba(0, 56, 168, 0.05); }
+.Social_Button img { width: 1.25rem; height: 1.25rem; }
 
-/* "or" between the social buttons and the main button */
-.auth-or {
+/* OR DIVIDER */
+.Auth_Or {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -185,28 +186,29 @@ img { display: block; }
   font-size: var(--text-small);
   color: var(--light-grey);
 }
-.auth-or::before,
-.auth-or::after {
+.Auth_Or::before,
+.Auth_Or::after {
   content: '';
   flex: 1;
   border-top: 0.0625rem solid currentColor;
 }
 
-/* ---------- Terms and Data Privacy consent (sign-up step 2) ---------- */
-.consent {
+/* ------ SECTION 6: CONSENT ---- */
+.Consent {
   display: flex;
   flex-direction: column;
   gap: 0.9375rem;
   width: 100%;
 }
-.consent__check {
+/* CHECKBOX */
+.Consent_Check {
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
   font-size: 0.875rem;
   cursor: pointer;
 }
-.consent__check input {
+.Consent_Check input {
   flex-shrink: 0;
   width: 1.125rem;
   height: 1.125rem;
@@ -214,10 +216,11 @@ img { display: block; }
   accent-color: var(--main-blue);
   cursor: pointer;
 }
-.consent__details { margin: 0.375rem 0 0 1.75rem; font-size: var(--text-small); }
-.consent__details summary { color: var(--main-blue); cursor: pointer; }
-.consent__details summary:hover { text-decoration: underline; }
-.consent__text {
+/* TERMS AND PRIVACY TEXT */
+.Consent_Details { margin: 0.375rem 0 0 1.75rem; font-size: var(--text-small); }
+.Consent_Details summary { color: var(--main-blue); cursor: pointer; }
+.Consent_Details summary:hover { text-decoration: underline; }
+.Consent_Text {
   max-height: 12.5rem;
   margin-top: 0.5rem;
   padding: 0.75rem;
@@ -226,39 +229,36 @@ img { display: block; }
   border-radius: 0.625rem;
   line-height: 1.5;
 }
-.consent__text h2 { margin: 0.75rem 0 0.25rem; font-size: var(--text-small); color: var(--dark-blue); }
-.consent__text ul { margin: 0; padding-left: 1.125rem; }
-.consent__updated { font-style: italic; }
-.consent__hint { display: none; font-size: var(--text-small); color: var(--main-red); text-align: center; }
+.Consent_Text h2 { margin: 0.75rem 0 0.25rem; font-size: var(--text-small); color: var(--dark-blue); }
+.Consent_Text ul { margin: 0; padding-left: 1.125rem; }
+.Consent_Updated { font-style: italic; }
+.Consent_Hint { display: none; font-size: var(--text-small); color: var(--main-red); text-align: center; }
 
-/* Next stays locked until both boxes are checked: the real link is hidden and a
-   greyed-out copy takes its place, so it can't be clicked or reached by keyboard.
-   Browsers without :has() skip this and show the normal Next button. */
-.auth-next-locked { display: none; cursor: not-allowed; opacity: 0.45; }
+/* Next button, locked */
+.Auth_Next_Locked { display: none; cursor: not-allowed; opacity: 0.45; }
 @supports selector(:has(*)) {
-  .auth-box:has(#agree-terms:not(:checked), #agree-privacy:not(:checked)) .auth-next { display: none; }
-  .auth-box:has(#agree-terms:not(:checked), #agree-privacy:not(:checked)) .auth-next-locked,
-  .auth-box:has(#agree-terms:not(:checked), #agree-privacy:not(:checked)) .consent__hint { display: flex; justify-content: center; }
+  .Auth_Box:has(#agree-terms:not(:checked), #agree-privacy:not(:checked)) .Auth_Next { display: none; }
+  .Auth_Box:has(#agree-terms:not(:checked), #agree-privacy:not(:checked)) .Auth_Next_Locked,
+  .Auth_Box:has(#agree-terms:not(:checked), #agree-privacy:not(:checked)) .Consent_Hint { display: flex; justify-content: center; }
 }
 
-/* ---------- Mobile ---------- */
+/* ------ SECTION 7: PHONES ---- */
 @media (max-width: 48rem) {
-  .auth-box {
+  .Auth_Box {
     width: min(21.875rem, 100%);
     padding: 3.125rem 2.34375rem;
   }
-  .auth-box--login,
-  .auth-box--step-3,
-  .auth-box--step-password { min-height: 31.25rem; }
-  .auth-box--step-1 { min-height: 43.75rem; }
-  .auth-box--step-2 { min-height: 45.3125rem; }
-  .auth-heading--spaced { gap: 2.5625rem; } /* same on every sign-up step, so the title doesn't jump */
+  .Auth_Box_Login,
+  .Auth_Box_Step_3,
+  .Auth_Box_Step_Password { min-height: 31.25rem; }
+  .Auth_Box_Step_1 { min-height: 43.75rem; }
+  .Auth_Box_Step_2 { min-height: 45.3125rem; }
+  .Auth_Heading_Spaced { gap: 2.5625rem; }
 
-  .auth-check { width: 7.8125rem; height: 7.8125rem; }
+  .Auth_Check { width: 7.8125rem; height: 7.8125rem; }
 
-  /* Arrow only, so it stays clear of the logo; the word stays for screen readers */
-  .auth > .back-link { top: 1rem; left: 1rem; }
-  .auth > .back-link span {
+  .Auth > .Back_Link { top: 1rem; left: 1rem; }
+  .Auth > .Back_Link span {
     position: absolute;
     width: 0.0625rem;
     height: 0.0625rem;

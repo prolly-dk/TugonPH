@@ -7,57 +7,58 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/shared.css"> <!-- buttons and back-to-top arrow -->
+  <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/account_pages.css">
-  <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
 </head>
 <body>
-  <main class="auth" id="top">
-    <!-- Back one step -->
-    <a class="back-link" href="signup.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
-    <a class="auth__logo" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+  <main class="Auth" id="top">
+
+    <!-- ------ SECTION 1: BACK AND LOGO ---- -->
+    <!-- Back button -->
+    <a class="Back_Link" href="signup.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
+    <a class="Auth_Logo" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
       <img src="../assets/Logo/tugon-logo-header.svg" alt="">
     </a>
 
-    <!-- Sign up, step 2  -->
-    <!-- Backend: handles this form (see HANDOFF.md) -->
-    <form class="auth-box auth-box--signup auth-box--step-2" method="post" aria-labelledby="signup-title">
-      <div class="auth-heading auth-heading--spaced">
-        <h1 class="auth-title" id="signup-title" data-i18n="signup.title">Sign Up</h1>
-        <p class="auth-subtitle" data-i18n="signup.step2.subtitle">Barangay ID Credentials</p>
+    <!-- ------ SECTION 2: SIGN-UP FORM: STEP 2 ---- -->
+    <form class="Auth_Box Auth_Box_Signup Auth_Box_Step_2" method="post" aria-labelledby="signup-title">
+      <div class="Auth_Heading Auth_Heading_Spaced">
+        <h1 class="Auth_Title" id="signup-title" data-i18n="signup.title">Sign Up</h1>
+        <p class="Auth_Subtitle" data-i18n="signup.step2.subtitle">Barangay ID Credentials</p>
       </div>
 
-      <div class="auth-fields">
-        <div class="auth-field">
+      <!-- FIELDS -->
+      <div class="Auth_Fields">
+        <div class="Auth_Field">
           <label for="signup-first-name" data-i18n="signup.step2.firstName">First Name</label>
-          <input class="auth-input" id="signup-first-name" name="first_name" type="text" autocomplete="given-name" required>
+          <input class="Auth_Input" id="signup-first-name" name="first_name" type="text" autocomplete="given-name" required>
         </div>
-        <div class="auth-field">
+        <div class="Auth_Field">
           <label for="signup-middle-name" data-i18n="signup.step2.middleName">Middle Name</label>
-          <input class="auth-input" id="signup-middle-name" name="middle_name" type="text" autocomplete="additional-name">
+          <input class="Auth_Input" id="signup-middle-name" name="middle_name" type="text" autocomplete="additional-name">
         </div>
-        <div class="auth-field">
+        <div class="Auth_Field">
           <label for="signup-last-name" data-i18n="signup.step2.lastName">Last Name</label>
-          <input class="auth-input" id="signup-last-name" name="last_name" type="text" autocomplete="family-name" required>
+          <input class="Auth_Input" id="signup-last-name" name="last_name" type="text" autocomplete="family-name" required>
         </div>
-        <div class="auth-field">
+        <div class="Auth_Field">
           <label for="signup-id-number" data-i18n="signup.step2.idNumber">ID No.</label>
-          <input class="auth-input" id="signup-id-number" name="barangay_id" type="text" autocomplete="off" required>
+          <input class="Auth_Input" id="signup-id-number" name="barangay_id" type="text" autocomplete="off" required>
         </div>
       </div>
 
-      <!-- Both boxes must be checked before Next appears (see .auth-next in account_pages.css);
-           they are also required, so the form can't be sent without them -->
-      <div class="consent">
-        <div class="consent__item">
-          <label class="consent__check">
+      <!-- CONSENT -->
+      <div class="Consent">
+        <!-- TERMS AND CONDITIONS -->
+        <div class="Consent_Item">
+          <label class="Consent_Check">
             <input type="checkbox" id="agree-terms" name="agree_terms" required>
             <span data-i18n="signup.step2.agreeTerms">I agree to Terms and Conditions</span>
           </label>
-          <details class="consent__details">
+          <details class="Consent_Details">
             <summary data-i18n="signup.step2.termsLink">Terms and Conditions</summary>
-            <div class="consent__text">
-              <p class="consent__updated" data-i18n="terms.updated">Last updated: November 2026</p>
+            <div class="Consent_Text">
+              <p class="Consent_Updated" data-i18n="terms.updated">Last updated: November 2026</p>
               <div data-i18n-sections="terms.sections">
                 <h2>1. About Tugon</h2>
                 <p>Tugon is the online service desk of Barangay Manuyo Tres. It lets registered residents read barangay news, request barangay documents and report issues within the barangay without going to the barangay hall.</p>
@@ -86,14 +87,15 @@
           </details>
         </div>
 
-        <div class="consent__item">
-          <label class="consent__check">
+        <!-- DATA PRIVACY -->
+        <div class="Consent_Item">
+          <label class="Consent_Check">
             <input type="checkbox" id="agree-privacy" name="agree_privacy" required>
             <span data-i18n="signup.step2.agreePrivacy">Read &amp; consent to Data Privacy Act</span>
           </label>
-          <details class="consent__details">
+          <details class="Consent_Details">
             <summary data-i18n="signup.step2.privacyLink">Data Privacy Act</summary>
-            <div class="consent__text">
+            <div class="Consent_Text">
               <p data-i18n="privacyNotice.intro">Barangay Manuyo Tres values your privacy and handles your personal data in line with the Data Privacy Act of 2012 (Republic Act No. 10173) and the rules of the National Privacy Commission.</p>
               <div data-i18n-sections="privacyNotice.sections">
                 <h2>What we collect</h2>
@@ -121,24 +123,29 @@
           </details>
         </div>
 
-        <p class="consent__hint" data-i18n="signup.step2.consentHint">Check both boxes to continue</p>
+        <p class="Consent_Hint" data-i18n="signup.step2.consentHint">Check both boxes to continue</p>
       </div>
 
-      <p class="auth-error" role="alert"></p>
+      <!-- ERROR MESSAGE -->
+      <p class="Auth_Error" role="alert"></p>
 
-      <div class="auth-actions">
-        <button class="blue-button auth-next" type="submit">
+      <!-- ACTIONS -->
+      <div class="Auth_Actions">
+        <!-- Next button -->
+        <button class="Blue_Button Auth_Next" type="submit">
           <span data-i18n="signup.next">Next</span>
         </button>
-        <span class="blue-button auth-next-locked" aria-disabled="true">
+        <!-- Next button, locked -->
+        <span class="Blue_Button Auth_Next_Locked" aria-disabled="true">
           <span data-i18n="signup.next">Next</span>
         </span>
-        <a class="text-link text-link--red" href="signup.html" data-i18n="signup.back">Back</a>
+        <!-- Back link -->
+        <a class="Text_Link Text_Link_Red" href="signup.html" data-i18n="signup.back">Back</a>
       </div>
     </form>
   </main>
-  <!-- Back to the top of the page -->
-  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
     <img src="../assets/Icons/icon-dropdown.svg" alt="">
   </a>
 </body>

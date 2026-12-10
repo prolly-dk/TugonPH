@@ -7,85 +7,97 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- main_page.css gives the shared header and colors; document_request.css the document pages -->
-  <link rel="stylesheet" href="../css/shared.css"> <!-- buttons and back-to-top arrow -->
+  <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/main_page.css">
   <link rel="stylesheet" href="../css/document_request.css">
-  <!-- data-i18n attributes give each text's key in lang/en_lang.json -->
 </head>
 <body>
-  <header class="header" id="top">
-    <a class="header__logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
       <picture>
         <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
         <img src="../assets/Logo/tugon-logo-header.svg" alt="">
       </picture>
     </a>
 
-    <!-- Desktop navigation (Report page is not built yet) -->
-    <nav class="header__nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
-      <a class="text-button" href="news_page.html" data-i18n="common.nav.news">News</a>
-      <a class="text-button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
-      <a class="text-button" href="#" data-i18n="common.nav.report">Report</a>
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
     </nav>
 
-    <!-- Mobile navigation -->
-    <details class="header__menu">
-      <summary class="text-button header__menu-toggle">
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
         <span data-i18n="common.nav.services">Services</span>
-        <img class="header__menu-arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
       </summary>
-      <nav class="header__menu-list" aria-label="Main" data-i18n-aria-label="common.nav.label">
-        <a class="text-button" href="news_page.html" data-i18n="common.nav.news">News</a>
-        <a class="text-button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
-        <a class="text-button" href="#" data-i18n="common.nav.report">Report</a>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
       </nav>
     </details>
 
-    <!-- AI assistant and language: not connected yet -->
-    <div class="header__tools">
-      <button class="icon-button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
+    <!-- HEADER TOOLS -->
+    <div class="Header_Tools">
+      <!-- AI assistant button -->
+      <button class="Icon_Button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
         <img src="../assets/Icons/icon-chat.svg" alt="">
       </button>
-      <button class="icon-button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
         <img src="../assets/Icons/icon-globe.svg" alt="">
       </button>
 
-      <!-- Account: switch account goes to Log In, log out goes to the landing page -->
-      <details class="account-menu">
-        <summary class="account-menu__toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
-          <img class="account-menu__icon" src="../assets/Icons/icon-account.svg" alt="">
-          <img class="account-menu__arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      <!-- ACCOUNT MENU -->
+      <details class="Account_Menu">
+        <!-- Account menu button -->
+        <summary class="Account_Menu_Toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="Account_Menu_Icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="Account_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
         </summary>
-        <div class="account-menu__panel">
-          <!-- SAMPLE DATA: the logged-in user's picture and name. Clicking the picture opens the file picker -->
-          <div class="account-menu__user">
-            <label class="account-menu__photo" for="profile-photo" title="Change profile picture" data-i18n-title="home.profile.changePicture">
-              <img class="account-menu__avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
-              <span class="account-menu__edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
-              <input class="visually-hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*">
+        <div class="Account_Menu_Panel">
+          <!-- USER -->
+          <div class="Account_Menu_User">
+            <!-- Profile picture button -->
+            <label class="Account_Menu_Photo" for="profile-photo" title="Change profile picture (up to 5 MB)" data-i18n-title="home.profile.changePicture">
+              <img class="Account_Menu_Avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="Account_Menu_Edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="Visually_Hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*" data-max-size="5242880">
             </label>
-            <p class="account-menu__name" data-user="name">Juan Perez Dela Cruz</p>
+            <p class="Account_Menu_Name" data-user="name">Juan Perez Dela Cruz</p>
           </div>
-          <nav class="account-menu__list" aria-label="Account" data-i18n-aria-label="common.account.menu">
-            <a class="account-menu__item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
-            <a class="account-menu__item account-menu__item--logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          <!-- ACCOUNT LINKS -->
+          <nav class="Account_Menu_List" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <!-- Switch Account button -->
+            <a class="Account_Menu_Item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <!-- Log Out button -->
+            <a class="Account_Menu_Item Account_Menu_Item_Logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
           </nav>
         </div>
       </details>
     </div>
   </header>
 
-  <main class="docs">
-    <!-- Back one step -->
-    <a class="back-link" href="main_page.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
-    <h1 class="visually-hidden" data-i18n="documents.title">Document Request</h1>
+  <main class="Docs">
 
-    <!-- Choosing a document shows its form below (CSS only, see .doc-form in document_request.css).
-         The option values are the document_type sent with each form. -->
-    <div class="doc-picker">
-      <label class="visually-hidden" for="doc-type" data-i18n="documents.chooseLabel">Document to request</label>
-      <select class="doc-picker__select" id="doc-type" required>
+    <!-- ------ SECTION 2: DOCUMENT PICKER ---- -->
+    <!-- Back button -->
+    <a class="Back_Link" href="main_page.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
+    <h1 class="Visually_Hidden" data-i18n="documents.title">Document Request</h1>
+
+    <!-- DOCUMENT DROPDOWN -->
+    <div class="Doc_Picker">
+      <label class="Visually_Hidden" for="doc-type" data-i18n="documents.chooseLabel">Document to request</label>
+      <select class="Doc_Picker_Select" id="doc-type" required>
         <option value="" disabled selected data-i18n="documents.choose">Choose a document to request</option>
         <option value="barangayCertificate" data-i18n="documents.types.barangayCertificate">Barangay Certificate</option>
         <option value="certificateOfResidency" data-i18n="documents.types.certificateOfResidency">Certificate of Residency</option>
@@ -93,188 +105,222 @@
         <option value="firstTimeJobSeeker" data-i18n="documents.types.firstTimeJobSeeker">First-Time Job Seeker Certification</option>
         <option value="communityTaxCertificate" data-i18n="documents.types.communityTaxCertificate">Community Tax Certificate (Cedula)</option>
       </select>
-      <span class="doc-picker__arrow"><img src="../assets/Icons/icon-dropdown.svg" alt=""></span>
+      <span class="Doc_Picker_Arrow"><img src="../assets/Icons/icon-dropdown.svg" alt=""></span>
     </div>
 
-    <p class="docs__hint" data-i18n="documents.chooseHint">The requirements of the document you choose will show here</p>
+    <p class="Docs_Hint" data-i18n="documents.chooseHint">The requirements of the document you choose will show here</p>
 
-    <!-- Backend: handles these forms. Each one sends document_type plus its files
-         (method="post", enctype="multipart/form-data"; set action to your endpoint).
-         formmethod="get" and formaction="document_details.html" on each Next button only let the
-         static preview open the next page: remove both so the files are really uploaded. -->
-
-    <!-- Barangay Certificate -->
-    <form class="request-form doc-form" id="doc-barangayCertificate" method="post" enctype="multipart/form-data" aria-labelledby="bc-title">
+    <!-- ------ SECTION 3: BARANGAY CERTIFICATE FORM ---- -->
+    <form class="Request_Form Doc_Form" id="doc-barangayCertificate" method="post" enctype="multipart/form-data" aria-labelledby="bc-title">
       <input type="hidden" name="document_type" value="barangayCertificate">
-      <h2 class="doc-form__title" id="bc-title" data-i18n="documents.requirements">Requirements</h2>
-      <ul class="requirements">
-        <li class="requirement">
-          <label class="requirement__name" for="bc-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
-          <p class="requirement__hint" id="bc-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
-          <input class="requirement__file" id="bc-valid-id" name="valid_id" type="file" accept="image/*,.pdf" aria-describedby="bc-valid-id-hint" required>
+      <h2 class="Doc_Form_Title" id="bc-title" data-i18n="documents.requirements">Requirements</h2>
+      <!-- REQUIREMENTS -->
+      <ul class="Requirements">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="bc-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
+          <p class="Requirement_Hint" id="bc-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
+          <input class="Requirement_File" id="bc-valid-id" name="valid_id" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="bc-valid-id-hint bc-valid-id-limit" required>
+          <p class="Requirement_Limit" id="bc-valid-id-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="bc-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span></label>
-          <p class="requirement__hint" id="bc-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
-          <input class="requirement__file" id="bc-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" aria-describedby="bc-residency-hint" required>
+        <li class="Requirement">
+          <label class="Requirement_Name" for="bc-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span></label>
+          <p class="Requirement_Hint" id="bc-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
+          <input class="Requirement_File" id="bc-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="bc-residency-hint bc-residency-limit" required>
+          <p class="Requirement_Limit" id="bc-residency-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="bc-cedula"><span data-i18n="documents.items.cedula.name">Cedula</span> <span class="requirement__tag" data-i18n="documents.optional">Optional</span></label>
-          <p class="requirement__hint" id="bc-cedula-hint" data-i18n="documents.items.cedula.hint">Your Community Tax Certificate</p>
-          <input class="requirement__file" id="bc-cedula" name="cedula" type="file" accept="image/*,.pdf" aria-describedby="bc-cedula-hint">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="bc-cedula"><span data-i18n="documents.items.cedula.name">Cedula</span> <span class="Requirement_Tag" data-i18n="documents.optional">Optional</span></label>
+          <p class="Requirement_Hint" id="bc-cedula-hint" data-i18n="documents.items.cedula.hint">Your Community Tax Certificate</p>
+          <input class="Requirement_File" id="bc-cedula" name="cedula" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="bc-cedula-hint bc-cedula-limit">
+          <p class="Requirement_Limit" id="bc-cedula-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
       </ul>
-      <p class="form-error" role="alert"></p>
-      <div class="form-actions">
-        <p class="form-hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
-        <button class="yellow-button yellow-button--wide form-next" type="submit" formmethod="get" formaction="document_details.html">
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
+        <!-- Next button -->
+        <button class="Yellow_Button Yellow_Button_Wide Form_Next" type="submit" formmethod="get" formaction="document_details.html">
           <span data-i18n="documents.next">Next</span>
         </button>
-        <span class="yellow-button yellow-button--wide form-next-locked" aria-disabled="true">
+        <!-- Next button, locked -->
+        <span class="Yellow_Button Yellow_Button_Wide Form_Next_Locked" aria-disabled="true">
           <span data-i18n="documents.next">Next</span>
         </span>
       </div>
     </form>
 
-    <!-- Certificate of Residency -->
-    <form class="request-form doc-form" id="doc-certificateOfResidency" method="post" enctype="multipart/form-data" aria-labelledby="res-title">
+    <!-- ------ SECTION 4: CERTIFICATE OF RESIDENCY FORM ---- -->
+    <form class="Request_Form Doc_Form" id="doc-certificateOfResidency" method="post" enctype="multipart/form-data" aria-labelledby="res-title">
       <input type="hidden" name="document_type" value="certificateOfResidency">
-      <h2 class="doc-form__title" id="res-title" data-i18n="documents.requirements">Requirements</h2>
-      <ul class="requirements">
-        <li class="requirement">
-          <label class="requirement__name" for="res-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
-          <p class="requirement__hint" id="res-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
-          <input class="requirement__file" id="res-valid-id" name="valid_id" type="file" accept="image/*,.pdf" aria-describedby="res-valid-id-hint" required>
+      <h2 class="Doc_Form_Title" id="res-title" data-i18n="documents.requirements">Requirements</h2>
+      <!-- REQUIREMENTS -->
+      <ul class="Requirements">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="res-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
+          <p class="Requirement_Hint" id="res-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
+          <input class="Requirement_File" id="res-valid-id" name="valid_id" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="res-valid-id-hint res-valid-id-limit" required>
+          <p class="Requirement_Limit" id="res-valid-id-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="res-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span></label>
-          <p class="requirement__hint" id="res-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
-          <input class="requirement__file" id="res-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" aria-describedby="res-residency-hint" required>
+        <li class="Requirement">
+          <label class="Requirement_Name" for="res-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span></label>
+          <p class="Requirement_Hint" id="res-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
+          <input class="Requirement_File" id="res-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="res-residency-hint res-residency-limit" required>
+          <p class="Requirement_Limit" id="res-residency-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="res-cedula"><span data-i18n="documents.items.cedula.name">Cedula</span> <span class="requirement__tag" data-i18n="documents.optional">Optional</span></label>
-          <p class="requirement__hint" id="res-cedula-hint" data-i18n="documents.items.cedula.hint">Your Community Tax Certificate</p>
-          <input class="requirement__file" id="res-cedula" name="cedula" type="file" accept="image/*,.pdf" aria-describedby="res-cedula-hint">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="res-cedula"><span data-i18n="documents.items.cedula.name">Cedula</span> <span class="Requirement_Tag" data-i18n="documents.optional">Optional</span></label>
+          <p class="Requirement_Hint" id="res-cedula-hint" data-i18n="documents.items.cedula.hint">Your Community Tax Certificate</p>
+          <input class="Requirement_File" id="res-cedula" name="cedula" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="res-cedula-hint res-cedula-limit">
+          <p class="Requirement_Limit" id="res-cedula-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
       </ul>
-      <p class="form-error" role="alert"></p>
-      <div class="form-actions">
-        <p class="form-hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
-        <button class="yellow-button yellow-button--wide form-next" type="submit" formmethod="get" formaction="document_details.html">
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
+        <!-- Next button -->
+        <button class="Yellow_Button Yellow_Button_Wide Form_Next" type="submit" formmethod="get" formaction="document_details.html">
           <span data-i18n="documents.next">Next</span>
         </button>
-        <span class="yellow-button yellow-button--wide form-next-locked" aria-disabled="true">
+        <!-- Next button, locked -->
+        <span class="Yellow_Button Yellow_Button_Wide Form_Next_Locked" aria-disabled="true">
           <span data-i18n="documents.next">Next</span>
         </span>
       </div>
     </form>
 
-    <!-- Certificate of Indigency: also asks for the purpose. "Other" shows a text box,
-         and Next stays locked while that box is empty -->
-    <form class="request-form doc-form" id="doc-certificateOfIndigency" method="post" enctype="multipart/form-data" aria-labelledby="ind-title">
+    <!-- ------ SECTION 5: CERTIFICATE OF INDIGENCY FORM ---- -->
+    <form class="Request_Form Doc_Form" id="doc-certificateOfIndigency" method="post" enctype="multipart/form-data" aria-labelledby="ind-title">
       <input type="hidden" name="document_type" value="certificateOfIndigency">
-      <h2 class="doc-form__title" id="ind-title" data-i18n="documents.requirements">Requirements</h2>
-      <ul class="requirements">
-        <li class="requirement">
-          <label class="requirement__name" for="ind-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
-          <p class="requirement__hint" id="ind-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
-          <input class="requirement__file" id="ind-valid-id" name="valid_id" type="file" accept="image/*,.pdf" aria-describedby="ind-valid-id-hint" required>
+      <h2 class="Doc_Form_Title" id="ind-title" data-i18n="documents.requirements">Requirements</h2>
+      <!-- REQUIREMENTS -->
+      <ul class="Requirements">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ind-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
+          <p class="Requirement_Hint" id="ind-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
+          <input class="Requirement_File" id="ind-valid-id" name="valid_id" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ind-valid-id-hint ind-valid-id-limit" required>
+          <p class="Requirement_Limit" id="ind-valid-id-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="ind-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span></label>
-          <p class="requirement__hint" id="ind-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
-          <input class="requirement__file" id="ind-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" aria-describedby="ind-residency-hint" required>
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ind-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span></label>
+          <p class="Requirement_Hint" id="ind-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
+          <input class="Requirement_File" id="ind-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ind-residency-hint ind-residency-limit" required>
+          <p class="Requirement_Limit" id="ind-residency-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement requirement--wide">
-          <fieldset class="requirement__group">
-            <legend class="requirement__name" data-i18n="documents.purpose.title">Purpose</legend>
-            <p class="requirement__hint" data-i18n="documents.purpose.hint">What you will use the certificate for</p>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="purpose" value="medicalAssistance" required><span data-i18n="documents.purpose.medicalAssistance">Medical Assistance</span></label>
-              <label class="choice"><input type="radio" name="purpose" value="educationalAssistance" required><span data-i18n="documents.purpose.educationalAssistance">Educational Assistance</span></label>
-              <label class="choice"><input type="radio" name="purpose" value="financialAid" required><span data-i18n="documents.purpose.financialAid">Financial Aid</span></label>
-              <label class="choice"><input type="radio" name="purpose" value="burialAid" required><span data-i18n="documents.purpose.burialAid">Burial Aid</span></label>
-              <label class="choice choice--other"><input type="radio" name="purpose" value="other" required><span data-i18n="documents.purpose.other">Other</span></label>
+        <!-- PURPOSE -->
+        <li class="Requirement Requirement_Wide">
+          <fieldset class="Requirement_Group">
+            <legend class="Requirement_Name" data-i18n="documents.purpose.title">Purpose</legend>
+            <p class="Requirement_Hint" data-i18n="documents.purpose.hint">What you will use the certificate for</p>
+            <!-- PURPOSE CHOICES -->
+            <div class="Choices">
+              <label class="Choice"><input type="radio" name="purpose" value="medicalAssistance" required><span data-i18n="documents.purpose.medicalAssistance">Medical Assistance</span></label>
+              <label class="Choice"><input type="radio" name="purpose" value="educationalAssistance" required><span data-i18n="documents.purpose.educationalAssistance">Educational Assistance</span></label>
+              <label class="Choice"><input type="radio" name="purpose" value="financialAid" required><span data-i18n="documents.purpose.financialAid">Financial Aid</span></label>
+              <label class="Choice"><input type="radio" name="purpose" value="burialAid" required><span data-i18n="documents.purpose.burialAid">Burial Aid</span></label>
+              <label class="Choice Choice_Other"><input type="radio" name="purpose" value="other" required><span data-i18n="documents.purpose.other">Other</span></label>
             </div>
-            <input class="field-input purpose-other" name="purpose_other" type="text" maxlength="100" placeholder="Type the purpose" data-i18n-placeholder="documents.purpose.otherPlaceholder" aria-label="Other purpose" data-i18n-aria-label="documents.purpose.otherLabel">
+            <input class="Field_Input Purpose_Other" name="purpose_other" type="text" maxlength="100" placeholder="Type the purpose" data-i18n-placeholder="documents.purpose.otherPlaceholder" aria-label="Other purpose" data-i18n-aria-label="documents.purpose.otherLabel">
           </fieldset>
         </li>
       </ul>
-      <p class="form-error" role="alert"></p>
-      <div class="form-actions">
-        <p class="form-hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
-        <button class="yellow-button yellow-button--wide form-next" type="submit" formmethod="get" formaction="document_details.html">
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
+        <!-- Next button -->
+        <button class="Yellow_Button Yellow_Button_Wide Form_Next" type="submit" formmethod="get" formaction="document_details.html">
           <span data-i18n="documents.next">Next</span>
         </button>
-        <span class="yellow-button yellow-button--wide form-next-locked" aria-disabled="true">
+        <!-- Next button, locked -->
+        <span class="Yellow_Button Yellow_Button_Wide Form_Next_Locked" aria-disabled="true">
           <span data-i18n="documents.next">Next</span>
         </span>
       </div>
     </form>
 
-    <!-- First-Time Job Seeker Certification: a PSA birth certificate can be uploaded in place of the valid ID -->
-    <form class="request-form doc-form" id="doc-firstTimeJobSeeker" method="post" enctype="multipart/form-data" aria-labelledby="ftj-title">
+    <!-- ------ SECTION 6: FIRST-TIME JOB SEEKER FORM ---- -->
+    <form class="Request_Form Doc_Form" id="doc-firstTimeJobSeeker" method="post" enctype="multipart/form-data" aria-labelledby="ftj-title">
       <input type="hidden" name="document_type" value="firstTimeJobSeeker">
-      <h2 class="doc-form__title" id="ftj-title" data-i18n="documents.requirements">Requirements</h2>
-      <ul class="requirements">
-        <li class="requirement">
-          <label class="requirement__name" for="ftj-valid-id"><span data-i18n="documents.items.validIdOrPsa.name">Valid ID</span></label>
-          <p class="requirement__hint" id="ftj-valid-id-hint" data-i18n="documents.items.validIdOrPsa.hint">No valid ID? Upload your PSA birth certificate instead</p>
-          <input class="requirement__file" id="ftj-valid-id" name="valid_id" type="file" accept="image/*,.pdf" aria-describedby="ftj-valid-id-hint" required>
+      <h2 class="Doc_Form_Title" id="ftj-title" data-i18n="documents.requirements">Requirements</h2>
+      <!-- REQUIREMENTS -->
+      <ul class="Requirements">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ftj-valid-id"><span data-i18n="documents.items.validIdOrPsa.name">Valid ID</span></label>
+          <p class="Requirement_Hint" id="ftj-valid-id-hint" data-i18n="documents.items.validIdOrPsa.hint">No valid ID? Upload your PSA birth certificate instead</p>
+          <input class="Requirement_File" id="ftj-valid-id" name="valid_id" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ftj-valid-id-hint ftj-valid-id-limit" required>
+          <p class="Requirement_Limit" id="ftj-valid-id-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="ftj-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span> <span class="requirement__tag" data-i18n="documents.optional">Optional</span></label>
-          <p class="requirement__hint" id="ftj-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
-          <input class="requirement__file" id="ftj-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" aria-describedby="ftj-residency-hint">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ftj-residency"><span data-i18n="documents.items.proofOfResidency.name">Proof of Residency</span> <span class="Requirement_Tag" data-i18n="documents.optional">Optional</span></label>
+          <p class="Requirement_Hint" id="ftj-residency-hint" data-i18n="documents.items.proofOfResidency.hint">A water or electric bill that shows your address</p>
+          <input class="Requirement_File" id="ftj-residency" name="proof_of_residency" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ftj-residency-hint ftj-residency-limit">
+          <p class="Requirement_Limit" id="ftj-residency-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="ftj-education"><span data-i18n="documents.items.proofOfEducation.name">Proof of Educational Completion</span></label>
-          <p class="requirement__hint" id="ftj-education-hint" data-i18n="documents.items.proofOfEducation.hint">Your diploma, certificate of completion or transcript of records</p>
-          <input class="requirement__file" id="ftj-education" name="proof_of_education" type="file" accept="image/*,.pdf" aria-describedby="ftj-education-hint" required>
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ftj-education"><span data-i18n="documents.items.proofOfEducation.name">Proof of Educational Completion</span></label>
+          <p class="Requirement_Hint" id="ftj-education-hint" data-i18n="documents.items.proofOfEducation.hint">Your diploma, certificate of completion or transcript of records</p>
+          <input class="Requirement_File" id="ftj-education" name="proof_of_education" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ftj-education-hint ftj-education-limit" required>
+          <p class="Requirement_Limit" id="ftj-education-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
       </ul>
-      <p class="form-error" role="alert"></p>
-      <div class="form-actions">
-        <p class="form-hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
-        <button class="yellow-button yellow-button--wide form-next" type="submit" formmethod="get" formaction="document_details.html">
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
+        <!-- Next button -->
+        <button class="Yellow_Button Yellow_Button_Wide Form_Next" type="submit" formmethod="get" formaction="document_details.html">
           <span data-i18n="documents.next">Next</span>
         </button>
-        <span class="yellow-button yellow-button--wide form-next-locked" aria-disabled="true">
+        <!-- Next button, locked -->
+        <span class="Yellow_Button Yellow_Button_Wide Form_Next_Locked" aria-disabled="true">
           <span data-i18n="documents.next">Next</span>
         </span>
       </div>
     </form>
 
-    <!-- Community Tax Certificate (Cedula) -->
-    <form class="request-form doc-form" id="doc-communityTaxCertificate" method="post" enctype="multipart/form-data" aria-labelledby="ctc-title">
+    <!-- ------ SECTION 7: COMMUNITY TAX CERTIFICATE FORM ---- -->
+    <form class="Request_Form Doc_Form" id="doc-communityTaxCertificate" method="post" enctype="multipart/form-data" aria-labelledby="ctc-title">
       <input type="hidden" name="document_type" value="communityTaxCertificate">
-      <h2 class="doc-form__title" id="ctc-title" data-i18n="documents.requirements">Requirements</h2>
-      <ul class="requirements">
-        <li class="requirement">
-          <label class="requirement__name" for="ctc-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
-          <p class="requirement__hint" id="ctc-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
-          <input class="requirement__file" id="ctc-valid-id" name="valid_id" type="file" accept="image/*,.pdf" aria-describedby="ctc-valid-id-hint" required>
+      <h2 class="Doc_Form_Title" id="ctc-title" data-i18n="documents.requirements">Requirements</h2>
+      <!-- REQUIREMENTS -->
+      <ul class="Requirements">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ctc-valid-id"><span data-i18n="documents.items.validId.name">Valid ID</span></label>
+          <p class="Requirement_Hint" id="ctc-valid-id-hint" data-i18n="documents.items.validId.hint">Any government-issued ID with your photo</p>
+          <input class="Requirement_File" id="ctc-valid-id" name="valid_id" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ctc-valid-id-hint ctc-valid-id-limit" required>
+          <p class="Requirement_Limit" id="ctc-valid-id-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
-        <li class="requirement">
-          <label class="requirement__name" for="ctc-income"><span data-i18n="documents.items.proofOfIncome.name">Proof of Income</span> <span class="requirement__tag" data-i18n="documents.optional">Optional</span></label>
-          <p class="requirement__hint" id="ctc-income-hint" data-i18n="documents.items.proofOfIncome.hint">A payslip, certificate of employment or income tax return</p>
-          <input class="requirement__file" id="ctc-income" name="proof_of_income" type="file" accept="image/*,.pdf" aria-describedby="ctc-income-hint">
+        <li class="Requirement">
+          <label class="Requirement_Name" for="ctc-income"><span data-i18n="documents.items.proofOfIncome.name">Proof of Income</span> <span class="Requirement_Tag" data-i18n="documents.optional">Optional</span></label>
+          <p class="Requirement_Hint" id="ctc-income-hint" data-i18n="documents.items.proofOfIncome.hint">A payslip, certificate of employment or income tax return</p>
+          <input class="Requirement_File" id="ctc-income" name="proof_of_income" type="file" accept="image/*,.pdf" data-max-size="5242880" aria-describedby="ctc-income-hint ctc-income-limit">
+          <p class="Requirement_Limit" id="ctc-income-limit" data-i18n="documents.fileLimit">Image or PDF, up to 5 MB</p>
         </li>
       </ul>
-      <p class="form-error" role="alert"></p>
-      <div class="form-actions">
-        <p class="form-hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
-        <button class="yellow-button yellow-button--wide form-next" type="submit" formmethod="get" formaction="document_details.html">
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="documents.completeHint">Complete the requirements to continue</p>
+        <!-- Next button -->
+        <button class="Yellow_Button Yellow_Button_Wide Form_Next" type="submit" formmethod="get" formaction="document_details.html">
           <span data-i18n="documents.next">Next</span>
         </button>
-        <span class="yellow-button yellow-button--wide form-next-locked" aria-disabled="true">
+        <!-- Next button, locked -->
+        <span class="Yellow_Button Yellow_Button_Wide Form_Next_Locked" aria-disabled="true">
           <span data-i18n="documents.next">Next</span>
         </span>
       </div>
     </form>
   </main>
-  <!-- Back to the top of the page -->
-  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
     <img src="../assets/Icons/icon-dropdown.svg" alt="">
   </a>
 </body>

@@ -1,12 +1,6 @@
-/* Shared by every page: the yellow and blue buttons, the Back button and the back-to-top arrow.
-   Linked before the page's own stylesheet, so a page can still adjust them */
-
-/* ---------- Buttons ----------
-   Built like the Figma buttons: a Main fill, a Dark shadow at the bottom right and a Light glow at the
-   top left. Hover adds an inner Light glow, pressed an inner Dark shade.
-   Yellow (the usual button): the Figma yellows, with dark blue text since white is unreadable on yellow.
-   Blue (See All News, log in and sign-up): the Figma Blue Button colors, with white text */
-.yellow-button {
+/* ------ SECTION 1: BUTTONS ---- */
+/* Yellow button */
+.Yellow_Button {
   --shadows: 0.4375rem 0.4375rem 0.3125rem rgba(253, 166, 36, 0.25),
              -0.4375rem -0.4375rem 0.3125rem rgba(238, 249, 75, 0.25);
   --hover-glow: inset 0.625rem 0.625rem 1.25rem rgba(238, 249, 75, 0.6);
@@ -14,7 +8,8 @@
   --fill: var(--main-yellow, #fcd116);
   --text: var(--dark-blue, #0c1966);
 }
-.blue-button {
+/* Blue button */
+.Blue_Button {
   --shadows: 0.4375rem 0.4375rem 0.3125rem rgba(12, 25, 102, 0.25),
              -0.4375rem -0.4375rem 0.3125rem rgba(1, 156, 239, 0.25);
   --hover-glow: inset 0.625rem 0.625rem 1.25rem rgba(1, 156, 239, 0.35);
@@ -22,8 +17,19 @@
   --fill: var(--main-blue, #0038a8);
   --text: var(--main-white, #ffffff);
 }
-.yellow-button,
-.blue-button {
+/* Red button */
+.Red_Button {
+  --shadows: 0.4375rem 0.4375rem 0.3125rem rgba(104, 13, 15, 0.25),
+             -0.4375rem -0.4375rem 0.3125rem rgba(244, 69, 86, 0.25);
+  --hover-glow: inset 0.625rem 0.625rem 1.25rem rgba(244, 69, 86, 0.35);
+  --pressed-shade: inset 0.9375rem 0.9375rem 1.25rem rgba(104, 13, 15, 0.5);
+  --fill: var(--main-red, #ce1126);
+  --text: var(--main-white, #ffffff);
+}
+/* What the three buttons share */
+.Yellow_Button,
+.Blue_Button,
+.Red_Button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -43,35 +49,44 @@
   cursor: pointer;
   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
-.yellow-button:hover,
-.blue-button:hover { box-shadow: var(--shadows), var(--hover-glow); }
-.yellow-button:active,
-.blue-button:active { box-shadow: var(--shadows), var(--pressed-shade); }
-.yellow-button:focus-visible,
-.blue-button:focus-visible { outline: 0.1875rem solid var(--dark-blue, #0c1966); outline-offset: 0.25rem; }
-.yellow-button:disabled,
-.blue-button:disabled { cursor: progress; opacity: 0.7; } /* while waiting for the server */
+.Yellow_Button:hover,
+.Blue_Button:hover,
+.Red_Button:hover { box-shadow: var(--shadows), var(--hover-glow); }
+.Yellow_Button:active,
+.Blue_Button:active,
+.Red_Button:active { box-shadow: var(--shadows), var(--pressed-shade); }
+.Yellow_Button:focus-visible,
+.Blue_Button:focus-visible,
+.Red_Button:focus-visible { outline: 0.1875rem solid var(--dark-blue, #0c1966); outline-offset: 0.25rem; }
+.Yellow_Button:disabled,
+.Blue_Button:disabled,
+.Red_Button:disabled { cursor: progress; opacity: 0.7; }
 
-.yellow-button--sm { min-width: 7.4375rem; height: 2.5rem; padding: 0 1.25rem; } /* header size */
-.yellow-button--wide,
-.blue-button--wide { width: 16.5441rem; max-width: 100%; } /* forms */
+/* Small and wide buttons */
+.Yellow_Button_Sm { min-width: 7.4375rem; height: 2.5rem; padding: 0 1.25rem; }
+.Yellow_Button_Wide,
+.Blue_Button_Wide,
+.Red_Button_Wide { width: 16.5441rem; max-width: 100%; }
 
-/* Second choice next to a filled button: yellow outline, filled on hover */
-.yellow-button--outline {
-  background: rgba(12, 25, 102, 0.35); /* keeps the yellow text readable on photos and light blue */
+/* Outline button */
+.Yellow_Button_Outline {
+  background: rgba(12, 25, 102, 0.35);
   box-shadow: inset 0 0 0 0.125rem var(--main-yellow, #fcd116);
   color: var(--main-yellow, #fcd116);
 }
-.yellow-button--outline:hover,
-.yellow-button--outline:active { background: var(--main-yellow, #fcd116); color: var(--dark-blue, #0c1966); }
+.Yellow_Button_Outline:hover,
+.Yellow_Button_Outline:active { background: var(--main-yellow, #fcd116); color: var(--dark-blue, #0c1966); }
 
+/* Wide buttons on phones */
 @media (max-width: 48rem) {
-  .yellow-button--wide,
-  .blue-button--wide { width: 15.1654rem; }
+  .Yellow_Button_Wide,
+  .Blue_Button_Wide,
+  .Red_Button_Wide { width: 15.1654rem; }
 }
 
-/* ---------- Back button: upper left of the document and sign-up steps, returns one step ---------- */
-.back-link {
+/* ------ SECTION 2: PAGE NAVIGATION ---- */
+/* Back button */
+.Back_Link {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -80,22 +95,21 @@
   color: var(--main-blue, #0038a8);
   text-decoration: none;
 }
-.back-link img {
+.Back_Link img {
   width: 2.25rem;
   height: 2.25rem;
   padding: 0.375rem;
   border-radius: 50%;
   background: var(--main-blue, #0038a8);
-  transform: rotate(90deg); /* the dropdown arrow, pointing left */
+  transform: rotate(90deg);
   transition: background 0.2s;
 }
-.back-link:hover img { background: var(--dark-blue, #0c1966); }
-.back-link:hover span { text-decoration: underline; }
-.back-link:focus-visible { outline: 0.1875rem solid var(--dark-blue, #0c1966); outline-offset: 0.25rem; border-radius: 62.5rem; }
+.Back_Link:hover img { background: var(--dark-blue, #0c1966); }
+.Back_Link:hover span { text-decoration: underline; }
+.Back_Link:focus-visible { outline: 0.1875rem solid var(--dark-blue, #0c1966); outline-offset: 0.25rem; border-radius: 62.5rem; }
 
-/* ---------- Back-to-top arrow ----------
-   Fixed to the bottom right. It links to #top (the header, or the box on the log in and sign-up pages) */
-.to-top {
+/* Back-to-top button */
+.To_Top {
   position: fixed;
   right: 1.875rem;
   bottom: 1.875rem;
@@ -110,45 +124,45 @@
   box-shadow: 0 0.25rem 0.75rem rgba(12, 25, 102, 0.35);
   transition: background 0.2s, transform 0.2s;
 }
-.to-top img { width: 2rem; height: 2rem; transform: rotate(180deg); } /* the dropdown arrow, pointing up */
-.to-top:hover { background: var(--dark-blue, #0c1966); transform: translateY(-0.1875rem); }
-.to-top:active { transform: none; }
-.to-top:focus-visible { outline: 0.1875rem solid var(--main-yellow, #fcd116); outline-offset: 0.25rem; }
+.To_Top img { width: 2rem; height: 2rem; transform: rotate(180deg); }
+.To_Top:hover { background: var(--dark-blue, #0c1966); transform: translateY(-0.1875rem); }
+.To_Top:active { transform: none; }
+.To_Top:focus-visible { outline: 0.1875rem solid var(--main-yellow, #fcd116); outline-offset: 0.25rem; }
 
-/* Scroll smoothly back up (the landing page scrolls inside .parallax) */
+/* SMOOTH SCROLL */
 @media (prefers-reduced-motion: no-preference) {
   html,
-  .parallax { scroll-behavior: smooth; }
+  .Parallax { scroll-behavior: smooth; }
 }
 
-/* The arrow fades in once the page is scrolled a little, and stays hidden on pages too short to scroll.
-   Browsers without scroll-driven animations always show it */
+/* Back-to-top button fade-in */
 @supports (animation-timeline: scroll()) {
-  .to-top {
+  .To_Top {
     opacity: 0;
     visibility: hidden;
     animation: to-top-show linear both;
     animation-timeline: scroll(root);
     animation-range: 0 12.5rem;
   }
-  /* The landing page scrolls inside .parallax instead of the page itself */
-  body:has(.parallax) { timeline-scope: --page-scroll; }
-  .parallax { scroll-timeline: --page-scroll block; }
-  body:has(.parallax) .to-top { animation-timeline: --page-scroll; }
+  body:has(.Parallax) { timeline-scope: --page-scroll; }
+  .Parallax { scroll-timeline: --page-scroll block; }
+  body:has(.Parallax) .To_Top { animation-timeline: --page-scroll; }
 }
 @keyframes to-top-show {
   from { opacity: 0; visibility: hidden; }
   to { opacity: 1; visibility: visible; }
 }
 
+/* Back-to-top button on phones */
 @media (max-width: 48rem) {
-  .to-top { right: 1.25rem; bottom: 1.25rem; width: 2.75rem; height: 2.75rem; }
-  .to-top img { width: 1.75rem; height: 1.75rem; }
+  .To_Top { right: 1.25rem; bottom: 1.25rem; width: 2.75rem; height: 2.75rem; }
+  .To_Top img { width: 1.75rem; height: 1.75rem; }
 }
 
+/* ------ SECTION 3: REDUCED MOTION ---- */
 @media (prefers-reduced-motion: reduce) {
-  .yellow-button,
-  .back-link img,
-  .to-top { transition: none; }
-  .to-top:hover { transform: none; }
+  .Yellow_Button,
+  .Back_Link img,
+  .To_Top { transition: none; }
+  .To_Top:hover { transform: none; }
 }

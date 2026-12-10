@@ -7,271 +7,246 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/shared.css"> <!-- buttons and back-to-top arrow -->
+  <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/landing_page.css">
-  <link rel="stylesheet" href="css/news_cards.css"> <!-- the Latest News cards and panels -->
-  <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
+  <link rel="stylesheet" href="css/news_cards.css">
 </head>
 <body>
-<div class="parallax">
-  <header class="header" id="top">
-    <a class="header__logos" href="#" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+<div class="Parallax">
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="#" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
       <picture>
         <source media="(max-width: 48rem)" srcset="assets/Logo/tugon-logo-icon.svg">
         <img src="assets/Logo/tugon-logo-header.svg" alt="">
       </picture>
     </a>
 
-    <!-- Desktop navigation: jumps to the sections below -->
-    <nav class="header__nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
-      <a class="text-button" href="#news" data-i18n="common.nav.news">News</a>
-      <a class="text-button" href="#document-request" data-i18n="common.nav.documents">Documents</a>
-      <a class="text-button" href="#report-issues" data-i18n="common.nav.report">Report</a>
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="#news" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="#document-request" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="#report-issues" data-i18n="common.nav.report">Report</a>
     </nav>
 
-    <!-- Mobile navigation -->
-    <details class="header__menu">
-      <summary class="text-button header__menu-toggle">
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
         <span data-i18n="common.nav.services">Services</span>
-        <img class="header__menu-arrow" src="assets/Icons/icon-dropdown.svg" alt="">
+        <img class="Header_Menu_Arrow" src="assets/Icons/icon-dropdown.svg" alt="">
       </summary>
-      <nav class="header__menu-list" aria-label="Main" data-i18n-aria-label="common.nav.label">
-        <a class="text-button" href="#news" data-i18n="common.nav.news">News</a>
-        <a class="text-button" href="#document-request" data-i18n="common.nav.documents">Documents</a>
-        <a class="text-button" href="#report-issues" data-i18n="common.nav.report">Report</a>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="#news" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="#document-request" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="#report-issues" data-i18n="common.nav.report">Report</a>
       </nav>
     </details>
 
-    <!-- Account controls -->
-    <div class="header__account">
-      <a class="text-button text-button--bold" href="pages/signup.html" data-i18n="common.account.signUp">Sign-Up</a>
-      <a class="text-button text-button--bold" href="pages/login.html" data-i18n="common.account.logIn">Log-In</a>
+    <!-- ACCOUNT LINKS -->
+    <div class="Header_Account">
+      <!-- Sign-up button -->
+      <a class="Text_Button Text_Button_Bold" href="pages/signup.html" data-i18n="common.account.signUp">Sign-Up</a>
+      <!-- Log-in button -->
+      <a class="Text_Button Text_Button_Bold" href="pages/login.html" data-i18n="common.account.logIn">Log-In</a>
     </div>
   </header>
 
   <main>
-    <section class="panel-1">
-      <div class="hero">
-        <h1 class="hero__title">
+
+    <!-- ------ SECTION 2: HERO ---- -->
+    <section class="Panel_1">
+      <div class="Hero">
+        <h1 class="Hero_Title">
           <span data-i18n="landing.hero.titlePlace">Manuyo Tres</span>
           <span data-i18n="landing.hero.titleLine1">Barangay Services</span>
           <span data-i18n="landing.hero.titleLine2">At the Convenience of your Own Home</span>
         </h1>
-        <div class="hero__text">
+        <div class="Hero_Text">
           <p data-i18n="landing.hero.text1">Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!</p>
           <p data-i18n="landing.hero.text2">No need to wait for long queues and deal with the hassle of commuting</p>
         </div>
-        <!-- Sign-Up, and two buttons that jump to the sections below -->
-        <div class="hero__action">
-          <a class="yellow-button" href="pages/signup.html">
+        <!-- HERO BUTTONS -->
+        <div class="Hero_Action">
+          <!-- Sign-up button -->
+          <a class="Yellow_Button" href="pages/signup.html">
             <span data-i18n="landing.hero.signUp">Sign-Up</span>
           </a>
-          <a class="yellow-button yellow-button--outline" href="#services">
+          <!-- Our Services button -->
+          <a class="Yellow_Button Yellow_Button_Outline" href="#services">
             <span data-i18n="landing.hero.services">Our Services</span>
           </a>
-          <a class="yellow-button yellow-button--outline" href="#why">
+          <!-- Why Use Us? button -->
+          <a class="Yellow_Button Yellow_Button_Outline" href="#why">
             <span data-i18n="landing.hero.why">Why Use Us?</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="services" id="services">
-      <h2 class="services__title" data-i18n="landing.services.title">Services Offered</h2>
+    <!-- ------ SECTION 3: SERVICES ---- -->
+    <section class="Services" id="services">
+      <h2 class="Services_Title" data-i18n="landing.services.title">Services Offered</h2>
       <p data-i18n="landing.services.intro">Tugon provides several services that a barangay hall can offer, but this time it’s fully digital!</p>
-      <!-- Both services need an account, so the cards go to Log In -->
-      <div class="services__cards">
-        <a class="card" id="document-request" href="pages/login.html">
-          <div class="crop card__icon icon-document-request"><img src="assets/Icons/icon-document-request.png" alt=""></div>
-          <h2 class="card__title" data-i18n="services.documentRequest.title">Document Request</h2>
-          <p class="card__body" data-i18n="services.documentRequest.body">Tugon provides a system to request various documents from the respective barangay</p>
+      <!-- SERVICE CARDS -->
+      <div class="Services_Cards">
+        <a class="Card" id="document-request" href="pages/login.html">
+          <div class="Crop Card_Icon Icon_Document_Request"><img src="assets/Icons/icon-document-request.png" alt=""></div>
+          <h2 class="Card_Title" data-i18n="services.documentRequest.title">Document Request</h2>
+          <p class="Card_Body" data-i18n="services.documentRequest.body">Tugon provides a system to request various documents from the respective barangay</p>
         </a>
-        <a class="card" id="report-issues" href="pages/login.html">
-          <div class="crop card__icon icon-report-issues"><img src="assets/Icons/icon-report-issues.png" alt=""></div>
-          <h2 class="card__title" data-i18n="services.reportIssues.title">Report Issues</h2>
-          <p class="card__body" data-i18n="services.reportIssues.body">Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has reached the admins or solved</p>
+        <a class="Card" id="report-issues" href="pages/login.html">
+          <div class="Crop Card_Icon Icon_Report_Issues"><img src="assets/Icons/icon-report-issues.png" alt=""></div>
+          <h2 class="Card_Title" data-i18n="services.reportIssues.title">Report Issues</h2>
+          <p class="Card_Body" data-i18n="services.reportIssues.body">Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has reached the admins or solved</p>
         </a>
       </div>
     </section>
 
-    <!-- Target of "Why Use Us?". The band itself moves with the parallax, which would make the browser
-         overshoot, so the link aims at this marker just above it -->
-    <span class="why-anchor" id="why"></span>
-    <section class="why" aria-labelledby="why-title">
-      <h2 class="why__title" id="why-title" data-i18n="landing.why.title">Why Tugon?</h2>
-      <ul class="why__list">
-        <li class="why__item">
-          <img class="why__icon" src="assets/Icons/icon-digital.svg" alt="">
+    <!-- ------ SECTION 4: WHY TUGON ---- -->
+    <span class="Why_Anchor" id="why"></span>
+    <section class="Why" aria-labelledby="why-title">
+      <h2 class="Why_Title" id="why-title" data-i18n="landing.why.title">Why Tugon?</h2>
+      <!-- WHY LIST -->
+      <ul class="Why_List">
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-digital.svg" alt="">
           <div>
-            <h3 class="why__item-title" data-i18n="landing.why.digital.title">Digital</h3>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.digital.title">Digital</h3>
             <p data-i18n="landing.why.digital.body">Tugon brings the services of the barangay hall online, from requesting documents to reporting issues, without the paperwork and the long queues</p>
           </div>
         </li>
-        <li class="why__item">
-          <img class="why__icon" src="assets/Icons/icon-easy-setup.svg" alt="">
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-easy-setup.svg" alt="">
           <div>
-            <h3 class="why__item-title" data-i18n="landing.why.easySetup.title">Easy to set up</h3>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.easySetup.title">Easy to set up</h3>
             <p data-i18n="landing.why.easySetup.body">Creating an account only takes 3 steps. Enter your e-mail address and phone number, sign up using your registered Barangay ID and you are ready to go</p>
           </div>
         </li>
-        <li class="why__item">
-          <img class="why__icon" src="assets/Icons/icon-live-updates.svg" alt="">
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-live-updates.svg" alt="">
           <div>
-            <h3 class="why__item-title" data-i18n="landing.why.liveUpdates.title">Live updates</h3>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.liveUpdates.title">Live updates</h3>
             <p data-i18n="landing.why.liveUpdates.body">Tugon keeps you updated on your requests and reports, so you always know whether they have reached the admins or are already solved</p>
           </div>
         </li>
-        <li class="why__item">
-          <img class="why__icon" src="assets/Icons/icon-anytime.svg" alt="">
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-anytime.svg" alt="">
           <div>
-            <h3 class="why__item-title" data-i18n="landing.why.anytime.title">Accessible anytime</h3>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.anytime.title">Accessible anytime</h3>
             <p data-i18n="landing.why.anytime.body">Tugon is available any time of the day on your phone or computer, so you can reach your barangay from the convenience of your own home</p>
           </div>
         </li>
       </ul>
     </section>
 
-    <!-- The 3 newest news items. SAMPLE DATA: the backend fills them in, newest first, the same way
-         as on the news page. Each card opens the panel with the same id (popovertarget="news-<newsID>") -->
-    <section class="landing-news" id="news" aria-labelledby="landing-news-title">
-      <h2 class="landing-news__title" id="landing-news-title" data-i18n="landing.news.title">Latest News</h2>
-      <ul class="landing-news__list">
-        <li class="news-card">
-          <div class="news-card__media">
-            <img class="news-card__image" src="assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
-            <h3 class="news-card__headline">
-              <button class="news-card__open" type="button" popovertarget="news-10000006" data-news="headline">Barangay Hall Holiday Schedule</button>
+    <!-- ------ SECTION 5: LATEST NEWS ---- -->
+    <section class="Landing_News" id="news" aria-labelledby="landing-news-title">
+      <h2 class="Landing_News_Title" id="landing-news-title" data-i18n="landing.news.title">Latest News</h2>
+      <!-- NEWS LIST -->
+      <ul class="Landing_News_List">
+        <li class="News_Card">
+          <div class="News_Card_Media">
+            <img class="News_Card_Image" src="assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
+            <h3 class="News_Card_Headline">
+              <!-- Open news button -->
+              <button class="News_Card_Open" type="button" popovertarget="news-10000006" data-news="headline">Barangay Hall Holiday Schedule</button>
             </h3>
           </div>
-          <p class="news-card__summary" data-news="summary">The barangay hall closes on December 24, 25, 30 and 31. Tugon stays open for requests.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-card__media">
-            <h3 class="news-card__headline">
-              <button class="news-card__open" type="button" popovertarget="news-10000005" data-news="headline">Free Check-Up for Senior Citizens</button>
-            </h3>
-          </div>
-          <p class="news-card__summary" data-news="summary">Senior citizens can get a free check-up at the health center on December 10.</p>
-        </li>
-        <li class="news-card">
-          <div class="news-card__media">
-            <img class="news-card__image" src="assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
-            <h3 class="news-card__headline">
-              <button class="news-card__open" type="button" popovertarget="news-10000004" data-news="headline">Free Anti-Rabies Vaccination for Pets</button>
-            </h3>
-          </div>
-          <p class="news-card__summary" data-news="summary">Bring your dogs and cats to the barangay covered court on December 5, from 8:00 AM to 12:00 NN.</p>
+          <p class="News_Card_Summary" data-news="summary">The barangay hall closes on December 24, 25, 30 and 31. Tugon stays open for requests.</p>
         </li>
       </ul>
-      <a class="blue-button" href="pages/news_page.html">
+      <!-- See All News button -->
+      <a class="Blue_Button" href="pages/news_page.html">
         <span data-i18n="landing.news.seeAll">See All News</span>
       </a>
 
-      <div class="news-panel" id="news-10000006" popover role="dialog" aria-labelledby="news-10000006-title">
-        <div class="news-panel__media">
-          <img class="news-panel__image" src="assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
-          <h2 class="news-panel__headline" id="news-10000006-title" data-news="headline">Barangay Hall Holiday Schedule</h2>
+      <!-- NEWS PANEL -->
+      <div class="News_Panel" id="news-10000006" popover role="dialog" aria-labelledby="news-10000006-title">
+        <div class="News_Panel_Media">
+          <img class="News_Panel_Image" src="assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
+          <h2 class="News_Panel_Headline" id="news-10000006-title" data-news="headline">Barangay Hall Holiday Schedule</h2>
         </div>
-        <button class="news-panel__close" type="button" popovertarget="news-10000006" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <!-- Close button -->
+        <button class="News_Panel_Close" type="button" popovertarget="news-10000006" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
           <img src="assets/Icons/icon-close.svg" alt="">
         </button>
-        <div class="news-panel__body" data-news="body">
-          <time class="news-panel__date" datetime="2026-11-30" data-news="datePublished">Nov 30, 2026</time>
+        <div class="News_Panel_Body" data-news="body">
+          <time class="News_Panel_Date" datetime="2026-11-30" data-news="datePublished">Nov 30, 2026</time>
           <p>The barangay hall will be closed on December 24 and 25 and on December 30 and 31 for the holidays. Regular office hours start again on January 4.</p>
           <p>You can still send document requests and reports through Tugon during the holidays. They will be processed when the office opens again.</p>
         </div>
       </div>
-
-      <div class="news-panel" id="news-10000005" popover role="dialog" aria-labelledby="news-10000005-title">
-        <div class="news-panel__media">
-          <h2 class="news-panel__headline" id="news-10000005-title" data-news="headline">Free Check-Up for Senior Citizens</h2>
-        </div>
-        <button class="news-panel__close" type="button" popovertarget="news-10000005" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
-          <img src="assets/Icons/icon-close.svg" alt="">
-        </button>
-        <div class="news-panel__body" data-news="body">
-          <time class="news-panel__date" datetime="2026-11-29" data-news="datePublished">Nov 29, 2026</time>
-          <p>The barangay health center will hold a free check-up for senior citizens on Thursday, December 10, from 8:00 AM to 3:00 PM. Nurses will check blood pressure and blood sugar, and a doctor will be there for questions about maintenance medicines.</p>
-          <p>Please bring your senior citizen ID and the medicines you are taking. A family member may come along to help.</p>
-        </div>
-      </div>
-
-      <div class="news-panel" id="news-10000004" popover role="dialog" aria-labelledby="news-10000004-title">
-        <div class="news-panel__media">
-          <img class="news-panel__image" src="assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
-          <h2 class="news-panel__headline" id="news-10000004-title" data-news="headline">Free Anti-Rabies Vaccination for Pets</h2>
-        </div>
-        <button class="news-panel__close" type="button" popovertarget="news-10000004" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
-          <img src="assets/Icons/icon-close.svg" alt="">
-        </button>
-        <div class="news-panel__body" data-news="body">
-          <time class="news-panel__date" datetime="2026-11-28" data-news="datePublished">Nov 28, 2026</time>
-          <p>The barangay, together with the city veterinary office, will hold a free anti-rabies vaccination for dogs and cats on Saturday, December 5, from 8:00 AM to 12:00 NN at the barangay covered court.</p>
-          <p>Pets must be at least 3 months old. Please bring your pet's vaccination card if it has one, and keep dogs on a leash and cats in a carrier.</p>
-          <p>Vaccines are given on a first come, first served basis while supplies last.</p>
-        </div>
-      </div>
     </section>
 
-    <section class="signup">
-      <div class="signup__intro">
-        <h2 class="signup__heading" data-i18n="landing.signup.heading">Quickly Access Your Account</h2>
-        <div class="steps">
-          <h3 class="steps__title" data-i18n="landing.signup.stepsTitle">3 Step Account Creation!</h3>
-          <div class="step">
-            <div class="step__numeral"><img src="assets/Icons/numeral-1.svg" alt="Step 1" data-i18n-alt="landing.signup.step1Alt"></div>
-            <p class="step__text" data-i18n="landing.signup.step1">Enter your E-mail Address and Phone Number</p>
+    <!-- ------ SECTION 6: SIGN-UP ---- -->
+    <section class="Signup">
+      <div class="Signup_Intro">
+        <h2 class="Signup_Heading" data-i18n="landing.signup.heading">Quickly Access Your Account</h2>
+        <!-- SIGN-UP STEPS -->
+        <div class="Steps">
+          <h3 class="Steps_Title" data-i18n="landing.signup.stepsTitle">3 Step Account Creation!</h3>
+          <div class="Step">
+            <div class="Step_Numeral"><img src="assets/Icons/numeral-1.svg" alt="Step 1" data-i18n-alt="landing.signup.step1Alt"></div>
+            <p class="Step_Text" data-i18n="landing.signup.step1">Enter your E-mail Address and Phone Number</p>
           </div>
-          <div class="step">
-            <div class="step__numeral"><img src="assets/Icons/numeral-2.svg" alt="Step 2" data-i18n-alt="landing.signup.step2Alt"></div>
-            <p class="step__text" data-i18n="landing.signup.step2">Sign-Up using your Registered Barangay ID</p>
+          <div class="Step">
+            <div class="Step_Numeral"><img src="assets/Icons/numeral-2.svg" alt="Step 2" data-i18n-alt="landing.signup.step2Alt"></div>
+            <p class="Step_Text" data-i18n="landing.signup.step2">Sign-Up using your Registered Barangay ID</p>
           </div>
-          <div class="step">
-            <div class="step__numeral"><img src="assets/Icons/numeral-3.svg" alt="Step 3" data-i18n-alt="landing.signup.step3Alt"></div>
-            <p class="step__text" data-i18n="landing.signup.step3">And enjoy your seamless Barangay Service!</p>
+          <div class="Step">
+            <div class="Step_Numeral"><img src="assets/Icons/numeral-3.svg" alt="Step 3" data-i18n-alt="landing.signup.step3Alt"></div>
+            <p class="Step_Text" data-i18n="landing.signup.step3">And enjoy your seamless Barangay Service!</p>
           </div>
-          <div class="steps__button">
-            <a class="yellow-button" href="pages/signup.html">
+          <div class="Steps_Button">
+            <!-- Sign-up button -->
+            <a class="Yellow_Button" href="pages/signup.html">
               <span data-i18n="landing.signup.button">Sign-Up</span>
             </a>
           </div>
         </div>
       </div>
 
-      <article class="card privacy-card">
-        <div class="crop card__icon icon-data-privacy"><img src="assets/Icons/icon-data-privacy.png" alt=""></div>
-        <h2 class="card__title" data-i18n="landing.privacy.title">Ensures Data Privacy</h2>
-        <p class="card__body" data-i18n="landing.privacy.body">Tugon makes sure that sensitive and personal data and documents will stay safe and secured within our system</p>
+      <!-- PRIVACY CARD -->
+      <article class="Card Privacy_Card">
+        <div class="Crop Card_Icon Icon_Data_Privacy"><img src="assets/Icons/icon-data-privacy.png" alt=""></div>
+        <h2 class="Card_Title" data-i18n="landing.privacy.title">Ensures Data Privacy</h2>
+        <p class="Card_Body" data-i18n="landing.privacy.body">Tugon makes sure that sensitive and personal data and documents will stay safe and secured within our system</p>
       </article>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer__brand">
-      <img class="footer__logo" src="assets/Logo/tugon-logo.svg" alt="Tugon – Barangay Manuyo Tres Online Service Desk" data-i18n-alt="common.footer.logoAlt">
+  <!-- ------ SECTION 7: FOOTER ---- -->
+  <footer class="Footer">
+    <div class="Footer_Brand">
+      <img class="Footer_Logo" src="assets/Logo/tugon-logo.svg" alt="Tugon – Barangay Manuyo Tres Online Service Desk" data-i18n-alt="common.footer.logoAlt">
     </div>
-    <div class="footer__links">
-      <div class="footer__column">
+    <!-- FOOTER LINKS -->
+    <div class="Footer_Links">
+      <div class="Footer_Column">
         <a href="#" data-i18n="common.footer.aboutUs">About Us</a>
         <a href="#" data-i18n="common.footer.contactUs">Contact Us</a>
       </div>
-      <div class="footer__column footer__column--pages">
+      <div class="Footer_Column Footer_Column_Pages">
         <a href="#" data-i18n="common.footer.documentRequest">Document Request</a>
         <a href="#" data-i18n="common.footer.services">Services</a>
         <a href="#" data-i18n="common.footer.reportIssues">Report Issues</a>
         <a href="pages/news_page.html" data-i18n="common.footer.news">News</a>
       </div>
-      <div class="footer__column footer__socials">
-        <a class="social" href="#"><img src="assets/Icons/icon-facebook.svg" alt=""><span data-i18n="common.footer.facebook">Facebook</span></a>
-        <a class="social" href="#"><img src="assets/Icons/icon-instagram.svg" alt=""><span data-i18n="common.footer.instagram">Instagram</span></a>
-        <a class="social" href="mailto:tugonPH@gov.ph"><img src="assets/Icons/icon-mail.svg" alt=""><span data-i18n="common.footer.email">tugon@gov.ph</span></a>
-        <a class="social" href="tel:+639535795425"><img src="assets/Icons/icon-phone.svg" alt=""><span data-i18n="common.footer.phone">+6395-3579-5425</span></a>
+      <!-- SOCIALS -->
+      <div class="Footer_Column Footer_Socials">
+        <a class="Social" href="#"><img src="assets/Icons/icon-facebook.svg" alt=""><span data-i18n="common.footer.facebook">Facebook</span></a>
+        <a class="Social" href="#"><img src="assets/Icons/icon-instagram.svg" alt=""><span data-i18n="common.footer.instagram">Instagram</span></a>
+        <a class="Social" href="mailto:tugonPH@gov.ph"><img src="assets/Icons/icon-mail.svg" alt=""><span data-i18n="common.footer.email">tugon@gov.ph</span></a>
+        <a class="Social" href="tel:+639535795425"><img src="assets/Icons/icon-phone.svg" alt=""><span data-i18n="common.footer.phone">+6395-3579-5425</span></a>
       </div>
     </div>
   </footer>
 </div>
-  <!-- Back to the top of the page -->
-  <a class="to-top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
     <img src="assets/Icons/icon-dropdown.svg" alt="">
   </a>
 </body>

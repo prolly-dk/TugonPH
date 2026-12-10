@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="handle.pageTitle">Handle – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/document_request.css">
+  <link rel="stylesheet" href="../css/handle.css">
+</head>
+<body>
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="handle.html" aria-current="page" data-i18n="common.nav.handle">Handle</a>
+    </nav>
+
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="handle.html" aria-current="page" data-i18n="common.nav.handle">Handle</a>
+      </nav>
+    </details>
+
+    <!-- HEADER TOOLS -->
+    <div class="Header_Tools">
+      <!-- AI assistant button -->
+      <button class="Icon_Button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
+        <img src="../assets/Icons/icon-chat.svg" alt="">
+      </button>
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
+
+      <!-- ACCOUNT MENU -->
+      <details class="Account_Menu">
+        <!-- Account menu button -->
+        <summary class="Account_Menu_Toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="Account_Menu_Icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="Account_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        </summary>
+        <div class="Account_Menu_Panel">
+          <!-- USER -->
+          <div class="Account_Menu_User">
+            <!-- Profile picture button -->
+            <label class="Account_Menu_Photo" for="profile-photo" title="Change profile picture (up to 5 MB)" data-i18n-title="home.profile.changePicture">
+              <img class="Account_Menu_Avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="Account_Menu_Edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="Visually_Hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*" data-max-size="5242880">
+            </label>
+            <p class="Account_Menu_Name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <!-- ACCOUNT LINKS -->
+          <nav class="Account_Menu_List" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <!-- Switch Account button -->
+            <a class="Account_Menu_Item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <!-- Log Out button -->
+            <a class="Account_Menu_Item Account_Menu_Item_Logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="Handle">
+
+    <!-- ------ SECTION 2: TITLE ---- -->
+    <h1 class="Handle_Title" data-i18n="handle.title">Handle Requests and Reports</h1>
+
+    <div class="Handle_Layout">
+
+      <!-- ------ SECTION 3: FILTERS ---- -->
+      <form class="Handle_Filters" method="get" aria-labelledby="filters-title">
+        <h2 class="Handle_Filters_Title" id="filters-title" data-i18n="handle.filters.title">Filter</h2>
+
+        <!-- TYPE FILTER -->
+        <fieldset class="Handle_Filters_Group">
+          <legend data-i18n="handle.filters.type">Type</legend>
+          <label class="Filter_Option"><input type="radio" name="type" value="all" id="filter-type-all" checked><span data-i18n="handle.filters.all">All</span></label>
+          <label class="Filter_Option"><input type="radio" name="type" value="documentRequest" id="filter-type-document"><span data-i18n="handle.filters.documentRequests">Document Requests</span></label>
+          <label class="Filter_Option"><input type="radio" name="type" value="report" id="filter-type-report"><span data-i18n="handle.filters.reports">Reports</span></label>
+        </fieldset>
+
+        <!-- STATUS FILTER -->
+        <fieldset class="Handle_Filters_Group">
+          <legend data-i18n="handle.filters.status">Status</legend>
+          <label class="Filter_Option"><input type="checkbox" name="status" value="pending" id="filter-status-pending" checked><span data-i18n="handle.statuses.pending">Pending</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="status" value="viewed" id="filter-status-viewed" checked><span data-i18n="handle.statuses.viewed">Viewed</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="status" value="inProcess" id="filter-status-in-process" checked><span data-i18n="handle.statuses.inProcess">In Process</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="status" value="done" id="filter-status-done" checked><span data-i18n="handle.statuses.done">Resolved / Ready for Pickup</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="status" value="rejected" id="filter-status-rejected" checked><span data-i18n="handle.statuses.rejected">Rejected</span></label>
+        </fieldset>
+
+        <!-- Reset filters button -->
+        <button class="Text_Link Text_Link_Red Handle_Filters_Reset" type="reset">
+          <span class="Clear_Icon"></span>
+          <span data-i18n="handle.filters.reset">Reset filters</span>
+        </button>
+      </form>
+
+      <!-- ------ SECTION 4: REQUEST TABLE ---- -->
+      <section class="Handle_List" aria-labelledby="handle-list-title">
+        <h2 class="Visually_Hidden" id="handle-list-title" data-i18n="handle.listTitle">Document requests and reports</h2>
+        <!-- TABLE -->
+        <table class="Handle_Table">
+          <!-- TABLE HEADER -->
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="handle.table.id">ID</th>
+              <th scope="col" data-i18n="handle.table.type">Type</th>
+              <th scope="col" data-i18n="handle.table.item">Item</th>
+              <th scope="col" data-i18n="handle.table.submittedBy">Submitted by</th>
+              <th scope="col" data-i18n="handle.table.dateFiled">Date Filed</th>
+              <th scope="col" data-i18n="handle.table.status">Status</th>
+            </tr>
+          </thead>
+          <!-- TABLE ROWS -->
+          <tbody>
+            <tr data-type="report" data-status="pending">
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.id">ID</span>10000010</td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.type">Type</span><span data-i18n="handle.types.report">Report</span></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.item">Item</span><a class="Handle_Row_Link" href="handle_details.html#case-10000010">Potholes</a></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.submittedBy">Submitted by</span>Juan Perez Dela Cruz</td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.dateFiled">Date Filed</span><time datetime="2026-12-09">Dec 9, 2026</time></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.status">Status</span><span class="Status Status_Pending" data-i18n="handle.statuses.pending">Pending</span></td>
+            </tr>
+            <tr data-type="documentRequest" data-status="pending">
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.id">ID</span>10000009</td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.type">Type</span><span data-i18n="handle.types.documentRequest">Document Request</span></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.item">Item</span><a class="Handle_Row_Link" href="handle_details.html#case-10000009">Barangay Certificate</a></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.submittedBy">Submitted by</span>Ana Villanueva Bautista</td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.dateFiled">Date Filed</span><time datetime="2026-12-08">Dec 8, 2026</time></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.status">Status</span><span class="Status Status_Pending" data-i18n="handle.statuses.pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- ROW COUNT -->
+        <p class="Handle_Count"><span class="Handle_Count_Number"></span> <span data-i18n="handle.shown">shown</span></p>
+        <!-- EMPTY MESSAGE -->
+        <p class="Handle_Note" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

@@ -1,29 +1,27 @@
-/* News page (public: anyone can read it). Colors and header come from main_page.css,
-   the cards and panel from news_cards.css */
-
-/* ---------- Page ---------- */
-.news {
+/* ------ SECTION 1: LATEST NEWS ---- */
+.News {
   width: min(53.4375rem, 100% - 2.5rem);
   margin: 4.0625rem auto 5rem;
 }
-.news__title {
+/* PAGE TITLE */
+.News_Title {
   margin-bottom: 2rem;
   font-size: var(--text-title);
-  line-height: 3.125rem; /* the 50px label of the design */
+  line-height: 3.125rem;
   font-weight: 800;
   color: var(--dark-blue);
 }
 
-/* "No news yet" or a loading problem; hidden while empty */
-.news__note {
+/* EMPTY MESSAGE */
+.News_Note {
   padding: 2rem 1rem;
   color: var(--light-grey);
   text-align: center;
 }
-.news__note:empty { display: none; }
+.News_Note:empty { display: none; }
 
-/* ---------- List of news cards ---------- */
-.news-list {
+/* NEWS LIST */
+.News_List {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6.0625rem 2.8125rem;
@@ -32,22 +30,23 @@
   list-style: none;
 }
 
-/* ---------- Public header: Sign-Up and Log-In in place of the account menu ---------- */
-.header__account {
-  flex: 1; /* same space as the logo, so the navigation stays in the middle */
+/* ------ SECTION 2: HEADER ---- */
+/* ACCOUNT LINKS */
+.Header_Account {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 1.875rem;
 }
-.text-button--bold { font-weight: 700; }
+/* Sign-up button */
+.Text_Button_Bold { font-weight: 700; }
 
-
-/* ---------- Mobile ---------- */
+/* ------ SECTION 3: PHONES ---- */
 @media (max-width: 48rem) {
-  .news { margin: 1.875rem auto 2.5rem; }
-  .news__title { margin-bottom: 1.25rem; font-size: var(--text-subtitle); text-align: center; }
-  .news-list { grid-template-columns: minmax(0, 1fr); gap: 1.875rem; }
+  .News { margin: 1.875rem auto 2.5rem; }
+  .News_Title { margin-bottom: 1.25rem; font-size: var(--text-subtitle); text-align: center; }
+  .News_List { grid-template-columns: minmax(0, 1fr); gap: 1.875rem; }
 
-  .header__account { flex: 0 0 auto; gap: 0; }
+  .Header_Account { flex: 0 0 auto; gap: 0; }
 }

@@ -15,7 +15,8 @@
       "services": "Services",
       "news": "News",
       "documents": "Documents",
-      "report": "Report"
+      "report": "Report",
+      "handle": "Handle"
     },
     "account": {
       "signUp": "Sign-Up",
@@ -30,7 +31,8 @@
     },
     "errors": {
       "serverDown": "Cannot reach the server. Please try again later",
-      "generic": "Something went wrong. Please try again"
+      "generic": "Something went wrong. Please try again",
+      "fileTooBig": "A file is larger than 5 MB. Please choose a smaller one"
     },
     "social": {
       "google": "Continue with Google",
@@ -267,7 +269,7 @@
   "home": {
     "pageTitle": "Home – Tugon",
     "profile": {
-      "changePicture": "Change profile picture",
+      "changePicture": "Change profile picture (up to 5 MB)",
       "pictureAlt": "Profile picture"
     },
     "activity": {
@@ -284,10 +286,12 @@
         "report": "Report"
       },
       "statuses": {
-        "processing": "Processing",
-        "reachedAdmins": "Reached the admins",
+        "pending": "Pending",
+        "viewed": "Reached the admins",
+        "inProcess": "Processing",
+        "resolved": "Solved",
         "readyForPickup": "Ready for pick-up",
-        "solved": "Solved"
+        "rejected": "Rejected"
       }
     },
     "services": {
@@ -310,6 +314,7 @@
     "chooseHint": "The requirements of the document you choose will show here",
     "requirements": "Requirements",
     "optional": "Optional",
+    "fileLimit": "Image or PDF, up to 5 MB",
     "next": "Next",
     "completeHint": "Complete the requirements to continue",
     "types": {
@@ -380,6 +385,123 @@
       "freeText": "The Certificate of Indigency has no fee. You don't pay anything to receive it.",
       "confirm": "Confirm Request",
       "cancel": "Go Back"
+    }
+  },
+
+  "report": {
+    "pageTitle": "Report an Issue – Tugon",
+    "title": "Report an Issue",
+    "titleLabel": "Report Title",
+    "choose": "Choose an issue",
+    "issues": {
+      "noiseComplaint": "Noise Complaint",
+      "potholes": "Potholes",
+      "brokenStreetlight": "Broken Streetlight",
+      "mishandledTrash": "Mishandled Trash",
+      "other": "Others"
+    },
+    "otherLabel": "Other issue",
+    "otherPlaceholder": "Type the issue",
+    "description": "Report Description",
+    "descriptionPlaceholder": "What did you see, when did it happen and how does it affect the area?",
+    "photos": "Photo Documentation",
+    "optional": "Optional",
+    "photosHint": "Photos help the barangay find and check the issue. You can add more than one.",
+    "photosLimit": "Images, up to 5 MB each",
+    "location": "Where is it?",
+    "locationHint": "The address of the issue, or the nearest landmark",
+    "submit": "Report",
+    "clear": "Clear",
+    "completeHint": "Fill in all the required fields to continue",
+    "confirm": {
+      "title": "Send this report?",
+      "body": "Please check that the details are correct. You can't change the report once it's sent.",
+      "send": "Send Report",
+      "cancel": "Go Back"
+    },
+    "done": {
+      "title": "Report Sent",
+      "body": "Thank you! The barangay has received your report. You can follow it on your main page.",
+      "close": "Done",
+      "viewReports": "View my reports"
+    }
+  },
+
+  "handle": {
+    "pageTitle": "Handle – Tugon",
+    "title": "Handle Requests and Reports",
+    "listTitle": "Document requests and reports",
+    "filters": {
+      "title": "Filter",
+      "type": "Type",
+      "all": "All",
+      "documentRequests": "Document Requests",
+      "reports": "Reports",
+      "status": "Status",
+      "reset": "Reset filters"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "viewed": "Viewed",
+      "inProcess": "In Process",
+      "resolved": "Resolved",
+      "readyForPickup": "Ready for Pickup",
+      "done": "Resolved / Ready for Pickup",
+      "rejected": "Rejected"
+    },
+    "types": {
+      "documentRequest": "Document Request",
+      "report": "Report"
+    },
+    "table": {
+      "id": "ID",
+      "type": "Type",
+      "item": "Item",
+      "submittedBy": "Submitted by",
+      "dateFiled": "Date Filed",
+      "status": "Status"
+    },
+    "shown": "shown",
+    "empty": "No document requests or reports to handle yet",
+    "cancel": "Cancel",
+    "case": {
+      "pageTitle": "Handle Request – Tugon",
+      "request": "Request #",
+      "dateFiled": "Date Filed",
+      "currentStatus": "Current Status",
+      "type": "Type",
+      "reportTitle": "Report Title",
+      "documentRequested": "Document Requested",
+      "description": "Description",
+      "location": "Where is it?",
+      "submittedBy": "Submitted By",
+      "userId": "User ID",
+      "barangayId": "Barangay ID",
+      "name": "Name",
+      "photos": "Photo Documentation Provided:",
+      "photoAlt": "Photo from the report",
+      "none": "N/A",
+      "basicInfo": "Basic Information",
+      "setStatus": "Set Status",
+      "statusOrder": "Statuses go in order, so only the next one can be picked.",
+      "finished": "This case is finished, so its status can't be changed anymore.",
+      "rejectReason": "Reason for Rejecting"
+    },
+    "reject": {
+      "titleReport": "Reject this report?",
+      "titleDocument": "Reject this document request?",
+      "reason": "Reason for rejecting",
+      "placeholder": "The user will see this reason",
+      "hint": "Write a reason to continue",
+      "submit": "Reject"
+    },
+    "confirm": {
+      "viewed": "Set the status to Viewed?",
+      "inProcess": "Set the status to In Process?",
+      "resolved": "Mark this report as Resolved?",
+      "readyForPickup": "Mark this document as Ready for Pickup?",
+      "body": "The user will see the new status on their main page.",
+      "submit": "Confirm"
     }
   }
 }
