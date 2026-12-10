@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="documents.details.pageTitle">Request Details – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/document_request.css">
+</head>
+<body>
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
+    </nav>
+
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="document_request.html" aria-current="page" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
+      </nav>
+    </details>
+
+    <!-- HEADER TOOLS -->
+    <div class="Header_Tools">
+      <!-- AI assistant button -->
+      <button class="Icon_Button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
+        <img src="../assets/Icons/icon-chat.svg" alt="">
+      </button>
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
+
+      <!-- ACCOUNT MENU -->
+      <details class="Account_Menu">
+        <!-- Account menu button -->
+        <summary class="Account_Menu_Toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="Account_Menu_Icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="Account_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        </summary>
+        <div class="Account_Menu_Panel">
+          <!-- USER -->
+          <div class="Account_Menu_User">
+            <!-- Profile picture button -->
+            <label class="Account_Menu_Photo" for="profile-photo" title="Change profile picture (up to 5 MB)" data-i18n-title="home.profile.changePicture">
+              <img class="Account_Menu_Avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="Account_Menu_Edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="Visually_Hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*" data-max-size="5242880">
+            </label>
+            <p class="Account_Menu_Name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <!-- ACCOUNT LINKS -->
+          <nav class="Account_Menu_List" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <!-- Switch Account button -->
+            <a class="Account_Menu_Item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <!-- Log Out button -->
+            <a class="Account_Menu_Item Account_Menu_Item_Logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="Details">
+
+    <!-- ------ SECTION 2: REQUEST DETAILS FORM ---- -->
+    <!-- Back button -->
+    <a class="Back_Link" href="document_request.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
+    <form class="Request_Form Details_Form" method="post" aria-labelledby="details-title">
+      <!-- Hidden button that keeps Enter from sending the form -->
+      <button type="submit" disabled hidden></button>
+
+      <!-- DOCUMENT CHOSEN -->
+      <input type="hidden" name="document_type" value="barangayCertificate">
+
+      <div class="Details_Heading">
+        <h1 class="Details_Title" id="details-title" data-i18n="documents.details.title">Request Details</h1>
+        <p class="Details_Document">
+          <span class="Details_Document_Label" data-i18n="documents.details.document">Document</span>
+          <span data-document="name">Barangay Certificate</span>
+        </p>
+      </div>
+
+      <!-- FIELDS -->
+      <div class="Details_Fields">
+        <div class="Field">
+          <label for="details-first-name" data-i18n="documents.details.firstName">First Name</label>
+          <input class="Field_Input" id="details-first-name" name="first_name" type="text" autocomplete="given-name" required>
+        </div>
+        <div class="Field">
+          <label for="details-middle-name" data-i18n="documents.details.middleName">Middle Name</label>
+          <input class="Field_Input" id="details-middle-name" name="middle_name" type="text" autocomplete="additional-name">
+        </div>
+        <div class="Field">
+          <label for="details-last-name" data-i18n="documents.details.lastName">Last Name</label>
+          <input class="Field_Input" id="details-last-name" name="last_name" type="text" autocomplete="family-name" required>
+        </div>
+        <div class="Field Field_Wide">
+          <label for="details-address" data-i18n="documents.details.address">Address</label>
+          <input class="Field_Input" id="details-address" name="address" type="text" autocomplete="street-address" required>
+        </div>
+        <div class="Field">
+          <label for="details-age" data-i18n="documents.details.age">Age</label>
+          <input class="Field_Input" id="details-age" name="age" type="number" inputmode="numeric" min="1" max="120" required>
+        </div>
+        <fieldset class="Field">
+          <legend data-i18n="documents.details.sex">Sex</legend>
+          <!-- SEX CHOICES -->
+          <div class="Choices">
+            <label class="Choice"><input type="radio" name="sex" value="male" required><span data-i18n="documents.details.male">Male</span></label>
+            <label class="Choice"><input type="radio" name="sex" value="female" required><span data-i18n="documents.details.female">Female</span></label>
+          </div>
+        </fieldset>
+        <div class="Field">
+          <label for="details-birth-date" data-i18n="documents.details.birthDate">Birth Date</label>
+          <input class="Field_Input" id="details-birth-date" name="birth_date" type="date" autocomplete="bday" required>
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="documents.details.completeHint">Fill in all the fields to continue</p>
+        <!-- Submit Request button -->
+        <button class="Yellow_Button Yellow_Button_Wide Form_Next" type="button" popovertarget="fee-panel">
+          <span data-i18n="documents.details.submit">Submit Request</span>
+        </button>
+        <!-- Submit Request button, locked -->
+        <span class="Yellow_Button Yellow_Button_Wide Form_Next_Locked" aria-disabled="true">
+          <span data-i18n="documents.details.submit">Submit Request</span>
+        </span>
+      </div>
+
+      <!-- ------ SECTION 3: FEE PANEL ---- -->
+      <div class="Fee_Panel" id="fee-panel" popover role="dialog" aria-labelledby="fee-panel-title">
+        <h2 class="Fee_Panel_Title" id="fee-panel-title" data-i18n="documents.fee.title">Before you submit</h2>
+        <!-- FEE -->
+        <div class="Fee_Panel_Fee Fee_Panel_Fee_Paid">
+          <p class="Fee_Panel_Amount" data-i18n="documents.fee.amount">₱50.00</p>
+          <p data-i18n="documents.fee.paid">You will pay a fee of ₱50.00 before you receive your document.</p>
+        </div>
+        <!-- NO FEE -->
+        <div class="Fee_Panel_Fee Fee_Panel_Fee_Free">
+          <p class="Fee_Panel_Amount" data-i18n="documents.fee.free">Free</p>
+          <p data-i18n="documents.fee.freeText">The Certificate of Indigency has no fee. You don't pay anything to receive it.</p>
+        </div>
+        <!-- PANEL ACTIONS -->
+        <div class="Fee_Panel_Actions">
+          <!-- Confirm Request button -->
+          <button class="Yellow_Button Yellow_Button_Wide" type="submit" formmethod="get" formaction="main_page.html">
+            <span data-i18n="documents.fee.confirm">Confirm Request</span>
+          </button>
+          <!-- Go Back button -->
+          <button class="Text_Link Text_Link_Red" type="button" popovertarget="fee-panel" popovertargetaction="hide" autofocus data-i18n="documents.fee.cancel">Go Back</button>
+        </div>
+      </div>
+    </form>
+  </main>
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

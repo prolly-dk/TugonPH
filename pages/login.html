@@ -7,50 +7,60 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/account_pages.css">
-  <!-- data-i18n attributes give each text's key in lang/en_lang.json (see HANDOFF.md) -->
 </head>
 <body>
-  <main class="auth">
-    <a class="auth__logo" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+  <main class="Auth" id="top">
+
+    <!-- ------ SECTION 1: LOGO ---- -->
+    <a class="Auth_Logo" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
       <img src="../assets/Logo/tugon-logo-header.svg" alt="">
     </a>
 
-    <!-- LOGIN AUTH -->
-    <form class="auth-box auth-box--login" method="post" aria-labelledby="login-title">
-      <h1 class="auth-title" id="login-title" data-i18n="login.title">Log In</h1>
+    <!-- ------ SECTION 2: LOG IN FORM ---- -->
+    <form class="Auth_Box Auth_Box_Login" method="post" aria-labelledby="login-title">
+      <h1 class="Auth_Title" id="login-title" data-i18n="login.title">Log In</h1>
 
-      <div class="auth-fields">
-        <div class="auth-field">
+      <!-- FIELDS -->
+      <div class="Auth_Fields">
+        <div class="Auth_Field">
           <label for="login-id" data-i18n="login.loginLabel">E-mail or Phone Number</label>
-          <input class="auth-input" id="login-id" name="login" type="text" autocomplete="username" required>
+          <input class="Auth_Input" id="login-id" name="login" type="text" autocomplete="username" required>
         </div>
-        <div class="auth-field">
+        <div class="Auth_Field">
           <label for="login-password" data-i18n="login.passwordLabel">Password</label>
-          <input class="auth-input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <input class="Auth_Input" id="login-password" name="password" type="password" autocomplete="current-password" required>
         </div>
-        <a class="auth-forgot" href="#" data-i18n="login.forgotPassword">Forgot Password?</a>
+        <!-- Forgot Password link -->
+        <a class="Auth_Forgot" href="#" data-i18n="login.forgotPassword">Forgot Password?</a>
       </div>
 
-      <p class="auth-error" role="alert"></p>
+      <!-- ERROR MESSAGE -->
+      <p class="Auth_Error" role="alert"></p>
 
-      <div class="auth-actions">
-        <!-- Visual only for now: not connected to Google or Facebook -->
-        <div class="social-login">
-          <button class="social-button" type="button"><img src="../assets/Icons/icon-google.svg" alt=""><span data-i18n="common.social.google">Continue with Google</span></button>
-          <button class="social-button" type="button"><img src="../assets/Icons/icon-facebook-brand.svg" alt=""><span data-i18n="common.social.facebook">Continue with Facebook</span></button>
+      <!-- ACTIONS -->
+      <div class="Auth_Actions">
+        <!-- SOCIAL LOG IN -->
+        <div class="Social_Login">
+          <!-- Google button -->
+          <button class="Social_Button" type="button"><img src="../assets/Icons/icon-google.svg" alt=""><span data-i18n="common.social.google">Continue with Google</span></button>
+          <!-- Facebook button -->
+          <button class="Social_Button" type="button"><img src="../assets/Icons/icon-facebook-brand.svg" alt=""><span data-i18n="common.social.facebook">Continue with Facebook</span></button>
         </div>
-        <p class="auth-or" data-i18n="common.social.or">or</p>
-        <button class="blue-button" type="submit">
-          <picture>
-            <source media="(max-width: 48rem)" srcset="../assets/Buttons/blue-button-box-mobile.svg">
-            <img class="blue-button__box" src="../assets/Buttons/blue-button-box.svg" alt="">
-          </picture>
-          <span class="blue-button__label" data-i18n="login.submit">Log In</span>
+        <p class="Auth_Or" data-i18n="common.social.or">or</p>
+        <!-- Log In button -->
+        <button class="Blue_Button" type="submit">
+          <span data-i18n="login.submit">Log In</span>
         </button>
-        <a class="text-link text-link--blue" href="signup.html" data-i18n="login.createAccount">Create Account</a>
+        <!-- Create Account link -->
+        <a class="Text_Link Text_Link_Blue" href="signup.html" data-i18n="login.createAccount">Create Account</a>
       </div>
     </form>
   </main>
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
 </body>
 </html>
