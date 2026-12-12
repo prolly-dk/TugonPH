@@ -2,18 +2,27 @@ package com.barangay.system;
 import java.time.LocalDate;
 
 public class ServiceRequest {
-    private int requestID;
-    private String userID;
+    private Long requestID;
+    private Long userID;
     private String serviceType;
     private String serviceItem;
     private LocalDate dateFiled;
     private String status;
+    private String rejectReason;
+
+    public String getRejectReason() {
+        return rejectReason;
+    }
+
+    public void setRejectReason(String rejectReason) {
+        this.rejectReason = rejectReason;
+    }
 
     public ServiceRequest(){
 
     }
 
-    public ServiceRequest(int requestID, String userID, String serviceType, String serviceItem, LocalDate dateFilled, String status){
+    public ServiceRequest(Long requestID, Long userID, String serviceType, String serviceItem, LocalDate dateFilled, String status){
         this.requestID = requestID;
         this.userID = userID;
         this.serviceType = serviceType;
@@ -23,19 +32,19 @@ public class ServiceRequest {
         
     }
 
-    public int getRequestID() {
+    public Long getRequestID() {
         return requestID;
     }
 
-    public void setRequestID(int requestID) {
+    public void setRequestID(Long requestID) {
         this.requestID = requestID;
     }
 
-    public String getUserID() {
+    public Long getUserID() {
         return userID;
     }
 
-    public void setUserID(String userID) {
+    public void setUserID(Long userID) {
         this.userID = userID;
     }
 
@@ -59,8 +68,8 @@ public class ServiceRequest {
         return dateFiled;
     }
 
-    public void setDateFiled(LocalDate dateFilled) {
-        this.dateFiled = dateFilled;
+    public void setDateFiled(LocalDate dateFiled) {
+        this.dateFiled = dateFiled;
     }
 
     public String getStatus() {
