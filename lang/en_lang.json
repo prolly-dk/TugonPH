@@ -8,12 +8,15 @@
     "brand": "Tugon",
     "tagline": "Barangay Manuyo Tres Online Service Desk",
     "logoLabel": "Tugon home",
+    "toTop": "Back to top",
+    "back": "Back",
     "nav": {
       "label": "Main",
       "services": "Services",
       "news": "News",
       "documents": "Documents",
-      "report": "Report"
+      "report": "Report",
+      "handle": "Handle"
     },
     "account": {
       "signUp": "Sign-Up",
@@ -28,7 +31,8 @@
     },
     "errors": {
       "serverDown": "Cannot reach the server. Please try again later",
-      "generic": "Something went wrong. Please try again"
+      "generic": "Something went wrong. Please try again",
+      "fileTooBig": "A file is larger than 5 MB. Please choose a smaller one"
     },
     "social": {
       "google": "Continue with Google",
@@ -68,11 +72,14 @@
   "landing": {
     "pageTitle": "TugonPH – Barangay Online Service Desk",
     "hero": {
+      "titlePlace": "Manuyo Tres",
       "titleLine1": "Barangay Services",
       "titleLine2": "At the Convenience of your Own Home",
       "text1": "Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!",
       "text2": "No need to wait for long queues and deal with the hassle of commuting",
-      "signUp": "Sign-Up"
+      "signUp": "Sign-Up",
+      "services": "Our Services",
+      "why": "Why Use Us?"
     },
     "services": {
       "title": "Services Offered",
@@ -86,7 +93,7 @@
       },
       "easySetup": {
         "title": "Easy to set up",
-        "body": "Creating an account only takes 3 steps. Choose your respective barangay, sign up using your registered Barangay ID and you are ready to go"
+        "body": "Creating an account only takes 3 steps. Enter your e-mail address and phone number, sign up using your registered Barangay ID and you are ready to go"
       },
       "liveUpdates": {
         "title": "Live updates",
@@ -100,13 +107,17 @@
     "signup": {
       "heading": "Quickly Access Your Account",
       "stepsTitle": "3 Step Account Creation!",
-      "step1": "Choose your respective Barangay",
+      "step1": "Enter your E-mail Address and Phone Number",
       "step1Alt": "Step 1",
       "step2": "Sign-Up using your Registered Barangay ID",
       "step2Alt": "Step 2",
       "step3": "And enjoy your seamless Barangay Service!",
       "step3Alt": "Step 3",
       "button": "Sign-Up"
+    },
+    "news": {
+      "title": "Latest News",
+      "seeAll": "See All News"
     },
     "privacy": {
       "title": "Ensures Data Privacy",
@@ -137,7 +148,6 @@
     "step1": {
       "subtitle": "E-mail address & Phone number",
       "email": "E-mail address",
-      "emailConfirm": "Confirm E-mail address",
       "phone": "Phone Number"
     },
     "step2": {
@@ -163,7 +173,6 @@
       "subtitle": "Finished!"
     },
     "errors": {
-      "emailMismatch": "E-mail addresses do not match",
       "emailTaken": "This e-mail address already has an account",
       "phoneTaken": "This phone number already has an account",
       "idNotFound": "Barangay ID not found",
@@ -260,16 +269,14 @@
   "home": {
     "pageTitle": "Home – Tugon",
     "profile": {
-      "overviewLabel": "Account overview",
-      "changePicture": "Change profile picture",
-      "pictureAlt": "Profile picture",
-      "name": "Name",
-      "barangayId": "Barangay ID No.",
-      "address": "Address"
+      "changePicture": "Change profile picture (up to 5 MB)",
+      "pictureAlt": "Profile picture"
     },
     "activity": {
-      "heading": "Document requests and reports",
+      "heading": "Document Requests and Reports",
       "empty": "No document requests or reports yet",
+      "showAll": "Show all",
+      "showLess": "Show less",
       "type": "Type",
       "item": "Item",
       "dateFiled": "Date Filed",
@@ -279,14 +286,222 @@
         "report": "Report"
       },
       "statuses": {
-        "processing": "Processing",
-        "reachedAdmins": "Reached the admins",
+        "pending": "Pending",
+        "viewed": "Reached the admins",
+        "inProcess": "Processing",
+        "resolved": "Solved",
         "readyForPickup": "Ready for pick-up",
-        "solved": "Solved"
+        "rejected": "Rejected"
       }
     },
     "services": {
       "title": "Services"
+    }
+  },
+
+  "news": {
+    "pageTitle": "News – Tugon",
+    "title": "Latest News",
+    "empty": "No news yet",
+    "close": "Close"
+  },
+
+  "documents": {
+    "pageTitle": "Document Request – Tugon",
+    "title": "Document Request",
+    "chooseLabel": "Document to request",
+    "choose": "Choose a document to request",
+    "chooseHint": "The requirements of the document you choose will show here",
+    "requirements": "Requirements",
+    "optional": "Optional",
+    "fileLimit": "Image or PDF, up to 5 MB",
+    "next": "Next",
+    "completeHint": "Complete the requirements to continue",
+    "types": {
+      "barangayCertificate": "Barangay Certificate",
+      "certificateOfResidency": "Certificate of Residency",
+      "certificateOfIndigency": "Certificate of Indigency",
+      "firstTimeJobSeeker": "First-Time Job Seeker Certification",
+      "communityTaxCertificate": "Community Tax Certificate (Cedula)"
+    },
+    "items": {
+      "validId": {
+        "name": "Valid ID",
+        "hint": "Any government-issued ID with your photo"
+      },
+      "validIdOrPsa": {
+        "name": "Valid ID",
+        "hint": "No valid ID? Upload your PSA birth certificate instead"
+      },
+      "proofOfResidency": {
+        "name": "Proof of Residency",
+        "hint": "A water or electric bill that shows your address"
+      },
+      "cedula": {
+        "name": "Cedula",
+        "hint": "Your Community Tax Certificate"
+      },
+      "proofOfEducation": {
+        "name": "Proof of Educational Completion",
+        "hint": "Your diploma, certificate of completion or transcript of records"
+      },
+      "proofOfIncome": {
+        "name": "Proof of Income",
+        "hint": "A payslip, certificate of employment or income tax return"
+      }
+    },
+    "purpose": {
+      "title": "Purpose",
+      "hint": "What you will use the certificate for",
+      "medicalAssistance": "Medical Assistance",
+      "educationalAssistance": "Educational Assistance",
+      "financialAid": "Financial Aid",
+      "burialAid": "Burial Aid",
+      "other": "Other",
+      "otherLabel": "Other purpose",
+      "otherPlaceholder": "Type the purpose"
+    },
+    "details": {
+      "pageTitle": "Request Details – Tugon",
+      "title": "Request Details",
+      "document": "Document",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "address": "Address",
+      "age": "Age",
+      "sex": "Sex",
+      "male": "Male",
+      "female": "Female",
+      "birthDate": "Birth Date",
+      "submit": "Submit Request",
+      "completeHint": "Fill in all the fields to continue"
+    },
+    "fee": {
+      "title": "Before you submit",
+      "amount": "₱50.00",
+      "paid": "You will pay a fee of ₱50.00 before you receive your document.",
+      "free": "Free",
+      "freeText": "The Certificate of Indigency has no fee. You don't pay anything to receive it.",
+      "confirm": "Confirm Request",
+      "cancel": "Go Back"
+    }
+  },
+
+  "report": {
+    "pageTitle": "Report an Issue – Tugon",
+    "title": "Report an Issue",
+    "titleLabel": "Report Title",
+    "choose": "Choose an issue",
+    "issues": {
+      "noiseComplaint": "Noise Complaint",
+      "potholes": "Potholes",
+      "brokenStreetlight": "Broken Streetlight",
+      "mishandledTrash": "Mishandled Trash",
+      "other": "Others"
+    },
+    "otherLabel": "Other issue",
+    "otherPlaceholder": "Type the issue",
+    "description": "Report Description",
+    "descriptionPlaceholder": "What did you see, when did it happen and how does it affect the area?",
+    "photos": "Photo Documentation",
+    "optional": "Optional",
+    "photosHint": "Photos help the barangay find and check the issue. You can add more than one.",
+    "photosLimit": "Images, up to 5 MB each",
+    "location": "Where is it?",
+    "locationHint": "The address of the issue, or the nearest landmark",
+    "submit": "Report",
+    "clear": "Clear",
+    "completeHint": "Fill in all the required fields to continue",
+    "confirm": {
+      "title": "Send this report?",
+      "body": "Please check that the details are correct. You can't change the report once it's sent.",
+      "send": "Send Report",
+      "cancel": "Go Back"
+    },
+    "done": {
+      "title": "Report Sent",
+      "body": "Thank you! The barangay has received your report. You can follow it on your main page.",
+      "close": "Done",
+      "viewReports": "View my reports"
+    }
+  },
+
+  "handle": {
+    "pageTitle": "Handle – Tugon",
+    "title": "Handle Requests and Reports",
+    "listTitle": "Document requests and reports",
+    "filters": {
+      "title": "Filter",
+      "type": "Type",
+      "all": "All",
+      "documentRequests": "Document Requests",
+      "reports": "Reports",
+      "status": "Status",
+      "reset": "Reset filters"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "viewed": "Viewed",
+      "inProcess": "In Process",
+      "resolved": "Resolved",
+      "readyForPickup": "Ready for Pickup",
+      "done": "Resolved / Ready for Pickup",
+      "rejected": "Rejected"
+    },
+    "types": {
+      "documentRequest": "Document Request",
+      "report": "Report"
+    },
+    "table": {
+      "id": "ID",
+      "type": "Type",
+      "item": "Item",
+      "submittedBy": "Submitted by",
+      "dateFiled": "Date Filed",
+      "status": "Status"
+    },
+    "shown": "shown",
+    "empty": "No document requests or reports to handle yet",
+    "cancel": "Cancel",
+    "case": {
+      "pageTitle": "Handle Request – Tugon",
+      "request": "Request #",
+      "dateFiled": "Date Filed",
+      "currentStatus": "Current Status",
+      "type": "Type",
+      "reportTitle": "Report Title",
+      "documentRequested": "Document Requested",
+      "description": "Description",
+      "location": "Where is it?",
+      "submittedBy": "Submitted By",
+      "userId": "User ID",
+      "barangayId": "Barangay ID",
+      "name": "Name",
+      "photos": "Photo Documentation Provided:",
+      "photoAlt": "Photo from the report",
+      "none": "N/A",
+      "basicInfo": "Basic Information",
+      "setStatus": "Set Status",
+      "statusOrder": "Statuses go in order, so only the next one can be picked.",
+      "finished": "This case is finished, so its status can't be changed anymore.",
+      "rejectReason": "Reason for Rejecting"
+    },
+    "reject": {
+      "titleReport": "Reject this report?",
+      "titleDocument": "Reject this document request?",
+      "reason": "Reason for rejecting",
+      "placeholder": "The user will see this reason",
+      "hint": "Write a reason to continue",
+      "submit": "Reject"
+    },
+    "confirm": {
+      "viewed": "Set the status to Viewed?",
+      "inProcess": "Set the status to In Process?",
+      "resolved": "Mark this report as Resolved?",
+      "readyForPickup": "Mark this document as Ready for Pickup?",
+      "body": "The user will see the new status on their main page.",
+      "submit": "Confirm"
     }
   }
 }

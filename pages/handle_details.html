@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="handle.case.pageTitle">Handle Request – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/document_request.css">
+  <link rel="stylesheet" href="../css/handle.css">
+</head>
+<body>
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="handle.html" aria-current="page" data-i18n="common.nav.handle">Handle</a>
+    </nav>
+
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="handle.html" aria-current="page" data-i18n="common.nav.handle">Handle</a>
+      </nav>
+    </details>
+
+    <!-- HEADER TOOLS -->
+    <div class="Header_Tools">
+      <!-- AI assistant button -->
+      <button class="Icon_Button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
+        <img src="../assets/Icons/icon-chat.svg" alt="">
+      </button>
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
+
+      <!-- ACCOUNT MENU -->
+      <details class="Account_Menu">
+        <!-- Account menu button -->
+        <summary class="Account_Menu_Toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="Account_Menu_Icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="Account_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        </summary>
+        <div class="Account_Menu_Panel">
+          <!-- USER -->
+          <div class="Account_Menu_User">
+            <!-- Profile picture button -->
+            <label class="Account_Menu_Photo" for="profile-photo" title="Change profile picture (up to 5 MB)" data-i18n-title="home.profile.changePicture">
+              <img class="Account_Menu_Avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="Account_Menu_Edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="Visually_Hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*" data-max-size="5242880">
+            </label>
+            <p class="Account_Menu_Name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <!-- ACCOUNT LINKS -->
+          <nav class="Account_Menu_List" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <!-- Switch Account button -->
+            <a class="Account_Menu_Item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <!-- Log Out button -->
+            <a class="Account_Menu_Item Account_Menu_Item_Logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="Details Handle_Case">
+
+    <!-- ------ SECTION 2: CASES ---- -->
+    <!-- Back button -->
+    <a class="Back_Link" href="handle.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
+
+    <!-- REPORT CASE -->
+    <article class="Case" id="case-10000010" data-type="report" data-status="pending" aria-labelledby="case-10000010-title">
+      <!-- CASE HEADER -->
+      <header class="Case_Head">
+        <h1 class="Case_Title" id="case-10000010-title"><span data-i18n="handle.case.request">Request #</span>10000010</h1>
+        <dl class="Case_Meta">
+          <div>
+            <dt data-i18n="handle.case.dateFiled">Date Filed</dt>
+            <dd><time datetime="2026-12-09">Dec 9, 2026</time></dd>
+          </div>
+          <div>
+            <dt data-i18n="handle.case.currentStatus">Current Status</dt>
+            <dd><span class="Status Status_Pending" data-i18n="handle.statuses.pending">Pending</span></dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- CASE DETAILS -->
+      <dl class="Case_Fields">
+        <div class="Case_Field">
+          <dt data-i18n="handle.case.type">Type</dt>
+          <dd><span data-i18n="handle.types.report">Report</span></dd>
+        </div>
+        <div class="Case_Field Case_Field_Span2">
+          <dt data-i18n="handle.case.reportTitle">Report Title</dt>
+          <dd>Potholes</dd>
+        </div>
+        <div class="Case_Field Case_Field_Wide">
+          <dt data-i18n="handle.case.description">Description</dt>
+          <dd>There is a deep pothole in the middle of Sampaguita St., in front of the elementary school. Tricycles swerve around it, and it fills with water when it rains.</dd>
+        </div>
+        <div class="Case_Field Case_Field_Wide">
+          <dt data-i18n="handle.case.location">Where is it?</dt>
+          <dd>Sampaguita St., in front of Manuyo Tres Elementary School</dd>
+        </div>
+      </dl>
+
+      <!-- SUBMITTED BY -->
+      <section class="Case_Section" aria-labelledby="case-10000010-user">
+        <h2 class="Case_Heading" id="case-10000010-user" data-i18n="handle.case.submittedBy">Submitted By</h2>
+        <dl class="Case_Fields">
+          <div class="Case_Field">
+            <dt data-i18n="handle.case.userId">User ID</dt>
+            <dd>0003</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="handle.case.barangayId">Barangay ID</dt>
+            <dd>MT3-2024-0003</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="handle.case.name">Name</dt>
+            <dd>Juan Perez Dela Cruz</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- PHOTOS -->
+      <section class="Case_Section" aria-labelledby="case-10000010-photos">
+        <h2 class="Case_Heading" id="case-10000010-photos" data-i18n="handle.case.photos">Photo Documentation Provided:</h2>
+        <ul class="Case_Photos">
+          <li><a href="../assets/Backgrounds/barangay-hall.jpg" target="_blank" rel="noopener"><img src="../assets/Backgrounds/barangay-hall.jpg" alt="Photo from the report" data-i18n-alt="handle.case.photoAlt"></a></li>
+        </ul>
+      </section>
+
+      <!-- SET STATUS -->
+      <div class="Case_Status">
+        <details class="Status_Menu">
+          <!-- Set Status button -->
+          <summary class="Status_Menu_Toggle"><span data-i18n="handle.case.setStatus">Set Status</span></summary>
+          <!-- STATUS LIST -->
+          <div class="Status_Menu_List">
+            <!-- Rejected button -->
+            <button class="Status_Menu_Item Status_Menu_Item_Reject" type="button" popovertarget="panel-rejected" data-i18n="handle.statuses.rejected">Rejected</button>
+            <!-- Viewed button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-viewed" data-i18n="handle.statuses.viewed">Viewed</button>
+            <!-- In Process button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-in-process" disabled data-i18n="handle.statuses.inProcess">In Process</button>
+            <!-- Resolved button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-done" disabled data-i18n="handle.statuses.resolved">Resolved</button>
+            <p class="Status_Menu_Note" data-i18n="handle.case.statusOrder">Statuses go in order, so only the next one can be picked.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+    <!-- DOCUMENT REQUEST CASE -->
+    <article class="Case" id="case-10000009" data-type="documentRequest" data-status="pending" aria-labelledby="case-10000009-title">
+      <!-- CASE HEADER -->
+      <header class="Case_Head">
+        <h1 class="Case_Title" id="case-10000009-title"><span data-i18n="handle.case.request">Request #</span>10000009</h1>
+        <dl class="Case_Meta">
+          <div>
+            <dt data-i18n="handle.case.dateFiled">Date Filed</dt>
+            <dd><time datetime="2026-12-08">Dec 8, 2026</time></dd>
+          </div>
+          <div>
+            <dt data-i18n="handle.case.currentStatus">Current Status</dt>
+            <dd><span class="Status Status_Pending" data-i18n="handle.statuses.pending">Pending</span></dd>
+          </div>
+        </dl>
+      </header>
+
+      <!-- CASE DETAILS -->
+      <dl class="Case_Fields">
+        <div class="Case_Field">
+          <dt data-i18n="handle.case.type">Type</dt>
+          <dd><span data-i18n="handle.types.documentRequest">Document Request</span></dd>
+        </div>
+        <div class="Case_Field Case_Field_Span2">
+          <dt data-i18n="handle.case.documentRequested">Document Requested</dt>
+          <dd>Barangay Certificate</dd>
+        </div>
+      </dl>
+
+      <!-- SUBMITTED BY -->
+      <section class="Case_Section" aria-labelledby="case-10000009-user">
+        <h2 class="Case_Heading" id="case-10000009-user" data-i18n="handle.case.submittedBy">Submitted By</h2>
+        <dl class="Case_Fields">
+          <div class="Case_Field">
+            <dt data-i18n="handle.case.userId">User ID</dt>
+            <dd>0004</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="handle.case.barangayId">Barangay ID</dt>
+            <dd>MT3-2024-0004</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="handle.case.name">Name</dt>
+            <dd>Ana Villanueva Bautista</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- BASIC INFORMATION -->
+      <section class="Case_Section" aria-labelledby="case-10000009-info">
+        <h2 class="Case_Heading" id="case-10000009-info" data-i18n="handle.case.basicInfo">Basic Information</h2>
+        <dl class="Case_Fields">
+          <div class="Case_Field">
+            <dt data-i18n="documents.details.firstName">First Name</dt>
+            <dd>Ana</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="documents.details.middleName">Middle Name</dt>
+            <dd>Villanueva</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="documents.details.lastName">Last Name</dt>
+            <dd>Bautista</dd>
+          </div>
+          <div class="Case_Field Case_Field_Wide">
+            <dt data-i18n="documents.details.address">Address</dt>
+            <dd>8 Rosal St., Barangay Manuyo Tres</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="documents.details.age">Age</dt>
+            <dd>34</dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="documents.details.sex">Sex</dt>
+            <dd><span data-i18n="documents.details.female">Female</span></dd>
+          </div>
+          <div class="Case_Field">
+            <dt data-i18n="documents.details.birthDate">Birth Date</dt>
+            <dd><time datetime="1992-03-12">Mar 12, 1992</time></dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- SET STATUS -->
+      <div class="Case_Status">
+        <details class="Status_Menu">
+          <!-- Set Status button -->
+          <summary class="Status_Menu_Toggle"><span data-i18n="handle.case.setStatus">Set Status</span></summary>
+          <!-- STATUS LIST -->
+          <div class="Status_Menu_List">
+            <!-- Rejected button -->
+            <button class="Status_Menu_Item Status_Menu_Item_Reject" type="button" popovertarget="panel-rejected" data-i18n="handle.statuses.rejected">Rejected</button>
+            <!-- Viewed button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-viewed" data-i18n="handle.statuses.viewed">Viewed</button>
+            <!-- In Process button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-in-process" disabled data-i18n="handle.statuses.inProcess">In Process</button>
+            <!-- Ready for Pickup button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-done" disabled data-i18n="handle.statuses.readyForPickup">Ready for Pickup</button>
+            <p class="Status_Menu_Note" data-i18n="handle.case.statusOrder">Statuses go in order, so only the next one can be picked.</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <!-- ------ SECTION 3: STATUS PANELS ---- -->
+    <!-- REJECT PANEL -->
+    <form class="Status_Panel Request_Form" id="panel-rejected" popover role="dialog" aria-labelledby="panel-rejected-title" method="post">
+      <input type="hidden" name="request_id" value="10000010">
+      <h2 class="Status_Panel_Title" id="panel-rejected-title"><span class="For_Report" data-i18n="handle.reject.titleReport">Reject this report?</span><span class="For_Document" data-i18n="handle.reject.titleDocument">Reject this document request?</span></h2>
+      <!-- REASON FIELD -->
+      <div class="Field Status_Panel_Field">
+        <label for="reject-reason" data-i18n="handle.reject.reason">Reason for rejecting</label>
+        <textarea class="Field_Input Field_Textarea" id="reject-reason" name="reason" rows="4" maxlength="500" placeholder="The user will see this reason" data-i18n-placeholder="handle.reject.placeholder" autofocus required></textarea>
+      </div>
+      <p class="Form_Hint" data-i18n="handle.reject.hint">Write a reason to continue</p>
+      <div class="Status_Panel_Actions">
+        <!-- Reject button -->
+        <button class="Red_Button Red_Button_Wide Form_Next" type="submit" name="status" value="rejected" formmethod="get" formaction="handle.html">
+          <span data-i18n="handle.reject.submit">Reject</span>
+        </button>
+        <!-- Reject button, locked -->
+        <span class="Red_Button Red_Button_Wide Form_Next_Locked" aria-disabled="true">
+          <span data-i18n="handle.reject.submit">Reject</span>
+        </span>
+        <!-- Cancel button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="panel-rejected" popovertargetaction="hide" data-i18n="handle.cancel">Cancel</button>
+      </div>
+    </form>
+
+    <!-- VIEWED PANEL -->
+    <form class="Status_Panel" id="panel-viewed" popover role="dialog" aria-labelledby="panel-viewed-title" method="post">
+      <input type="hidden" name="request_id" value="10000010">
+      <h2 class="Status_Panel_Title" id="panel-viewed-title"><span data-i18n="handle.confirm.viewed">Set the status to Viewed?</span></h2>
+      <p data-i18n="handle.confirm.body">The user will see the new status on their main page.</p>
+      <div class="Status_Panel_Actions">
+        <!-- Confirm button -->
+        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="viewed" formmethod="get" formaction="handle.html">
+          <span data-i18n="handle.confirm.submit">Confirm</span>
+        </button>
+        <!-- Cancel button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="panel-viewed" popovertargetaction="hide" autofocus data-i18n="handle.cancel">Cancel</button>
+      </div>
+    </form>
+
+    <!-- IN PROCESS PANEL -->
+    <form class="Status_Panel" id="panel-in-process" popover role="dialog" aria-labelledby="panel-in-process-title" method="post">
+      <input type="hidden" name="request_id" value="10000010">
+      <h2 class="Status_Panel_Title" id="panel-in-process-title"><span data-i18n="handle.confirm.inProcess">Set the status to In Process?</span></h2>
+      <p data-i18n="handle.confirm.body">The user will see the new status on their main page.</p>
+      <div class="Status_Panel_Actions">
+        <!-- Confirm button -->
+        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="inProcess" formmethod="get" formaction="handle.html">
+          <span data-i18n="handle.confirm.submit">Confirm</span>
+        </button>
+        <!-- Cancel button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="panel-in-process" popovertargetaction="hide" autofocus data-i18n="handle.cancel">Cancel</button>
+      </div>
+    </form>
+
+    <!-- RESOLVED / READY FOR PICKUP PANEL -->
+    <form class="Status_Panel" id="panel-done" popover role="dialog" aria-labelledby="panel-done-title" method="post">
+      <input type="hidden" name="request_id" value="10000010">
+      <h2 class="Status_Panel_Title" id="panel-done-title"><span class="For_Report" data-i18n="handle.confirm.resolved">Mark this report as Resolved?</span><span class="For_Document" data-i18n="handle.confirm.readyForPickup">Mark this document as Ready for Pickup?</span></h2>
+      <p data-i18n="handle.confirm.body">The user will see the new status on their main page.</p>
+      <div class="Status_Panel_Actions">
+        <!-- Confirm button, reports -->
+        <button class="Blue_Button Blue_Button_Wide For_Report" type="submit" name="status" value="resolved" formmethod="get" formaction="handle.html">
+          <span data-i18n="handle.confirm.submit">Confirm</span>
+        </button>
+        <!-- Confirm button, document requests -->
+        <button class="Blue_Button Blue_Button_Wide For_Document" type="submit" name="status" value="readyForPickup" formmethod="get" formaction="handle.html">
+          <span data-i18n="handle.confirm.submit">Confirm</span>
+        </button>
+        <!-- Cancel button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="panel-done" popovertargetaction="hide" autofocus data-i18n="handle.cancel">Cancel</button>
+      </div>
+    </form>
+  </main>
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="report.pageTitle">Report an Issue – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/document_request.css">
+  <link rel="stylesheet" href="../css/report_issue.css">
+</head>
+<body>
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="main_page.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="report_issue.html" aria-current="page" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
+    </nav>
+
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="report_issue.html" aria-current="page" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
+      </nav>
+    </details>
+
+    <!-- HEADER TOOLS -->
+    <div class="Header_Tools">
+      <!-- AI assistant button -->
+      <button class="Icon_Button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
+        <img src="../assets/Icons/icon-chat.svg" alt="">
+      </button>
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
+
+      <!-- ACCOUNT MENU -->
+      <details class="Account_Menu">
+        <!-- Account menu button -->
+        <summary class="Account_Menu_Toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="Account_Menu_Icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="Account_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        </summary>
+        <div class="Account_Menu_Panel">
+          <!-- USER -->
+          <div class="Account_Menu_User">
+            <!-- Profile picture button -->
+            <label class="Account_Menu_Photo" for="profile-photo" title="Change profile picture (up to 5 MB)" data-i18n-title="home.profile.changePicture">
+              <img class="Account_Menu_Avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="Account_Menu_Edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="Visually_Hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*" data-max-size="5242880">
+            </label>
+            <p class="Account_Menu_Name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <!-- ACCOUNT LINKS -->
+          <nav class="Account_Menu_List" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <!-- Switch Account button -->
+            <a class="Account_Menu_Item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <!-- Log Out button -->
+            <a class="Account_Menu_Item Account_Menu_Item_Logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="Details">
+
+    <!-- ------ SECTION 2: REPORT FORM ---- -->
+    <!-- Back button -->
+    <a class="Back_Link" href="main_page.html"><img src="../assets/Icons/icon-dropdown.svg" alt=""><span data-i18n="common.back">Back</span></a>
+
+    <form class="Request_Form Details_Form Report_Form" method="post" enctype="multipart/form-data" aria-labelledby="report-heading">
+      <div class="Details_Heading">
+        <h1 class="Details_Title" id="report-heading" data-i18n="report.title">Report an Issue</h1>
+      </div>
+      <!-- SUCCESS MESSAGE -->
+      <p class="Form_Success" role="status"></p>
+
+      <!-- FIELDS -->
+      <div class="Report_Fields">
+        <div class="Field">
+          <label for="report-title" data-i18n="report.titleLabel">Report Title</label>
+          <!-- ISSUE DROPDOWN -->
+          <div class="Select_Wrap">
+            <select class="Field_Input Field_Select" id="report-title" name="report_title" required>
+              <option value="" disabled selected data-i18n="report.choose">Choose an issue</option>
+              <option value="noiseComplaint" data-i18n="report.issues.noiseComplaint">Noise Complaint</option>
+              <option value="potholes" data-i18n="report.issues.potholes">Potholes</option>
+              <option value="brokenStreetlight" data-i18n="report.issues.brokenStreetlight">Broken Streetlight</option>
+              <option value="mishandledTrash" data-i18n="report.issues.mishandledTrash">Mishandled Trash</option>
+              <option value="other" data-i18n="report.issues.other">Others</option>
+            </select>
+          </div>
+          <input class="Field_Input Report_Other" id="report-title-other" name="report_title_other" type="text" maxlength="100" placeholder="Type the issue" data-i18n-placeholder="report.otherPlaceholder" aria-label="Other issue" data-i18n-aria-label="report.otherLabel">
+        </div>
+
+        <div class="Field">
+          <label for="report-description" data-i18n="report.description">Report Description</label>
+          <textarea class="Field_Input Field_Textarea" id="report-description" name="description" rows="6" maxlength="2000" placeholder="What did you see, when did it happen and how does it affect the area?" data-i18n-placeholder="report.descriptionPlaceholder" required></textarea>
+        </div>
+
+        <div class="Field">
+          <label class="Field_Label_Row" for="report-photos"><span data-i18n="report.photos">Photo Documentation</span> <span class="Requirement_Tag" data-i18n="report.optional">Optional</span></label>
+          <p class="Field_Hint" id="report-photos-hint" data-i18n="report.photosHint">Photos help the barangay find and check the issue. You can add more than one.</p>
+          <input class="Requirement_File" id="report-photos" name="photos" type="file" accept="image/*" multiple data-max-size="5242880" aria-describedby="report-photos-hint report-photos-limit">
+          <p class="Requirement_Limit" id="report-photos-limit" data-i18n="report.photosLimit">Images, up to 5 MB each</p>
+        </div>
+
+        <div class="Field">
+          <label for="report-location" data-i18n="report.location">Where is it?</label>
+          <p class="Field_Hint" id="report-location-hint" data-i18n="report.locationHint">The address of the issue, or the nearest landmark</p>
+          <input class="Field_Input" id="report-location" name="location" type="text" autocomplete="off" aria-describedby="report-location-hint" required>
+        </div>
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <p class="Form_Error" role="alert"></p>
+
+      <!-- ACTIONS -->
+      <div class="Form_Actions">
+        <p class="Form_Hint" data-i18n="report.completeHint">Fill in all the required fields to continue</p>
+        <!-- Clear button -->
+        <button class="Text_Link Text_Link_Red Report_Clear" type="reset">
+          <span class="Report_Clear_Icon"></span>
+          <span data-i18n="report.clear">Clear</span>
+        </button>
+        <!-- Report button -->
+        <button class="Red_Button Red_Button_Wide Form_Next" type="button" popovertarget="report-panel">
+          <span data-i18n="report.submit">Report</span>
+        </button>
+        <!-- Report button, locked -->
+        <span class="Red_Button Red_Button_Wide Form_Next_Locked" aria-disabled="true">
+          <span data-i18n="report.submit">Report</span>
+        </span>
+      </div>
+
+      <!-- ------ SECTION 3: CONFIRMATION PANEL ---- -->
+      <div class="Report_Panel" id="report-panel" popover role="dialog" aria-labelledby="report-panel-title">
+        <h2 class="Report_Panel_Title" id="report-panel-title">
+          <span class="Report_Panel_Confirm" data-i18n="report.confirm.title">Send this report?</span>
+          <span class="Report_Panel_Done" data-i18n="report.done.title">Report Sent</span>
+        </h2>
+        <p class="Report_Panel_Confirm" data-i18n="report.confirm.body">Please check that the details are correct. You can't change the report once it's sent.</p>
+        <p class="Report_Panel_Done" data-i18n="report.done.body">Thank you! The barangay has received your report. You can follow it on your main page.</p>
+        <!-- CONFIRM ACTIONS -->
+        <div class="Report_Panel_Actions Report_Panel_Confirm">
+          <!-- Send Report button -->
+          <button class="Red_Button Red_Button_Wide" type="reset">
+            <span data-i18n="report.confirm.send">Send Report</span>
+          </button>
+          <!-- Go Back button -->
+          <button class="Text_Link Text_Link_Blue" type="button" popovertarget="report-panel" popovertargetaction="hide" autofocus data-i18n="report.confirm.cancel">Go Back</button>
+        </div>
+        <!-- DONE ACTIONS -->
+        <div class="Report_Panel_Actions Report_Panel_Done">
+          <!-- Done button -->
+          <button class="Red_Button Red_Button_Wide" type="button" popovertarget="report-panel" popovertargetaction="hide">
+            <span data-i18n="report.done.close">Done</span>
+          </button>
+          <!-- View my reports link -->
+          <a class="Text_Link Text_Link_Blue" href="main_page.html" data-i18n="report.done.viewReports">View my reports</a>
+        </div>
+      </div>
+    </form>
+  </main>
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

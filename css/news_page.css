@@ -1,0 +1,52 @@
+/* ------ SECTION 1: LATEST NEWS ---- */
+.News {
+  width: min(53.4375rem, 100% - 2.5rem);
+  margin: 4.0625rem auto 5rem;
+}
+/* PAGE TITLE */
+.News_Title {
+  margin-bottom: 2rem;
+  font-size: var(--text-title);
+  line-height: 3.125rem;
+  font-weight: 800;
+  color: var(--dark-blue);
+}
+
+/* EMPTY MESSAGE */
+.News_Note {
+  padding: 2rem 1rem;
+  color: var(--light-grey);
+  text-align: center;
+}
+.News_Note:empty { display: none; }
+
+/* NEWS LIST */
+.News_List {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6.0625rem 2.8125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ------ SECTION 2: HEADER ---- */
+/* ACCOUNT LINKS */
+.Header_Account {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.875rem;
+}
+/* Sign-up button */
+.Text_Button_Bold { font-weight: 700; }
+
+/* ------ SECTION 3: PHONES ---- */
+@media (max-width: 48rem) {
+  .News { margin: 1.875rem auto 2.5rem; }
+  .News_Title { margin-bottom: 1.25rem; font-size: var(--text-subtitle); text-align: center; }
+  .News_List { grid-template-columns: minmax(0, 1fr); gap: 1.875rem; }
+
+  .Header_Account { flex: 0 0 auto; gap: 0; }
+}

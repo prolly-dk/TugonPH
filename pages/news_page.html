@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="news.pageTitle">News – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/news_cards.css">
+  <link rel="stylesheet" href="../css/news_page.css">
+</head>
+<body>
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="news_page.html" aria-current="page" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="login.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="login.html" data-i18n="common.nav.report">Report</a>
+    </nav>
+
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="news_page.html" aria-current="page" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="login.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="login.html" data-i18n="common.nav.report">Report</a>
+      </nav>
+    </details>
+
+    <!-- ACCOUNT LINKS -->
+    <div class="Header_Account">
+      <!-- Sign-up button -->
+      <a class="Text_Button Text_Button_Bold" href="signup.html" data-i18n="common.account.signUp">Sign-Up</a>
+      <!-- Log-in button -->
+      <a class="Yellow_Button Yellow_Button_Sm" href="login.html">
+        <span data-i18n="common.account.logIn">Log-In</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ------ SECTION 2: LATEST NEWS ---- -->
+  <main class="News">
+    <h1 class="News_Title" data-i18n="news.title">Latest News</h1>
+
+    <!-- NEWS LIST -->
+    <ul class="News_List">
+      <li class="News_Card">
+        <div class="News_Card_Media">
+          <img class="News_Card_Image" src="../assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
+          <h2 class="News_Card_Headline">
+            <!-- Open news button -->
+            <button class="News_Card_Open" type="button" popovertarget="news-10000006" data-news="headline">Barangay Hall Holiday Schedule</button>
+          </h2>
+        </div>
+        <p class="News_Card_Summary" data-news="summary">The barangay hall closes on December 24, 25, 30 and 31. Tugon stays open for requests.</p>
+      </li>
+      <li class="News_Card">
+        <div class="News_Card_Media">
+          <h2 class="News_Card_Headline">
+            <!-- Open news button -->
+            <button class="News_Card_Open" type="button" popovertarget="news-10000005" data-news="headline">Free Check-Up for Senior Citizens</button>
+          </h2>
+        </div>
+        <p class="News_Card_Summary" data-news="summary">Senior citizens can get a free check-up at the health center on December 10.</p>
+      </li>
+    </ul>
+    <!-- EMPTY MESSAGE -->
+    <p class="News_Note" role="status"></p>
+
+    <!-- ------ SECTION 3: NEWS PANELS ---- -->
+    <!-- NEWS PANEL -->
+    <div class="News_Panel" id="news-10000006" popover role="dialog" aria-labelledby="news-10000006-title">
+      <div class="News_Panel_Media">
+        <img class="News_Panel_Image" src="../assets/Backgrounds/barangay-hall.jpg" alt="Barangay Manuyo Tres hall" data-news="image">
+        <h2 class="News_Panel_Headline" id="news-10000006-title" data-news="headline">Barangay Hall Holiday Schedule</h2>
+      </div>
+      <!-- Close button -->
+      <button class="News_Panel_Close" type="button" popovertarget="news-10000006" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="News_Panel_Body" data-news="body">
+        <time class="News_Panel_Date" datetime="2026-11-30" data-news="datePublished">Nov 30, 2026</time>
+        <p>The barangay hall will be closed on December 24 and 25 and on December 30 and 31 for the holidays. Regular office hours start again on January 4.</p>
+        <p>You can still send document requests and reports through Tugon during the holidays. They will be processed when the office opens again.</p>
+      </div>
+    </div>
+
+    <!-- NEWS PANEL -->
+    <div class="News_Panel" id="news-10000005" popover role="dialog" aria-labelledby="news-10000005-title">
+      <div class="News_Panel_Media">
+        <h2 class="News_Panel_Headline" id="news-10000005-title" data-news="headline">Free Check-Up for Senior Citizens</h2>
+      </div>
+      <!-- Close button -->
+      <button class="News_Panel_Close" type="button" popovertarget="news-10000005" popovertargetaction="hide" autofocus aria-label="Close" data-i18n-aria-label="news.close" title="Close" data-i18n-title="news.close">
+        <img src="../assets/Icons/icon-close.svg" alt="">
+      </button>
+      <div class="News_Panel_Body" data-news="body">
+        <time class="News_Panel_Date" datetime="2026-11-29" data-news="datePublished">Nov 29, 2026</time>
+        <p>The barangay health center will hold a free check-up for senior citizens on Thursday, December 10, from 8:00 AM to 3:00 PM. Nurses will check blood pressure and blood sugar, and a doctor will be there for questions about maintenance medicines.</p>
+        <p>Please bring your senior citizen ID and the medicines you are taking. A family member may come along to help.</p>
+      </div>
+    </div>
+  </main>
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>
