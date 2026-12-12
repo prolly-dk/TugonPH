@@ -2,13 +2,12 @@ package com.barangay.system;
 
 public class User {
     
-    private String userID;
+    private Long userID;
     private String authority;
     private String brngyID;
     private String emailAddress;
     private String phoneNumber;
     private String password;
-    private String nameFB;
     private String nameFirst;
     private String nameMiddle;
     private String nameLast;
@@ -18,24 +17,23 @@ public class User {
 
     }
 
-    public User(String userID, String authority, String brngyID, String emailAddress, String phoneNumber, String password, String nameFB, String nameFirst, String nameMiddle, String nameLast, String address){
+    public User(Long userID, String authority, String brngyID, String emailAddress, String phoneNumber, String password, String nameFirst, String nameMiddle, String nameLast, String address){
         this.userID = userID;
         this.authority = authority;
         this.brngyID  = brngyID;
         this.emailAddress  = emailAddress;
         this.phoneNumber  = phoneNumber;
         this.password  = password;
-        this.nameFB  = nameFB;
         this.nameFirst  = nameFirst;
         this.nameMiddle  = nameMiddle;
         this.nameLast  = nameLast;
         this.address  = address;
     }
 
-    public String getUserID() {
+    public Long getUserID() {
         return userID;
     }
-    public void setUserID(String userID){
+    public void setUserID(Long userID){
         this.userID = userID;
     }
 
@@ -72,13 +70,6 @@ public class User {
     }
     public void setPassword(String password){
         this.password = password;
-    }
-    
-    public String getNameFB() {
-        return nameFB;
-    }
-    public void setNameFB(String nameFB){
-        this.nameFB = nameFB;
     }
     
     public String getNameFirst() {
