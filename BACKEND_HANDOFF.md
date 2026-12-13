@@ -1,10 +1,10 @@
 # Tugon – Backend handoff for the frontend
 
-Updated: December 12, 2026
+Updated: December 13, 2026 (Day 2)
 
-Registration, email login, profile retrieval and logout are working. I tested them through PowerShell using the actual TiDB database. The database structure is also done. Request submission, file uploads, staff actions and news APIs are still in progress.
+The core backend APIs are working. I tested registration, email/phone login, profile, document requests, reports, file access, staff status changes and news through PowerShell with the actual TiDB database. Frontend integration and final QA are next.
 
-Branch: `backEnd` (authentication commit: `4556873`).
+Branch: `backEnd`. Staff batch pushed in `c8f6ba9`; the news and revised auth files are ready for the next commit.
 
 **Note:** The JSON payloads, sample data and JavaScript examples in this handoff are AI-generated for reference. The API details are based on the current backend implementation. The JS examples haven't been tested on the frontend yet.
 
@@ -22,7 +22,10 @@ All Java files are under `backend/src/main/java/com/barangay/system/`.
 | `DocumentRequest.java`, `DocumentRequestRepository.java` | Document request details |
 | `Report.java`, `ReportRepository.java` | Issue report details |
 
-The request repositories still need to be tested through the request APIs.
+| `RequestController.java`, `RequestService.java` | Resident request list/details, document drafts, report and document submission |
+| `FileStorageService.java`, `FileController.java` | Private uploads and authorized file access |
+| `StaffController.java`, `StaffService.java` | Handle dashboard, case details and status changes |
+| `News.java`, `NewsRepository.java`, `NewsController.java` | Public news retrieval |
 
 ## 2. Running the backend
 
@@ -60,7 +63,7 @@ Changes to take note of:
 - `user_service_requests`: all fields except `rejectReason` are required. Default status is `pending`. `rejectReason` is nullable and has a maximum of 500 characters.
 - `request_id_seq` generates request IDs starting at `10000010`, incrementing by 1. Use the ID returned by the backend instead of generating one in JS. IDs can have gaps.
 - `document_requests.nameMiddle` defaults to an empty string. `purpose` and `purposeOther` are nullable. `reports.reportTitleOther` is nullable.
-- File metadata now has its own ID, original filename, storage path, MIME type, file size (bytes) and upload timestamp. The actual files will be stored separately from the database.
+- File metadata now has its own ID, original filename, storage path, MIME type, file size (bytes) and upload timestamp. The actual files are stored separately from the database.
 - The old dummy request records were cleared because their user IDs and request IDs didn't match. The residents and users tables were kept. The CSVs weren't imported; we'll generate new test data instead. The old news author IDs `1001` and `1002` don't exist in the current users table.
 
 ## 4. Authentication
@@ -83,12 +86,11 @@ These endpoints are ready for integration. All POST requests below accept JSON (
 ```json
 {
     "email": "new-test@example.com",
-    "email_confirm": "new-test@example.com",
     "phone": "09000000002"
 }
 ```
 
-The backend checks the email confirmation, email format, phone format and whether either is already used. Email is normalized to lowercase and phone numbers to `09XXXXXXXXX` (including supported `+63` input). Contact details are saved in the signup session, not in the users table yet.
+Email confirmation was removed as agreed. The backend checks email format, phone format and whether either is already used. Email/phone ownership is not verified yet. Email is normalized to lowercase and phone numbers to `09XXXXXXXXX` (including supported `+63` input). Contact details are saved in the signup session, not in the users table yet.
 
 On success, go to `signup_id.html`.
 
@@ -147,7 +149,11 @@ Example successful response:
     "authority": "user",
     "brngyID": "TEST-2026-001",
     "name": "Test Demo Resident",
-    "address": "Block 1 Lot 1 Test Street"
+    "nameFirst": "Test",
+    "nameMiddle": "Demo",
+    "nameLast": "Resident",
+    "address": "Block 1 Lot 1 Test Street",
+    "picture": null
 }
 ```
 
@@ -203,8 +209,11 @@ Same response fields as login. Use this for signed-in pages instead of the sampl
 | `data-user="name"` | `name` |
 | `data-user="brngyID"` | `brngyID` |
 | `data-user="address"` | `address` |
+| Separate name elements | `nameFirst`, `nameMiddle`, `nameLast` |
+| Profile picture | `picture` (currently null; use default avatar) |
+| Staff menu visibility | `authority` (`user`, `staff`, `admin`) |
 
-If the response is 401, redirect to `login.html`. The backend session timeout is configured to 30 minutes of inactivity. The browser doesn't need to store the password or session ID in localStorage.
+If the response is 401, redirect to `login.html`. The backend session timeout is configured to 30 minutes of inactivity. The browser doesn't need to store the password or session ID in localStorage. The profile is a snapshot from login; log in again after changing account details or authority. Staff APIs independently check the current database authority.
 
 ### Log out
 
@@ -212,71 +221,276 @@ If the response is 401, redirect to `login.html`. The backend session timeout is
 
 Send `{}` as JSON. On success, redirect to the landing page. The session is invalidated; another call to `/api/auth/me` returns 401.
 
-## 5. Document requests (in progress)
+## 5. Resident request tracking (`main_page.html`)
 
-The model and repository are already written. The submission and tracking endpoints aren't ready yet.
+| Method | Endpoint | Success response |
+|---|---|---|
+| GET | `/api/requests` | Array of the logged-in user's requests, newest first |
+| GET | `/api/requests/{id}` | Object with `request` and either `document` or `report` |
 
-A document request will use the same `requestID` in `user_service_requests` and `document_requests`, with `serviceType` set to `documentRequest`. Both records will be inserted in one transaction. The backend will get `userID` from the authenticated session.
-
-File requirement keys from your CSV: `valid_id`, `proof_of_residency`, `proof_of_education`, `proof_of_income`, `cedula`.
-
-The CSV field `field` maps to `request_files.fileType`. `fileUrl` will be returned as a download endpoint, not the internal `storagePath`. Local private storage is the current plan, with a proposed 5 MB limit per file. I'll add the exact multipart format and download URLs after testing.
-
-## 6. Issue reports (in progress)
-
-The report model and repository match the current reports table. The parent request will use `serviceType: "report"`.
-
-Report details use `reportTitle`, `reportTitleOther`, `description` and `location`. Photos are stored separately under `report_photos` so multiple photos can belong to one report.
-
-The report submission, tracking and photo upload endpoints will be added here when tested. Document and report details will only be accessible to their owner or authorized staff/admin.
-
-## 7. Staff / admin (pending)
-
-Account authority values are `user`, `staff` and `admin`. Signup always creates a normal user. Staff permissions will be checked in the backend, not just by hiding the Handle page.
-
-Request statuses based on the updated frontend handoff:
-
-| Current status | Next status |
-|---|---|
-| `pending` | `viewed`, `rejected` |
-| `viewed` | `inProcess`, `rejected` |
-| `inProcess` | `readyForPickup` (documents), `resolved` (reports), `rejected` |
-| `readyForPickup`, `resolved`, `rejected` | Final status |
-
-If rejected, a rejection reason is required. The status transition rules and staff APIs still need implementation. We also need separate staff/admin test accounts.
-
-## 8. News (pending)
-
-The news table matches the fields in your CSV. `postedBy` now references an existing `users.userID`.
-
-The news list, detail and publishing APIs aren't implemented yet. Publishing will require an authorized staff/admin account.
-
-## 9. Error handling
-
-For handled authentication errors, the backend returns an error key that can be mapped to `lang/en_lang.json`.
+Example list item (AI-generated example based on the tested response):
 
 ```json
 {
-    "error": "login.errors.invalid"
+    "requestID": 10000012,
+    "userID": 60005,
+    "serviceType": "documentRequest",
+    "serviceItem": "Certificate of Residency",
+    "dateFiled": "2026-12-12",
+    "status": "readyForPickup",
+    "rejectReason": null
 }
 ```
 
-| Status | Meaning for the frontend |
+Use `serviceType`, `serviceItem`, `dateFiled` and `status` to populate the resident's list. Translate status values in JS if needed. `rejectReason` is available if rejected, even if the current resident UI doesn't display it. IDs are numbers and can have gaps. Dates are `YYYY-MM-DD`; request filing dates use Asia/Manila.
+
+The backend gets the owner from the session, not a submitted user ID. Another resident's request returns 404. Resident detail doesn't currently include file metadata; the staff detail endpoint does. The HTTP response for list endpoints is a JSON array, not a `value`/`Count` wrapper (PowerShell may display it that way).
+
+## 6. Document requests (`document_request.html`, `document_details.html`)
+
+| Method | Endpoint | Success response |
+|---|---|---|
+| POST | `/api/requests/documents/requirements` | `{"success":true,"documentType":"certificateOfResidency"}` |
+| GET | `/api/requests/documents/draft` | `{"documentType":"certificateOfResidency"}` |
+| POST | `/api/requests/documents` | HTTP 201, `{"success":true,"requestID":10000012}` |
+
+### Step 1 – requirements
+
+Send multipart/form-data. `document_type` is required. Use these exact values and file field names:
+
+| document_type | Required files | Optional files |
+|---|---|---|
+| `barangayCertificate` | `valid_id`, `proof_of_residency` | `cedula` |
+| `certificateOfResidency` | `valid_id`, `proof_of_residency` | `cedula` |
+| `certificateOfIndigency` | `valid_id`, `proof_of_residency` | None |
+| `firstTimeJobSeeker` | `valid_id`, `proof_of_education` | `proof_of_residency` |
+| `communityTaxCertificate` | `valid_id` | `proof_of_income` |
+
+One file per field. For first-time job seeker, the alternative birth certificate goes in `valid_id`. For indigency, also send `purpose` (`medicalAssistance`, `educationalAssistance`, `financialAid`, `burialAid`, `other`); send `purpose_other` (max 100 characters) if `purpose` is `other`.
+
+AI-generated JS example; adjust the form selector to the actual page:
+
+```javascript
+const data = new FormData();
+data.append('document_type', 'certificateOfResidency');
+data.append('valid_id', validIdFile);
+data.append('proof_of_residency', residencyFile);
+const response = await fetch('/api/requests/documents/requirements', {
+    method: 'POST', credentials: 'include', body: data
+});
+if (response.ok) location.href = 'document_details.html';
+```
+
+Do not manually set Content-Type when sending FormData; the browser sets the multipart boundary. This step saves a private draft, not a request record. Keep the same session for step 2. Replacing a valid draft, logout or session expiration cleans up unsubmitted draft files during normal operation. A process crash may leave orphaned files.
+
+### Step 2 – details and confirmation
+
+Use `/api/auth/me` for name/address prefill and `/api/requests/documents/draft` for the selected type. If the draft is missing or expired, return to step 1. The draft endpoint currently only returns `documentType`.
+
+Send JSON to `POST /api/requests/documents`:
+
+```json
+{
+    "document_type": "certificateOfResidency",
+    "first_name": "Test",
+    "middle_name": "Demo",
+    "last_name": "Resident",
+    "address": "Block 1 Lot 1 Test Street",
+    "age": 20,
+    "sex": "male",
+    "birth_date": "2006-01-01"
+}
+```
+
+The document type must match the draft. First/last names (max 100 each), address (max 255), age (integer 1–120), sex (`male` or `female`) and birth date are required. Middle name may be blank (max 100). Birth date cannot be in the future. Age/birth date consistency is not enforced yet. The backend uses the signed-in user as owner, regardless of the entered document details.
+
+On successful confirmation, the parent request, document details and requirement file metadata are written in one database transaction; the draft is cleared. Return the generated request ID and show the confirmation UI. No ticket is created at step 1. The current API does not process payments or collect fees.
+
+Tested: Certificate of Residency with two files; missing required file rejected. Other document types and transaction failure paths still need QA.
+
+## 7. Issue reports (`report_issue.html`)
+
+`POST /api/requests/reports` – multipart/form-data.
+
+| Field | Requirement |
 |---|---|
-| 400 | Invalid signup input or incomplete signup steps |
-| 401 | Invalid login credentials or missing/expired authenticated session |
-| 5xx / network failure | Show a generic server or connection error |
+| `report_title` | `noiseComplaint`, `potholes`, `brokenStreetlight`, `mishandledTrash`, `other` |
+| `report_title_other` | Required for `other`, max 100 characters |
+| `description` | Required, max 2000 characters |
+| `location` | Required, max 255 characters |
+| `photos` | Optional images; repeat the same key for multiple files |
 
-Other framework errors may return a different response format. Check whether the returned translation key exists in the language file before displaying it; some additional keys may need to be added.
+AI-generated JS example:
 
-## 10. Not built yet / remaining tests
+```javascript
+const data = new FormData();
+data.append('report_title', 'potholes');
+data.append('description', 'Sample report description');
+data.append('location', 'Test Street');
+for (const photo of selectedPhotos) data.append('photos', photo);
+const response = await fetch('/api/requests/reports', {
+    method: 'POST', credentials: 'include', body: data
+});
+const result = await response.json();
+// On response.ok, show report.done.body and clear the form.
+```
 
-- Phone login, invalid password and duplicate signup tests; browser integration for all auth endpoints.
-- Document/report submission, request list and detail APIs.
-- File and photo upload/download, file validation and access checks.
-- Staff request management and status changes; news APIs.
-- Hosting configuration and final frontend integration.
+Success is HTTP 201 with `{"success":true,"requestID":10000011}`. The parent `serviceType` is `report`, and `serviceItem` is the display name of the selected category or custom title. The parent, report and photo metadata are inserted in a transaction. Tested report with and without a photo, and rejection of missing description.
 
-Before public deployment, I still need to remove the temporary database and old in-memory resident endpoints, add rate limiting and appropriate CSRF protection, and configure HTTPS/session security. Barangay ID and name matching isn't strong identity verification on its own. Uploaded IDs and other private documents must stay outside the public assets folder.
+### File restrictions for both forms
 
-I'll update this handoff once the remaining endpoints are implemented and tested.
+- 5 MB (5,242,880 bytes) per file; multipart request limit 60 MB.
+- Images: JPEG, PNG, GIF, WebP. PDF is also accepted for document requirements, not report photos.
+- Report photos: maximum 10 per submission (backend limit chosen for the demo; align frontend with this).
+- File signatures are checked; this is not full malware scanning. Avoid real personal documents in the demo.
+- Store actual files privately at `${user.home}/.tugon/uploads` by default. Override with `TUGON_UPLOAD_DIR`. Do not serve this directory as static assets or commit it to Git.
+
+## 8. Staff / admin (`handle.html`, `handle_details.html`)
+
+Signup always creates `authority: "user"`. Staff/admin accounts are provisioned separately by an authorized database administrator. The backend checks the current database role for these APIs. Hiding links in the frontend isn't access control.
+
+| Method | Endpoint | Success response |
+|---|---|---|
+| GET | `/api/staff/requests` | Array of all requests, newest first |
+| GET | `/api/staff/requests/{id}` | Request, sender, details and file metadata |
+| PATCH | `/api/staff/requests/{id}/status` | `{"success":true,"requestID":10000010,"status":"viewed"}` |
+
+### Handle dashboard
+
+The list returns the same fields as the resident request list plus `senderName`. Filter locally by `serviceType` and `status`. Done includes `resolved` and `readyForPickup`; rejected is separate. Use `handle_details.html?id=<requestID>` for the details link.
+
+### Handle details
+
+Report response example (AI-generated reference based on the tested structure):
+
+```json
+{
+    "request": {
+        "requestID": 10000011,
+        "userID": 60005,
+        "serviceType": "report",
+        "serviceItem": "Potholes",
+        "dateFiled": "2026-12-12",
+        "status": "pending",
+        "rejectReason": null
+    },
+    "sender": {
+        "userID": 60005,
+        "brngyID": "TEST-2026-001",
+        "name": "Test Demo Resident",
+        "nameFirst": "Test",
+        "nameMiddle": "Demo",
+        "nameLast": "Resident"
+    },
+    "report": {
+        "requestID": 10000011,
+        "reportTitle": "potholes",
+        "reportTitleOther": null,
+        "description": "Testing report photo upload.",
+        "location": "Test Street"
+    },
+    "photos": [
+        {"photoID":1,"fileName":"cat.jpg","mimeType":"image/jpeg","fileSize":112076,"fileUrl":"/api/files/photos/1"}
+    ]
+}
+```
+
+For a document, the same `request` and `sender` fields are returned, with `document` and `files` instead of `report` and `photos`. `document` contains `requestID`, `documentType`, `purpose`, `purposeOther`, `nameFirst`, `nameMiddle`, `nameLast`, `address`, `age`, `sex`, `birthDate` (camelCase). Each `files` item has `fileID`, `field`, `fileName`, `mimeType`, `fileSize`, `fileUrl`. Example:
+
+```json
+{"fileID":1,"field":"valid_id","fileName":"cat.jpg","mimeType":"image/jpeg","fileSize":112076,"fileUrl":"/api/files/documents/1"}
+```
+
+`photos` and `files` are arrays. Use the returned URL, not an internal storage path. Missing request IDs return 404.
+
+### Status updates
+
+Send JSON to `PATCH /api/staff/requests/{id}/status`.
+
+```json
+{"request_id":10000010,"status":"viewed"}
+```
+
+`request_id` in the body is optional; if sent it must match the URL. For rejection:
+
+```json
+{"status":"rejected","reason":"Duplicate report submitted for the same location."}
+```
+
+| Current status | Allowed next status |
+|---|---|
+| `pending` | `viewed`, `rejected` |
+| `viewed` | `inProcess`, `rejected` |
+| `inProcess` | `resolved` (reports), `readyForPickup` (documents), `rejected` |
+| `resolved`, `readyForPickup`, `rejected` | None (final) |
+
+Rejection requires a nonblank reason up to 500 characters. Invalid transitions return 400. Concurrent stale updates can return 409; reload the current status instead of blindly retrying. The backend checks the old status in the UPDATE. On success reload the details/list. Do not update the UI as successful before the server responds.
+
+Tested the full report and document lifecycles, invalid transitions, rejection with/without reason, and persistence in TiDB. A normal user received 403 on the staff list. Admin is accepted by the code but not separately tested yet.
+
+## 9. File retrieval
+
+| Method | Endpoint | Response |
+|---|---|---|
+| GET | `/api/files/photos/{photoID}` | Image bytes, inline |
+| GET | `/api/files/documents/{fileID}` | File bytes, attachment download |
+
+Both require a session and either ownership or staff/admin permission. No session: 401. Missing file or another resident's file: 404. The backend serves a generated safe filename; use the original `fileName` metadata for display. The API does not expose `storagePath`. For same-origin photos use the returned URL in an image element; for document requirements use a link or authenticated fetch/blob. Never expose the private directory.
+
+Both file download commands succeeded during testing; an ordinary user was denied access to another resident's photo. QA should also verify bytes/content, owner access and unauthenticated downloads.
+
+Important for integration: TiDB is shared, but the files are on the computer running the backend. Dan can see metadata in his own backend instance but cannot open yesterday's files unless the actual files exist in that instance's configured upload directory. Use one running backend for the demo or upload new demo files on the host. Persistent private storage and backups are needed for deployment.
+
+## 10. News (`news_page.html`, landing page)
+
+| Method | Endpoint | Success response |
+|---|---|---|
+| GET | `/api/news` | Array of all news articles |
+| GET | `/api/news/latest` | Array of up to 3 newest articles |
+
+Public endpoints, no login required. Sorted by `datePublished` descending, then `newsID` descending. Example:
+
+```json
+{
+    "newsID":10000004,
+    "headline":"[DEMO] TugonPH Online Help Desk",
+    "summary":"Introducing the barangay online help desk.",
+    "body":"This sample announcement is for system demonstration purposes.",
+    "imageUrl":null,
+    "imageAlt":null,
+    "datePublished":"2026-12-13"
+}
+```
+
+Use the returned array and a fallback image when imageUrl is null. Empty table returns `[]`. Full article body is already included. No separate news detail endpoint or publishing/edit/delete endpoint yet. Tested with zero records and four AI-generated demo articles; latest endpoint returned exactly three.
+
+## 11. Error handling and frontend notes
+
+Handled errors usually return `{"error":"translation.key"}`. Use the correct `.auth-error` or `.form-error` element. Some framework errors have a different format, so fall back to a generic translated message if parsing fails or the key is missing.
+
+| Status | Meaning |
+|---|---|
+| 200 | Successful read, signup step or update |
+| 201 | Document/report created |
+| 400 | Invalid fields, missing draft/requirements, invalid transition or rejection reason |
+| 401 | Invalid login or missing/expired session |
+| 403 | Staff role required |
+| 404 | Missing resource or resource not owned by the resident |
+| 409 | Conflicting concurrent status update |
+| 413 | Multipart size limit exceeded (some file validation paths return 400 instead) |
+| 5xx/network failure | Generic server/connection error |
+
+Auth error examples: `signup.errors.invalidEmail`, `signup.errors.invalidPhone`, `signup.errors.emailTaken`, `signup.errors.phoneTaken`, `signup.errors.incomplete`, `signup.errors.consentRequired`, `signup.errors.idNotFound`, `signup.errors.nameMismatch`, `signup.errors.idTaken`, `signup.errors.invalidPassword`, `signup.errors.passwordMismatch`, `signup.errors.incompleteResident`, `signup.errors.accountTaken`, `login.errors.invalid`, `login.errors.unauthorized`. Request/staff errors generally use `common.errors.generic`; large files may use `common.errors.fileTooBig`. Check lang files for missing keys. Use `common.errors.serverDown` for connection failures.
+
+Use relative API URLs and `credentials: 'include'` for session endpoints. Prefer serving the frontend and backend from the same origin. Separate-origin hosting needs deliberate CORS and cookie configuration. Render returned user content with textContent rather than inserting it as HTML. Disable submit buttons during requests and handle failures without losing inputs where possible. The frontend should check `/api/auth/me` on signed-in pages and redirect appropriately; server-side permissions remain authoritative.
+
+## 12. Remaining work / QA
+
+- Connect all frontend pages and test actual browser signup/login, profile, document/report forms, staff Handle, files and news. Test expiry/logout and confirm error translations.
+- Retest complete signup using the new two-field contact payload, and test other document categories, invalid file types, oversized files, file ownership/unauthenticated access, separate admin account, concurrent status updates and database rollback. Current tests are manual API tests, not a complete automated suite.
+- Create fresh pending demo requests for a live status demonstration. The existing three test requests are terminal: 10000010 resolved, 10000011 rejected, 10000012 readyForPickup. All are fictional. Use fresh private demo passwords; do not share database credentials in Git or documentation.
+- Set up the same-origin hosting environment, persistent private file storage and backups. Remove obsolete prototype endpoints before exposing the application. The temporary DatabaseController has already been removed locally. Review `Agent.java` separately.
+- Before public deployment, add appropriate rate limiting, CSRF protection, HTTPS/secure cookies, least-privilege database access and stronger identity verification. Rotate any exposed credentials. Barangay ID/name matching alone is not proof of identity. Do not use real IDs or resident records for public testing.
+- Not implemented: email/phone ownership verification, password recovery, profile picture upload, news publishing, separate staff assignment/messaging workflow, SMS, AI assistant and face liveness. No payment processing. Keep these separate from the tested request lifecycle.
+
+The core API contracts above are ready for frontend integration. This handoff is based on the backend source and manual API test results; the JS examples are reference snippets, not a tested frontend implementation.

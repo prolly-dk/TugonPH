@@ -22,7 +22,6 @@ public class AuthController {
 
     public record ContactRequest(
         String email,
-        String email_confirm,
         String phone
     ) {}
 
@@ -59,7 +58,6 @@ public class AuthController {
         AuthService.Contact contact =
             authService.validateContact(
                 request.email(),
-                request.email_confirm(),
                 request.phone()
             );
 

@@ -43,7 +43,11 @@ public class AuthService {
         String authority,
         String brngyID,
         String name,
-        String address
+        String nameFirst,
+        String nameMiddle,
+        String nameLast,
+        String address,
+        String picture
     ) {}
 
     private String clean(String value) {
@@ -73,18 +77,13 @@ public class AuthService {
     }
 
     // Registration step 1
+    // Registration step 1
     public Contact validateContact(
         String email,
-        String emailConfirm,
         String phone
     ) {
         email = normalizeEmail(email);
-        emailConfirm = normalizeEmail(emailConfirm);
         phone = normalizePhone(phone);
-
-        if (!email.equals(emailConfirm)) {
-            throw badRequest("signup.errors.emailMismatch");
-        }
 
         if (email.length() > 254 ||
             !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
@@ -168,7 +167,7 @@ public class AuthService {
 
         // Recheck account details before insertion
         validateContact(
-            contact.email(), contact.email(), contact.phone()
+            contact.email(), contact.phone()
         );
 
         verifyIdentity(
@@ -245,12 +244,16 @@ public class AuthService {
             clean(user.getNameLast())
         ).trim().replaceAll("\\s+", " ");
 
-        return new Profile(
+       return new Profile(
             user.getUserID(),
             user.getAuthority(),
             user.getBrngyID(),
             fullName,
-            user.getAddress()
+            user.getNameFirst(),
+            clean(user.getNameMiddle()),
+            user.getNameLast(),
+            user.getAddress(),
+            null
         );
     }
 }
