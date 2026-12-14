@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/shared.css">
   <link rel="stylesheet" href="../css/main_page.css">
+  <script type="module" src="../js/main_page.js"></script>
 </head>
 <body>
 
@@ -123,6 +124,24 @@
               <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.item">Item</span><span data-field="item">Potholes</span></div>
               <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-12-09">Dec 9, 2026</time></div>
               <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.status">Status</span><span class="Status Status_Pending" data-field="status">Pending</span></div>
+              <!-- Remove button -->
+              <button class="Activity_Remove" type="button" popovertarget="remove-panel" aria-label="Remove from my list" data-i18n-aria-label="home.activity.remove.button" title="Remove from my list" data-i18n-title="home.activity.remove.button"><span class="Activity_Remove_Icon"></span></button>
+            </li>
+            <li class="Activity_Item">
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.type">Type</span><span data-field="type">Report</span></div>
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.item">Item</span><span data-field="item">Broken Streetlight</span></div>
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-24">Nov 24, 2026</time></div>
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.status">Status</span><span class="Status Status_Rejected" data-field="status">Rejected</span></div>
+              <!-- Remove button -->
+              <button class="Activity_Remove" type="button" popovertarget="remove-panel" aria-label="Remove from my list" data-i18n-aria-label="home.activity.remove.button" title="Remove from my list" data-i18n-title="home.activity.remove.button"><span class="Activity_Remove_Icon"></span></button>
+            </li>
+            <li class="Activity_Item">
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.type">Type</span><span data-field="type">Document Request</span></div>
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.item">Item</span><span data-field="item">Certificate of Residency</span></div>
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.dateFiled">Date Filed</span><time data-field="dateFiled" datetime="2026-11-10">Nov 10, 2026</time></div>
+              <div class="Activity_Cell"><span class="Activity_Label" data-i18n="home.activity.status">Status</span><span class="Status Status_Finished" data-field="status">Finished</span></div>
+              <!-- Remove button -->
+              <button class="Activity_Remove" type="button" popovertarget="remove-panel" aria-label="Remove from my list" data-i18n-aria-label="home.activity.remove.button" title="Remove from my list" data-i18n-title="home.activity.remove.button"><span class="Activity_Remove_Icon"></span></button>
             </li>
           </ul>
           <!-- EMPTY MESSAGE -->
@@ -136,6 +155,21 @@
         <span class="Activity_Toggle_Less" data-i18n="home.activity.showLess">Show less</span>
       </label>
     </section>
+
+    <!-- ------ SECTION 4: REMOVE PANEL ---- -->
+    <form class="Remove_Panel" id="remove-panel" popover role="dialog" aria-labelledby="remove-panel-title" method="post">
+      <input type="hidden" name="request_id" value="10000004">
+      <h2 class="Remove_Panel_Title" id="remove-panel-title" data-i18n="home.activity.remove.title">Remove this from your list?</h2>
+      <p data-i18n="home.activity.remove.body">It won't show on your main page anymore. The barangay still keeps its record.</p>
+      <div class="Remove_Panel_Actions">
+        <!-- Remove button -->
+        <button class="Red_Button Red_Button_Wide" type="submit">
+          <span data-i18n="home.activity.remove.submit">Remove</span>
+        </button>
+        <!-- Cancel button -->
+        <button class="Remove_Panel_Cancel" type="button" popovertarget="remove-panel" popovertargetaction="hide" autofocus data-i18n="home.activity.remove.cancel">Cancel</button>
+      </div>
+    </form>
   </main>
   <!-- Back-to-top button -->
   <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">

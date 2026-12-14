@@ -142,21 +142,14 @@
   .Handle:has(#filter-status-in-process:not(:checked)) .Handle_Table tbody tr[data-status="inProcess"],
   .Handle:has(#filter-status-done:not(:checked)) .Handle_Table tbody tr[data-status="resolved"],
   .Handle:has(#filter-status-done:not(:checked)) .Handle_Table tbody tr[data-status="readyForPickup"],
+  .Handle:has(#filter-status-finished:not(:checked)) .Handle_Table tbody tr[data-status="finished"],
   .Handle:has(#filter-status-rejected:not(:checked)) .Handle_Table tbody tr[data-status="rejected"] { display: none; }
 }
 
 /* ------ SECTION 4: CASE ---- */
-/* CASE ON SHOW */
-.Handle_Case .Case { display: none; scroll-margin-top: 20rem; }
-.Handle_Case .Case:target,
-.Handle_Case:not(:has(.Case:target)) .Case:first-of-type { display: flex; }
-
-/* PANEL WORDING */
-.Handle_Case:not(:has(.Case[data-type="documentRequest"]:target)) .Status_Panel .For_Document,
-.Handle_Case:has(.Case[data-type="documentRequest"]:target) .Status_Panel .For_Report { display: none; }
-
 /* CASE CARD */
 .Case {
+  display: flex;
   flex-direction: column;
   gap: 2.1875rem;
   padding: 3.125rem;
@@ -316,6 +309,7 @@
 .Status_Menu_Item_Reject:focus-visible { background: rgba(206, 17, 38, 0.08); }
 .Status_Menu_Item:disabled,
 .Status_Menu_Item:disabled:hover { background: none; color: rgba(107, 107, 107, 0.6); cursor: not-allowed; }
+.Case[data-type="report"] .Status_Menu_Item[popovertarget="panel-finished"] { display: none; }
 /* STATUS ORDER NOTE */
 .Status_Menu_Note {
   max-width: 15rem;

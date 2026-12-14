@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/main_page.css">
   <link rel="stylesheet" href="../css/document_request.css">
   <link rel="stylesheet" href="../css/handle.css">
+  <script type="module" src="../js/handle_details.js"></script>
 </head>
 <body>
 
@@ -137,7 +138,7 @@
         <dl class="Case_Fields">
           <div class="Case_Field">
             <dt data-i18n="handle.case.userId">User ID</dt>
-            <dd>0003</dd>
+            <dd>1003</dd>
           </div>
           <div class="Case_Field">
             <dt data-i18n="handle.case.barangayId">Barangay ID</dt>
@@ -173,6 +174,8 @@
             <button class="Status_Menu_Item" type="button" popovertarget="panel-in-process" disabled data-i18n="handle.statuses.inProcess">In Process</button>
             <!-- Resolved button -->
             <button class="Status_Menu_Item" type="button" popovertarget="panel-done" disabled data-i18n="handle.statuses.resolved">Resolved</button>
+            <!-- Finished button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-finished" disabled data-i18n="handle.statuses.finished">Finished</button>
             <p class="Status_Menu_Note" data-i18n="handle.case.statusOrder">Statuses go in order, so only the next one can be picked.</p>
           </div>
         </details>
@@ -213,7 +216,7 @@
         <dl class="Case_Fields">
           <div class="Case_Field">
             <dt data-i18n="handle.case.userId">User ID</dt>
-            <dd>0004</dd>
+            <dd>1004</dd>
           </div>
           <div class="Case_Field">
             <dt data-i18n="handle.case.barangayId">Barangay ID</dt>
@@ -276,6 +279,8 @@
             <button class="Status_Menu_Item" type="button" popovertarget="panel-in-process" disabled data-i18n="handle.statuses.inProcess">In Process</button>
             <!-- Ready for Pickup button -->
             <button class="Status_Menu_Item" type="button" popovertarget="panel-done" disabled data-i18n="handle.statuses.readyForPickup">Ready for Pickup</button>
+            <!-- Finished button -->
+            <button class="Status_Menu_Item" type="button" popovertarget="panel-finished" disabled data-i18n="handle.statuses.finished">Finished</button>
             <p class="Status_Menu_Note" data-i18n="handle.case.statusOrder">Statuses go in order, so only the next one can be picked.</p>
           </div>
         </details>
@@ -295,7 +300,7 @@
       <p class="Form_Hint" data-i18n="handle.reject.hint">Write a reason to continue</p>
       <div class="Status_Panel_Actions">
         <!-- Reject button -->
-        <button class="Red_Button Red_Button_Wide Form_Next" type="submit" name="status" value="rejected" formmethod="get" formaction="handle.html">
+        <button class="Red_Button Red_Button_Wide Form_Next" type="submit" name="status" value="rejected">
           <span data-i18n="handle.reject.submit">Reject</span>
         </button>
         <!-- Reject button, locked -->
@@ -314,7 +319,7 @@
       <p data-i18n="handle.confirm.body">The user will see the new status on their main page.</p>
       <div class="Status_Panel_Actions">
         <!-- Confirm button -->
-        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="viewed" formmethod="get" formaction="handle.html">
+        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="viewed">
           <span data-i18n="handle.confirm.submit">Confirm</span>
         </button>
         <!-- Cancel button -->
@@ -329,7 +334,7 @@
       <p data-i18n="handle.confirm.body">The user will see the new status on their main page.</p>
       <div class="Status_Panel_Actions">
         <!-- Confirm button -->
-        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="inProcess" formmethod="get" formaction="handle.html">
+        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="inProcess">
           <span data-i18n="handle.confirm.submit">Confirm</span>
         </button>
         <!-- Cancel button -->
@@ -344,15 +349,30 @@
       <p data-i18n="handle.confirm.body">The user will see the new status on their main page.</p>
       <div class="Status_Panel_Actions">
         <!-- Confirm button, reports -->
-        <button class="Blue_Button Blue_Button_Wide For_Report" type="submit" name="status" value="resolved" formmethod="get" formaction="handle.html">
+        <button class="Blue_Button Blue_Button_Wide For_Report" type="submit" name="status" value="resolved">
           <span data-i18n="handle.confirm.submit">Confirm</span>
         </button>
         <!-- Confirm button, document requests -->
-        <button class="Blue_Button Blue_Button_Wide For_Document" type="submit" name="status" value="readyForPickup" formmethod="get" formaction="handle.html">
+        <button class="Blue_Button Blue_Button_Wide For_Document" type="submit" name="status" value="readyForPickup">
           <span data-i18n="handle.confirm.submit">Confirm</span>
         </button>
         <!-- Cancel button -->
         <button class="Text_Link Text_Link_Blue" type="button" popovertarget="panel-done" popovertargetaction="hide" autofocus data-i18n="handle.cancel">Cancel</button>
+      </div>
+    </form>
+
+    <!-- FINISHED PANEL -->
+    <form class="Status_Panel" id="panel-finished" popover role="dialog" aria-labelledby="panel-finished-title" method="post">
+      <input type="hidden" name="request_id" value="10000010">
+      <h2 class="Status_Panel_Title" id="panel-finished-title"><span data-i18n="handle.confirm.finished">Mark this case as Finished?</span></h2>
+      <p data-i18n="handle.confirm.finishedBody">The case closes, and its status can't be changed anymore.</p>
+      <div class="Status_Panel_Actions">
+        <!-- Confirm button -->
+        <button class="Blue_Button Blue_Button_Wide" type="submit" name="status" value="finished">
+          <span data-i18n="handle.confirm.submit">Confirm</span>
+        </button>
+        <!-- Cancel button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="panel-finished" popovertargetaction="hide" autofocus data-i18n="handle.cancel">Cancel</button>
       </div>
     </form>
   </main>

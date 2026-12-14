@@ -319,6 +319,7 @@ img { display: block; }
 }
 /* REQUEST ROW */
 .Activity_Item {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -341,6 +342,33 @@ img { display: block; }
 }
 .Activity_Label { font-size: var(--text-small); font-weight: 400; color: var(--light-grey); }
 
+/* Remove button */
+.Activity_Remove {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--light-grey);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.Activity_Item:has(.Status_Finished, .Status_Rejected, .Status_Done[data-i18n="home.activity.statuses.resolved"]) .Activity_Remove { display: flex; }
+.Activity_Remove:hover,
+.Activity_Remove:focus-visible { background: rgba(206, 17, 38, 0.05); color: var(--main-red); }
+.Activity_Remove:focus-visible { outline: 0.1875rem solid var(--main-yellow); outline-offset: -0.1875rem; }
+.Activity_Remove_Icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: currentColor;
+  -webkit-mask: url('../assets/Icons/icon-close.svg') center / contain no-repeat;
+  mask: url('../assets/Icons/icon-close.svg') center / contain no-repeat;
+}
+
 /* EMPTY MESSAGE */
 .Activity_Note {
   margin: 0;
@@ -361,6 +389,7 @@ img { display: block; }
 .Status_Processing { background: var(--main-yellow); color: var(--dark-blue); }
 .Status_Received { background: rgba(1, 156, 239, 0.15); color: var(--main-blue); }
 .Status_Done { background: var(--main-blue); color: var(--main-white); }
+.Status_Finished { background: var(--dark-blue); color: var(--main-white); }
 .Status_Rejected { background: rgba(206, 17, 38, 0.1); color: var(--main-red); }
 
 /* ------ SECTION 6: SERVICES ---- */
@@ -397,7 +426,70 @@ img { display: block; }
 .Icon_Document_Request img { width: 77%; height: 77%; left: 11.97%; top: 11.22%; }
 .Icon_Report_Issues img { width: 74.94%; height: 76.63%; left: 12.41%; top: 12.09%; }
 
-/* ------ SECTION 7: PHONES ---- */
+/* ------ SECTION 7: REMOVE PANEL ---- */
+.Remove_Panel {
+  width: min(28.125rem, 100% - 2.5rem);
+  margin: auto;
+  padding: 2.5rem 2.1875rem 1.875rem;
+  border: 0;
+  border-block: 0.3125rem solid var(--main-blue);
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  color: var(--black);
+  text-align: center;
+  box-shadow: 0 1rem 3rem rgba(12, 25, 102, 0.4);
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.2s, transform 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.Remove_Panel:popover-open {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .Remove_Panel:popover-open { opacity: 0; transform: translateY(1rem); }
+}
+/* BACKDROP */
+.Remove_Panel::backdrop {
+  background: rgba(12, 25, 102, 0);
+  transition: background 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.Remove_Panel:popover-open::backdrop { background: rgba(12, 25, 102, 0.6); }
+@starting-style {
+  .Remove_Panel:popover-open::backdrop { background: rgba(12, 25, 102, 0); }
+}
+/* PAGE BEHIND THE PANEL */
+body:has(.Remove_Panel:popover-open) { overflow: hidden; }
+.Remove_Panel_Title { font-size: var(--text-header); font-weight: 700; color: var(--dark-blue); }
+.Remove_Panel p { line-height: 1.5; }
+/* PANEL ACTIONS */
+.Remove_Panel_Actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.625rem;
+}
+/* Cancel button */
+.Remove_Panel_Cancel {
+  padding: 0.625rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--main-blue);
+  cursor: pointer;
+}
+.Remove_Panel_Cancel:hover,
+.Remove_Panel_Cancel:focus-visible {
+  text-decoration: underline from-font;
+  text-underline-position: from-font;
+}
+
+/* ------ SECTION 8: PHONES ---- */
 @media (max-width: 48rem) {
   :root { --header-height: 4.6875rem; }
 
@@ -426,6 +518,8 @@ img { display: block; }
     padding: 0.9375rem 1.25rem;
   }
   .Activity_Cell { flex: 1 1 calc(50% - 0.5rem); }
+  .Activity_Item:has(.Status_Finished, .Status_Rejected, .Status_Done[data-i18n="home.activity.statuses.resolved"]) { padding-right: 2.75rem; }
+  .Remove_Panel { width: calc(100% - 2.5rem); padding: 2.1875rem 1.25rem 1.5625rem; }
   .Status { white-space: normal; }
 
   .Services { gap: 1.25rem; }
@@ -434,7 +528,7 @@ img { display: block; }
   .Service_Card { flex: none; justify-content: flex-start; }
 }
 
-/* ------ SECTION 8: NARROW PHONES ---- */
+/* ------ SECTION 9: NARROW PHONES ---- */
 @media (max-width: 25rem) {
   .Header { gap: 0; padding-inline: 0.625rem; }
   .Header .Text_Button { padding-inline: 0.375rem; }
@@ -444,11 +538,14 @@ img { display: block; }
   .Account_Menu_Toggle { height: 2.5rem; padding-left: 0.375rem; }
 }
 
-/* ------ SECTION 9: REDUCED MOTION ---- */
+/* ------ SECTION 10: REDUCED MOTION ---- */
 @media (prefers-reduced-motion: reduce) {
   .Service_Card,
   .Activity,
   .Activity_Toggle,
+  .Activity_Remove,
+  .Remove_Panel,
+  .Remove_Panel::backdrop,
   .Account_Menu_Edit,
   .Header_Menu_Arrow,
   .Account_Menu_Arrow { transition: none; }

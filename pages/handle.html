@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="../css/main_page.css">
   <link rel="stylesheet" href="../css/document_request.css">
   <link rel="stylesheet" href="../css/handle.css">
+  <script type="module" src="../js/handle.js"></script>
 </head>
 <body>
 
@@ -114,6 +115,7 @@
           <label class="Filter_Option"><input type="checkbox" name="status" value="viewed" id="filter-status-viewed" checked><span data-i18n="handle.statuses.viewed">Viewed</span></label>
           <label class="Filter_Option"><input type="checkbox" name="status" value="inProcess" id="filter-status-in-process" checked><span data-i18n="handle.statuses.inProcess">In Process</span></label>
           <label class="Filter_Option"><input type="checkbox" name="status" value="done" id="filter-status-done" checked><span data-i18n="handle.statuses.done">Resolved / Ready for Pickup</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="status" value="finished" id="filter-status-finished" checked><span data-i18n="handle.statuses.finished">Finished</span></label>
           <label class="Filter_Option"><input type="checkbox" name="status" value="rejected" id="filter-status-rejected" checked><span data-i18n="handle.statuses.rejected">Rejected</span></label>
         </fieldset>
 
@@ -145,7 +147,7 @@
             <tr data-type="report" data-status="pending">
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.id">ID</span>10000010</td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.type">Type</span><span data-i18n="handle.types.report">Report</span></td>
-              <td><span class="Handle_Cell_Label" data-i18n="handle.table.item">Item</span><a class="Handle_Row_Link" href="handle_details.html#case-10000010">Potholes</a></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.item">Item</span><a class="Handle_Row_Link" href="handle_details.html?id=10000010">Potholes</a></td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.submittedBy">Submitted by</span>Juan Perez Dela Cruz</td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.dateFiled">Date Filed</span><time datetime="2026-12-09">Dec 9, 2026</time></td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.status">Status</span><span class="Status Status_Pending" data-i18n="handle.statuses.pending">Pending</span></td>
@@ -153,7 +155,7 @@
             <tr data-type="documentRequest" data-status="pending">
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.id">ID</span>10000009</td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.type">Type</span><span data-i18n="handle.types.documentRequest">Document Request</span></td>
-              <td><span class="Handle_Cell_Label" data-i18n="handle.table.item">Item</span><a class="Handle_Row_Link" href="handle_details.html#case-10000009">Barangay Certificate</a></td>
+              <td><span class="Handle_Cell_Label" data-i18n="handle.table.item">Item</span><a class="Handle_Row_Link" href="handle_details.html?id=10000009">Barangay Certificate</a></td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.submittedBy">Submitted by</span>Ana Villanueva Bautista</td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.dateFiled">Date Filed</span><time datetime="2026-12-08">Dec 8, 2026</time></td>
               <td><span class="Handle_Cell_Label" data-i18n="handle.table.status">Status</span><span class="Status Status_Pending" data-i18n="handle.statuses.pending">Pending</span></td>

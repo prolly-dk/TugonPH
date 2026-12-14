@@ -134,7 +134,8 @@
     "submit": "Log In",
     "createAccount": "Create Account",
     "errors": {
-      "invalid": "Incorrect e-mail, phone number or password"
+      "invalid": "Incorrect e-mail, phone number or password",
+      "unauthorized": "Please log in to continue"
     }
   },
 
@@ -178,7 +179,14 @@
       "idNotFound": "Barangay ID not found",
       "nameMismatch": "The name does not match the Barangay ID",
       "idTaken": "This Barangay ID already has an account",
-      "passwordMismatch": "Passwords do not match"
+      "passwordMismatch": "Passwords do not match",
+      "invalidEmail": "Please enter a valid e-mail address",
+      "invalidPhone": "Please enter a valid phone number, e.g. 0917 123 4567",
+      "incomplete": "Please start again from the first step",
+      "consentRequired": "Check both boxes to continue",
+      "invalidPassword": "Use 8 to 72 characters for your password",
+      "incompleteResident": "The barangay record for this ID is incomplete. Please visit the barangay hall",
+      "accountTaken": "This account was just created. Please log in or start again"
     }
   },
 
@@ -291,7 +299,15 @@
         "inProcess": "Processing",
         "resolved": "Solved",
         "readyForPickup": "Ready for pick-up",
+        "finished": "Finished",
         "rejected": "Rejected"
+      },
+      "remove": {
+        "button": "Remove from my list",
+        "title": "Remove this from your list?",
+        "body": "It won't show on your main page anymore. The barangay still keeps its record.",
+        "submit": "Remove",
+        "cancel": "Cancel"
       }
     },
     "services": {
@@ -447,6 +463,7 @@
       "resolved": "Resolved",
       "readyForPickup": "Ready for Pickup",
       "done": "Resolved / Ready for Pickup",
+      "finished": "Finished",
       "rejected": "Rejected"
     },
     "types": {
@@ -500,6 +517,8 @@
       "inProcess": "Set the status to In Process?",
       "resolved": "Mark this report as Resolved?",
       "readyForPickup": "Mark this document as Ready for Pickup?",
+      "finished": "Mark this case as Finished?",
+      "finishedBody": "The case closes, and its status can't be changed anymore.",
       "body": "The user will see the new status on their main page.",
       "submit": "Confirm"
     }

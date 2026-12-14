@@ -1,0 +1,64 @@
+// ------ SECTION 1: SETTINGS ----
+const API_ROOT = '/api';
+
+// ------ SECTION 2: SENDING A REQUEST ----
+async function call(method, path, body) {
+    const options = {method, credentials: 'include'};
+    if (body instanceof FormData) {
+        options.body = body;
+    } else if (body) {
+        options.headers = {'Content-Type': 'application/json'};
+        options.body = JSON.stringify(body);
+    }
+
+    const response = await fetch(API_ROOT + path, options);
+    const answer = await response.json().catch(() => ({}));
+    if (!response.ok) throw { status: response.status, ...answer };
+    return answer;
+}
+
+const get = path => call('GET', path);
+const post = (path, body) => call('POST', path, body);
+const patch = (path, body) => call('PATCH', path, body);
+const json = form => Object.fromEntries(form);
+
+// ----- SECTION 3: ACCOUNTS ----
+export const getMe = () => get('/auth/me');
+
+export const logIn = form => post('/auth/login', json(form));
+export const logOut = () => post('/auth/logout', {});
+
+export const signUpContact = form => post('/auth/signup/contact', json(form));
+export const signUpIdentity = form => post('/auth/signup/identity', {
+    ...json(form),
+    agree_terms: form.has('agree_terms'),
+    agree_privacy: form.has('agree_privacy'),
+});
+export const signUpComplete = form => post('/auth/signup/complete', json(form));
+
+// ---- SECTION 4: MAIN PAGE ----
+export const getMyRequests = () => get('/requests');
+export const hideRequest = form => patch(`/requests/${form.get('request_id')}/hide`);
+
+// ---- SECTION 5: NEWS ----
+export const getNews = () => get('/news');
+export const getLatestNews = () => get('/news/latest');
+
+// ---- SECTION 6: DOCUMENT REQUEST ----
+export const sendRequirements = form => post('/requests/documents/requirements', form);
+export const getDocumentDraft = () => get('/requests/documents/draft');
+export const sendDocumentDetails = form => post('/requests/documents', {
+    ...json(form),
+    age: Number(form.get('age')),
+})
+
+// ---- SECTION 7: REPORT ----
+export const sendReport = form => post('/requests/reports', form);
+
+// ---- SECTION 8: HANDLE ----
+export const getAllRequests = () => get('/staff/requests');
+export const getCase = id => get(`/staff/requests/${id}`);
+export const changeStatus = form => patch(`/staff/requests/${form.get('request_id')}/status`, {
+  ...json(form),
+  request_id: Number(form.get('request_id')),
+});
