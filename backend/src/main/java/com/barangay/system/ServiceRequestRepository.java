@@ -17,36 +17,32 @@ public class ServiceRequestRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    private final RowMapper<ServiceRequest> requestRowMapper =
-        (rs, rowNum) -> {
+    private final RowMapper<ServiceRequest> requestRowMapper = (rs, rowNum) -> {
 
-            ServiceRequest request = new ServiceRequest();
+        ServiceRequest request = new ServiceRequest();
 
-            request.setRequestID(rs.getLong("requestid"));
-            request.setUserID(rs.getLong("userid"));
-            request.setServiceType(rs.getString("servicetype"));
-            request.setServiceItem(rs.getString("serviceitem"));
-            request.setDateFiled(
-                rs.getObject("datefiled", LocalDate.class)
-            );
-            request.setStatus(rs.getString("status"));
-            request.setRejectReason(rs.getString("rejectReason"));
+        request.setRequestID(rs.getLong("requestid"));
+        request.setUserID(rs.getLong("userid"));
+        request.setServiceType(rs.getString("servicetype"));
+        request.setServiceItem(rs.getString("serviceitem"));
+        request.setDateFiled(
+                rs.getObject("datefiled", LocalDate.class));
+        request.setStatus(rs.getString("status"));
+        request.setRejectReason(rs.getString("rejectReason"));
 
-            return request;
-        };
+        return request;
+    };
 
     // Generate a unique request ID
     public long generateRequestID() {
 
         Long requestID = jdbcTemplate.queryForObject(
-            "SELECT NEXTVAL(request_id_seq)",
-            Long.class
-        );
+                "SELECT NEXTVAL(request_id_seq)",
+                Long.class);
 
         if (requestID == null) {
             throw new IllegalStateException(
-                "Failed to generate request ID"
-            );
+                    "Failed to generate request ID");
         }
 
         return requestID;
@@ -56,30 +52,28 @@ public class ServiceRequestRepository {
     public void save(ServiceRequest request) {
 
         String sql = """
-            INSERT INTO user_service_requests (
-                requestid,
-                userid,
-                servicetype,
-                serviceitem,
-                datefiled,
-                status
-            )
-            VALUES (?, ?, ?, ?, ?, 'pending')
-            """;
+                INSERT INTO user_service_requests (
+                    requestid,
+                    userid,
+                    servicetype,
+                    serviceitem,
+                    datefiled,
+                    status
+                )
+                VALUES (?, ?, ?, ?, ?, 'pending')
+                """;
 
         int rowsAffected = jdbcTemplate.update(
-            sql,
-            request.getRequestID(),
-            request.getUserID(),
-            request.getServiceType(),
-            request.getServiceItem(),
-            request.getDateFiled()
-        );
+                sql,
+                request.getRequestID(),
+                request.getUserID(),
+                request.getServiceType(),
+                request.getServiceItem(),
+                request.getDateFiled());
 
         if (rowsAffected != 1) {
             throw new IllegalStateException(
-                "Failed to save service request"
-            );
+                    "Failed to save service request");
         }
     }
 
@@ -87,29 +81,28 @@ public class ServiceRequestRepository {
     public List<ServiceRequest> findByUserID(Long userID) {
 
         String sql = """
-            SELECT *
-            FROM user_service_requests
-            WHERE userid = ?
-            ORDER BY datefiled DESC, requestid DESC
-            """;
+                SELECT *
+                FROM user_service_requests
+                WHERE userid = ?
+                AND hiddenFromUser = FALSE
+                ORDER BY datefiled DESC, requestid DESC
+                """;
 
         return jdbcTemplate.query(
-            sql, requestRowMapper, userID
-        );
+                sql, requestRowMapper, userID);
     }
 
     // Find a specific request
     public Optional<ServiceRequest> findByRequestID(Long requestID) {
 
         String sql = """
-            SELECT *
-            FROM user_service_requests
-            WHERE requestid = ?
-            """;
+                SELECT *
+                FROM user_service_requests
+                WHERE requestid = ?
+                """;
 
         List<ServiceRequest> requests = jdbcTemplate.query(
-            sql, requestRowMapper, requestID
-        );
+                sql, requestRowMapper, requestID);
 
         if (requests.isEmpty()) {
             return Optional.empty();
@@ -122,30 +115,28 @@ public class ServiceRequestRepository {
     public List<ServiceRequest> findAll() {
 
         String sql = """
-            SELECT *
-            FROM user_service_requests
-            ORDER BY datefiled DESC, requestid DESC
-            """;
+                SELECT *
+                FROM user_service_requests
+                ORDER BY datefiled DESC, requestid DESC
+                """;
 
         return jdbcTemplate.query(sql, requestRowMapper);
     }
 
     // Update a request status
     public boolean updateStatus(
-        Long requestID,
-        String status,
-        String rejectReason
-    ) {
+            Long requestID,
+            String status,
+            String rejectReason) {
 
         String sql = """
-            UPDATE user_service_requests
-            SET status = ?, rejectReason = ?
-            WHERE requestid = ?
-            """;
+                UPDATE user_service_requests
+                SET status = ?, rejectReason = ?
+                WHERE requestid = ?
+                """;
 
         int rowsAffected = jdbcTemplate.update(
-            sql, status, rejectReason, requestID
-        );
+                sql, status, rejectReason, requestID);
 
         return rowsAffected == 1;
     }
