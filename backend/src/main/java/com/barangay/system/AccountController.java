@@ -19,78 +19,73 @@ public class AccountController {
 
     private final JdbcTemplate jdbcTemplate;
 
-    private final BCryptPasswordEncoder encoder =
-        new BCryptPasswordEncoder(12);
+    private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
 
     public AccountController(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
     public record ProfileRequest(
-        String email,
-        String phone,
-        String currentPassword
-    ) {}
+            String email,
+            String phone,
+            String currentPassword) {
+    }
 
     public record PasswordRequest(
-        String currentPassword,
-        String newPassword,
-        String confirmPassword
-    ) {}
+            String currentPassword,
+            String newPassword,
+            String confirmPassword) {
+    }
 
     public record DeleteRequest(
-        String currentPassword
-    ) {}
+            String currentPassword) {
+    }
 
     private record Account(
-        String email,
-        String phone,
-        String passwordHash,
-        String authority
-    ) {}
+            String email,
+            String phone,
+            String passwordHash,
+            String authority) {
+    }
 
     private ResponseStatusException error(HttpStatus status) {
         return new ResponseStatusException(
-            status, "common.errors.generic"
-        );
+                status, "common.errors.generic");
     }
 
     private Account findAccount(long userID) {
 
         String sql = """
-            SELECT emailAddress, phoneNumber,
-                   password, authority
-            FROM users
-            WHERE userID = ?
-            AND authority IN ('user', 'staff', 'admin')
-            """;
+                SELECT emailAddress, phoneNumber,
+                       password, authority
+                FROM users
+                WHERE userID = ?
+                AND authority IN ('user', 'staff', 'admin')
+                """;
 
         return jdbcTemplate.query(
-            sql,
-            (rs, rowNum) -> new Account(
-                rs.getString("emailAddress"),
-                rs.getString("phoneNumber"),
-                rs.getString("password"),
-                rs.getString("authority")
-            ),
-            userID
-        ).stream().findFirst()
-            .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED));
+                sql,
+                (rs, rowNum) -> new Account(
+                        rs.getString("emailAddress"),
+                        rs.getString("phoneNumber"),
+                        rs.getString("password"),
+                        rs.getString("authority")),
+                userID).stream().findFirst()
+                .orElseThrow(() -> error(HttpStatus.UNAUTHORIZED));
     }
 
     private boolean validPasswordLength(String password) {
 
         return password != null &&
-            password.getBytes(StandardCharsets.UTF_8).length <= 72;
+                password.getBytes(StandardCharsets.UTF_8).length <= 72;
     }
 
     private void verifyPassword(
-        Account account,
-        String password
-    ) {
+            Account account,
+            String password) {
 
         if (!validPasswordLength(password) ||
-            !encoder.matches(password, account.passwordHash())) {
+                !encoder.matches(password, account.passwordHash())) {
 
             throw error(HttpStatus.UNAUTHORIZED);
         }
@@ -99,29 +94,23 @@ public class AccountController {
     // READ ACCOUNT DETAILS
     @GetMapping("/account")
     public Map<String, Object> read(
-        HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
 
         long userID = StaffController.requireUser(request);
         Account account = findAccount(userID);
 
         return Map.of(
-            "userID", userID,
-            "emailAddress", account.email(),
-            "phoneNumber", account.phone(),
-            "authority", account.authority()
-        );
+                "userID", userID,
+                "emailAddress", account.email(),
+                "phoneNumber", account.phone(),
+                "authority", account.authority());
     }
 
     // UPDATE CONTACT DETAILS
-    @PutMapping(
-        value = "/profile",
-        consumes = "application/json"
-    )
+    @PutMapping(value = "/profile", consumes = "application/json")
     public Map<String, Object> update(
-        @RequestBody ProfileRequest body,
-        HttpServletRequest request
-    ) {
+            @RequestBody ProfileRequest body,
+            HttpServletRequest request) {
 
         long userID = StaffController.requireUser(request);
         Account account = findAccount(userID);
@@ -129,41 +118,40 @@ public class AccountController {
         verifyPassword(account, body.currentPassword());
 
         String email = body.email() == null
-            ? ""
-            : body.email().trim().toLowerCase(Locale.ROOT);
+                ? ""
+                : body.email().trim().toLowerCase(Locale.ROOT);
 
         String phone = body.phone() == null
-            ? ""
-            : body.phone().replaceAll("[\\s-]", "");
+                ? ""
+                : body.phone().replaceAll("[\\s-]", "");
 
         if (phone.startsWith("+63")) {
             phone = "0" + phone.substring(3);
         }
 
         if (email.length() > 254 ||
-            !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") ||
-            !phone.matches("^09[0-9]{9}$")) {
+                !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$") ||
+                !phone.matches("^09[0-9]{9}$")) {
 
             throw error(HttpStatus.BAD_REQUEST);
         }
 
         String sql = """
-            UPDATE users
-            SET emailAddress = ?, phoneNumber = ?
-            WHERE userID = ?
-            AND password = ?
-            AND authority IN ('user', 'staff', 'admin')
-            """;
+                UPDATE users
+                SET emailAddress = ?, phoneNumber = ?
+                WHERE userID = ?
+                AND password = ?
+                AND authority IN ('user', 'staff', 'admin')
+                """;
 
         try {
 
             int rows = jdbcTemplate.update(
-                sql,
-                email,
-                phone,
-                userID,
-                account.passwordHash()
-            );
+                    sql,
+                    email,
+                    phone,
+                    userID,
+                    account.passwordHash());
 
             if (rows == 0) {
                 throw error(HttpStatus.CONFLICT);
@@ -177,14 +165,10 @@ public class AccountController {
     }
 
     // CHANGE PASSWORD
-    @PutMapping(
-        value = "/password",
-        consumes = "application/json"
-    )
+    @PutMapping(value = "/password", consumes = "application/json")
     public Map<String, Object> changePassword(
-        @RequestBody PasswordRequest body,
-        HttpServletRequest request
-    ) {
+            @RequestBody PasswordRequest body,
+            HttpServletRequest request) {
 
         long userID = StaffController.requireUser(request);
         Account account = findAccount(userID);
@@ -192,29 +176,27 @@ public class AccountController {
         verifyPassword(account, body.currentPassword());
 
         if (!validPasswordLength(body.newPassword()) ||
-            body.newPassword().length() < 8 ||
-            !body.newPassword().equals(body.confirmPassword())) {
+                body.newPassword().length() < 8 ||
+                !body.newPassword().equals(body.confirmPassword())) {
 
             throw error(HttpStatus.BAD_REQUEST);
         }
 
-        String hashedPassword =
-            encoder.encode(body.newPassword());
+        String hashedPassword = encoder.encode(body.newPassword());
 
         String sql = """
-            UPDATE users
-            SET password = ?
-            WHERE userID = ?
-            AND password = ?
-            AND authority IN ('user', 'staff', 'admin')
-            """;
+                UPDATE users
+                SET password = ?
+                WHERE userID = ?
+                AND password = ?
+                AND authority IN ('user', 'staff', 'admin')
+                """;
 
         int rows = jdbcTemplate.update(
-            sql,
-            hashedPassword,
-            userID,
-            account.passwordHash()
-        );
+                sql,
+                hashedPassword,
+                userID,
+                account.passwordHash());
 
         if (rows == 0) {
             throw error(HttpStatus.CONFLICT);
@@ -223,20 +205,15 @@ public class AccountController {
         request.getSession(false).invalidate();
 
         return Map.of(
-            "success", true,
-            "loginRequired", true
-        );
+                "success", true,
+                "loginRequired", true);
     }
 
     // SOFT DELETE ACCOUNT
-    @DeleteMapping(
-        value = "/account",
-        consumes = "application/json"
-    )
+    @DeleteMapping(value = "/account", consumes = "application/json")
     public Map<String, Object> deactivate(
-        @RequestBody DeleteRequest body,
-        HttpServletRequest request
-    ) {
+            @RequestBody DeleteRequest body,
+            HttpServletRequest request) {
 
         long userID = StaffController.requireUser(request);
         Account account = findAccount(userID);
@@ -248,18 +225,17 @@ public class AccountController {
         verifyPassword(account, body.currentPassword());
 
         String sql = """
-            UPDATE users
-            SET authority = 'disabled'
-            WHERE userID = ?
-            AND authority = 'user'
-            AND password = ?
-            """;
+                UPDATE users
+                SET authority = 'disabled'
+                WHERE userID = ?
+                AND authority = 'user'
+                AND password = ?
+                """;
 
         int rows = jdbcTemplate.update(
-            sql,
-            userID,
-            account.passwordHash()
-        );
+                sql,
+                userID,
+                account.passwordHash());
 
         if (rows == 0) {
             throw error(HttpStatus.CONFLICT);
@@ -268,23 +244,20 @@ public class AccountController {
         request.getSession(false).invalidate();
 
         return Map.of(
-            "success", true,
-            "deactivated", true
-        );
+                "success", true,
+                "deactivated", true);
     }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> handleError(
-        ResponseStatusException e
-    ) {
+            ResponseStatusException e) {
 
         return ResponseEntity
-            .status(e.getStatusCode())
-            .body(Map.of(
-                "error",
-                e.getReason() == null
-                    ? "common.errors.generic"
-                    : e.getReason()
-            ));
+                .status(e.getStatusCode())
+                .body(Map.of(
+                        "error",
+                        e.getReason() == null
+                                ? "common.errors.generic"
+                                : e.getReason()));
     }
 }

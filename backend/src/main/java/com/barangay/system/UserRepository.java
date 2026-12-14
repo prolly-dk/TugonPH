@@ -20,38 +20,36 @@ public class UserRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    private final RowMapper<User> userRowMapper =
-        (rs, rowNum) -> {
-            User user = new User();
+    private final RowMapper<User> userRowMapper = (rs, rowNum) -> {
+        User user = new User();
 
-            user.setUserID(rs.getLong("userID"));
-            user.setAuthority(rs.getString("authority"));
-            user.setBrngyID(rs.getString("brngyID"));
-            user.setEmailAddress(rs.getString("emailAddress"));
-            user.setPhoneNumber(rs.getString("phoneNumber"));
-            user.setPassword(rs.getString("password"));
-            user.setNameFirst(rs.getString("nameFirst"));
-            user.setNameMiddle(rs.getString("nameMiddle"));
-            user.setNameLast(rs.getString("nameLast"));
-            user.setAddress(rs.getString("address"));
+        user.setUserID(rs.getLong("userID"));
+        user.setAuthority(rs.getString("authority"));
+        user.setBrngyID(rs.getString("brngyID"));
+        user.setEmailAddress(rs.getString("emailAddress"));
+        user.setPhoneNumber(rs.getString("phoneNumber"));
+        user.setPassword(rs.getString("password"));
+        user.setNameFirst(rs.getString("nameFirst"));
+        user.setNameMiddle(rs.getString("nameMiddle"));
+        user.setNameLast(rs.getString("nameLast"));
+        user.setAddress(rs.getString("address"));
 
-            return user;
-        };
+        return user;
+    };
 
     // Find account by email address
     public Optional<User> findByEmailAddress(String emailAddress) {
 
         String sql = """
-            SELECT userID, authority, brngyID, emailAddress,
-                   phoneNumber, password, nameFirst,
-                   nameMiddle, nameLast, address
-            FROM users
-            WHERE emailAddress = ?
-            """;
+                SELECT userID, authority, brngyID, emailAddress,
+                       phoneNumber, password, nameFirst,
+                       nameMiddle, nameLast, address
+                FROM users
+                WHERE emailAddress = ?
+                """;
 
         List<User> users = jdbcTemplate.query(
-            sql, userRowMapper, emailAddress
-        );
+                sql, userRowMapper, emailAddress);
 
         if (users.isEmpty()) {
             return Optional.empty();
@@ -59,8 +57,7 @@ public class UserRepository {
 
         if (users.size() > 1) {
             throw new IllegalStateException(
-                "Duplicate user accounts found"
-            );
+                    "Duplicate user accounts found");
         }
 
         return Optional.of(users.get(0));
@@ -70,16 +67,15 @@ public class UserRepository {
     public Optional<User> findByPhoneNumber(String phoneNumber) {
 
         String sql = """
-            SELECT userID, authority, brngyID, emailAddress,
-                   phoneNumber, password, nameFirst,
-                   nameMiddle, nameLast, address
-            FROM users
-            WHERE phoneNumber = ?
-            """;
+                SELECT userID, authority, brngyID, emailAddress,
+                       phoneNumber, password, nameFirst,
+                       nameMiddle, nameLast, address
+                FROM users
+                WHERE phoneNumber = ?
+                """;
 
         List<User> users = jdbcTemplate.query(
-            sql, userRowMapper, phoneNumber
-        );
+                sql, userRowMapper, phoneNumber);
 
         if (users.isEmpty()) {
             return Optional.empty();
@@ -87,8 +83,7 @@ public class UserRepository {
 
         if (users.size() > 1) {
             throw new IllegalStateException(
-                "Duplicate user accounts found"
-            );
+                    "Duplicate user accounts found");
         }
 
         return Optional.of(users.get(0));
@@ -98,14 +93,13 @@ public class UserRepository {
     public boolean existsByEmailAddress(String emailAddress) {
 
         String sql = """
-            SELECT EXISTS(
-                SELECT 1 FROM users WHERE emailAddress = ?
-            )
-            """;
+                SELECT EXISTS(
+                    SELECT 1 FROM users WHERE emailAddress = ?
+                )
+                """;
 
         Boolean exists = jdbcTemplate.queryForObject(
-            sql, Boolean.class, emailAddress
-        );
+                sql, Boolean.class, emailAddress);
 
         return Boolean.TRUE.equals(exists);
     }
@@ -114,14 +108,13 @@ public class UserRepository {
     public boolean existsByPhoneNumber(String phoneNumber) {
 
         String sql = """
-            SELECT EXISTS(
-                SELECT 1 FROM users WHERE phoneNumber = ?
-            )
-            """;
+                SELECT EXISTS(
+                    SELECT 1 FROM users WHERE phoneNumber = ?
+                )
+                """;
 
         Boolean exists = jdbcTemplate.queryForObject(
-            sql, Boolean.class, phoneNumber
-        );
+                sql, Boolean.class, phoneNumber);
 
         return Boolean.TRUE.equals(exists);
     }
@@ -130,14 +123,13 @@ public class UserRepository {
     public boolean existsByBarangayId(String brngyID) {
 
         String sql = """
-            SELECT EXISTS(
-                SELECT 1 FROM users WHERE brngyID = ?
-            )
-            """;
+                SELECT EXISTS(
+                    SELECT 1 FROM users WHERE brngyID = ?
+                )
+                """;
 
         Boolean exists = jdbcTemplate.queryForObject(
-            sql, Boolean.class, brngyID
-        );
+                sql, Boolean.class, brngyID);
 
         return Boolean.TRUE.equals(exists);
     }
@@ -147,27 +139,26 @@ public class UserRepository {
     public long save(User user) {
 
         String sql = """
-            INSERT INTO users (
-                authority,
-                brngyID,
-                emailAddress,
-                phoneNumber,
-                password,
-                nameFirst,
-                nameMiddle,
-                nameLast,
-                address
-            )
-            VALUES ('user', ?, ?, ?, ?, ?, ?, ?, ?)
-            """;
+                INSERT INTO users (
+                    authority,
+                    brngyID,
+                    emailAddress,
+                    phoneNumber,
+                    password,
+                    nameFirst,
+                    nameMiddle,
+                    nameLast,
+                    address
+                )
+                VALUES ('user', ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         int rowsAffected = jdbcTemplate.update(connection -> {
 
             PreparedStatement ps = connection.prepareStatement(
-                sql, Statement.RETURN_GENERATED_KEYS
-            );
+                    sql, Statement.RETURN_GENERATED_KEYS);
 
             ps.setString(1, user.getBrngyID());
             ps.setString(2, user.getEmailAddress());
@@ -186,8 +177,7 @@ public class UserRepository {
 
         if (rowsAffected != 1 || generatedID == null) {
             throw new IllegalStateException(
-                "Failed to save user account"
-            );
+                    "Failed to save user account");
         }
 
         return generatedID.longValue();

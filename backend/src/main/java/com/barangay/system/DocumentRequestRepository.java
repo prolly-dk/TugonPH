@@ -17,8 +17,7 @@ public class DocumentRequestRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    private final RowMapper<DocumentRequest> documentRowMapper =
-        (rs, rowNum) -> new DocumentRequest(
+    private final RowMapper<DocumentRequest> documentRowMapper = (rs, rowNum) -> new DocumentRequest(
             rs.getLong("requestID"),
             rs.getString("documentType"),
             rs.getString("purpose"),
@@ -29,67 +28,62 @@ public class DocumentRequestRepository {
             rs.getString("address"),
             rs.getInt("age"),
             rs.getString("sex"),
-            rs.getObject("birthDate", LocalDate.class)
-        );
+            rs.getObject("birthDate", LocalDate.class));
 
     // Save document request details
     public void save(DocumentRequest document) {
 
         String sql = """
-            INSERT INTO document_requests (
-                requestID,
-                documentType,
-                purpose,
-                purposeOther,
-                nameFirst,
-                nameMiddle,
-                nameLast,
-                address,
-                age,
-                sex,
-                birthDate
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-            """;
+                INSERT INTO document_requests (
+                    requestID,
+                    documentType,
+                    purpose,
+                    purposeOther,
+                    nameFirst,
+                    nameMiddle,
+                    nameLast,
+                    address,
+                    age,
+                    sex,
+                    birthDate
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
 
         int rowsAffected = jdbcTemplate.update(
-            sql,
-            document.requestID(),
-            document.documentType(),
-            document.purpose(),
-            document.purposeOther(),
-            document.nameFirst(),
-            document.nameMiddle(),
-            document.nameLast(),
-            document.address(),
-            document.age(),
-            document.sex(),
-            document.birthDate()
-        );
+                sql,
+                document.requestID(),
+                document.documentType(),
+                document.purpose(),
+                document.purposeOther(),
+                document.nameFirst(),
+                document.nameMiddle(),
+                document.nameLast(),
+                document.address(),
+                document.age(),
+                document.sex(),
+                document.birthDate());
 
         if (rowsAffected != 1) {
             throw new IllegalStateException(
-                "Failed to save document request"
-            );
+                    "Failed to save document request");
         }
     }
 
     // Retrieve document request details
     public Optional<DocumentRequest> findByRequestID(
-        Long requestID
-    ) {
+            Long requestID) {
 
         String sql = """
-            SELECT *
-            FROM document_requests
-            WHERE requestID = ?
-            """;
+                SELECT *
+                FROM document_requests
+                WHERE requestID = ?
+                """;
 
         List<DocumentRequest> documents = jdbcTemplate.query(
-            sql,
-            documentRowMapper,
-            requestID
-        );
+                sql,
+                documentRowMapper,
+                requestID);
 
         if (documents.isEmpty()) {
             return Optional.empty();

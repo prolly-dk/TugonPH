@@ -23,19 +23,24 @@ public class FileStorageService {
     }
 
     public record StoredFile(String field, String fileName, String storagePath,
-                             String mimeType, long fileSize) {}
+            String mimeType, long fileSize) {
+    }
 
     public StoredFile store(String field, MultipartFile file, boolean imagesOnly) {
-        if (file == null || file.isEmpty()) throw invalid();
+        if (file == null || file.isEmpty())
+            throw invalid();
         if (file.getSize() > MAX_SIZE) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "common.errors.fileTooBig");
         }
         Path target = null;
         try {
             byte[] header;
-            try (InputStream in = file.getInputStream()) { header = in.readNBytes(12); }
+            try (InputStream in = file.getInputStream()) {
+                header = in.readNBytes(12);
+            }
             String mime = detect(header);
-            if (mime == null || (imagesOnly && !mime.startsWith("image/"))) throw invalid();
+            if (mime == null || (imagesOnly && !mime.startsWith("image/")))
+                throw invalid();
             String extension = switch (mime) {
                 case "image/jpeg" -> ".jpg";
                 case "image/png" -> ".png";
@@ -46,16 +51,23 @@ public class FileStorageService {
             Files.createDirectories(root);
             String key = UUID.randomUUID() + extension;
             target = root.resolve(key);
-            try (InputStream in = file.getInputStream()) { Files.copy(in, target); }
+            try (InputStream in = file.getInputStream()) {
+                Files.copy(in, target);
+            }
             long size = Files.size(target);
-            if (size == 0) throw invalid();
-            if (size > MAX_SIZE) throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "common.errors.fileTooBig");
+            if (size == 0)
+                throw invalid();
+            if (size > MAX_SIZE)
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "common.errors.fileTooBig");
             String name = file.getOriginalFilename();
-            if (name == null) name = "upload" + extension;
+            if (name == null)
+                name = "upload" + extension;
             name = name.replace('\\', '/');
             name = name.substring(name.lastIndexOf('/') + 1).replaceAll("\\p{Cntrl}", "").trim();
-            if (name.isEmpty()) name = "upload" + extension;
-            if (name.length() > 255) name = name.substring(0, 255);
+            if (name.isEmpty())
+                name = "upload" + extension;
+            if (name.length() > 255)
+                name = name.substring(0, 255);
             return new StoredFile(field, name, key, mime, size);
         } catch (IOException e) {
             deletePath(target);
@@ -67,30 +79,40 @@ public class FileStorageService {
     }
 
     private static boolean starts(byte[] data, int offset, int... signature) {
-        if (data.length < offset + signature.length) return false;
+        if (data.length < offset + signature.length)
+            return false;
         for (int i = 0; i < signature.length; i++) {
-            if ((data[offset + i] & 255) != signature[i]) return false;
+            if ((data[offset + i] & 255) != signature[i])
+                return false;
         }
         return true;
     }
 
     private static String detect(byte[] b) {
-        if (starts(b, 0, 255, 216, 255)) return "image/jpeg";
-        if (starts(b, 0, 137, 80, 78, 71, 13, 10, 26, 10)) return "image/png";
-        if (starts(b, 0, 71, 73, 70, 56, 55, 97) || starts(b, 0, 71, 73, 70, 56, 57, 97)) return "image/gif";
-        if (starts(b, 0, 82, 73, 70, 70) && starts(b, 8, 87, 69, 66, 80)) return "image/webp";
-        if (starts(b, 0, 37, 80, 68, 70, 45)) return "application/pdf";
+        if (starts(b, 0, 255, 216, 255))
+            return "image/jpeg";
+        if (starts(b, 0, 137, 80, 78, 71, 13, 10, 26, 10))
+            return "image/png";
+        if (starts(b, 0, 71, 73, 70, 56, 55, 97) || starts(b, 0, 71, 73, 70, 56, 57, 97))
+            return "image/gif";
+        if (starts(b, 0, 82, 73, 70, 70) && starts(b, 8, 87, 69, 66, 80))
+            return "image/webp";
+        if (starts(b, 0, 37, 80, 68, 70, 45))
+            return "application/pdf";
         return null;
     }
 
     public void deleteAll(List<StoredFile> files) {
-        for (StoredFile file : files) deletePath(root.resolve(file.storagePath()));
+        for (StoredFile file : files)
+            deletePath(root.resolve(file.storagePath()));
     }
 
     private void deletePath(Path path) {
-        if (path == null || !path.normalize().startsWith(root)) return;
-        try { Files.deleteIfExists(path); }
-        catch (IOException e) {
+        if (path == null || !path.normalize().startsWith(root))
+            return;
+        try {
+            Files.deleteIfExists(path);
+        } catch (IOException e) {
             System.err.println("Tugon upload cleanup failed: " + path.getFileName());
         }
     }

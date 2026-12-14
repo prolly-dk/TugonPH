@@ -22,55 +22,49 @@ public class RequestDeletionService {
     private final JdbcTemplate jdbcTemplate;
     private final Path uploadRoot;
 
-    private static final Logger logger =
-        LoggerFactory.getLogger(RequestDeletionService.class);
+    private static final Logger logger = LoggerFactory.getLogger(RequestDeletionService.class);
 
     public RequestDeletionService(
-        JdbcTemplate jdbcTemplate,
-        @Value("${tugon.upload-dir}") String uploadDir
-    ) {
+            JdbcTemplate jdbcTemplate,
+            @Value("${tugon.upload-dir}") String uploadDir) {
         this.jdbcTemplate = jdbcTemplate;
         this.uploadRoot = Path.of(uploadDir)
-            .toAbsolutePath()
-            .normalize();
+                .toAbsolutePath()
+                .normalize();
     }
 
     private record RequestData(
-        String serviceType,
-        String status
-    ) {}
+            String serviceType,
+            String status) {
+    }
 
     private ResponseStatusException error(HttpStatus status) {
         return new ResponseStatusException(
-            status, "common.errors.generic"
-        );
+                status, "common.errors.generic");
     }
 
     @Transactional
     public List<String> deletePending(
-        long userID,
-        long requestID
-    ) {
+            long userID,
+            long requestID) {
 
         // Verify ownership and lock the request
         String selectSQL = """
-            SELECT servicetype, status
-            FROM user_service_requests
-            WHERE requestid = ?
-            AND userid = ?
-            FOR UPDATE
-            """;
+                SELECT servicetype, status
+                FROM user_service_requests
+                WHERE requestid = ?
+                AND userid = ?
+                FOR UPDATE
+                """;
 
         RequestData request = jdbcTemplate.query(
-            selectSQL,
-            (rs, rowNum) -> new RequestData(
-                rs.getString("servicetype"),
-                rs.getString("status")
-            ),
-            requestID,
-            userID
-        ).stream().findFirst()
-            .orElseThrow(() -> error(HttpStatus.NOT_FOUND));
+                selectSQL,
+                (rs, rowNum) -> new RequestData(
+                        rs.getString("servicetype"),
+                        rs.getString("status")),
+                requestID,
+                userID).stream().findFirst()
+                .orElseThrow(() -> error(HttpStatus.NOT_FOUND));
 
         // Only pending requests may be deleted
         if (!"pending".equals(request.status())) {
@@ -84,51 +78,45 @@ public class RequestDeletionService {
 
             // Retrieve document file paths
             storagePaths = jdbcTemplate.queryForList(
-                """
-                SELECT storagePath
-                FROM request_files
-                WHERE requestID = ?
-                """,
-                String.class,
-                requestID
-            );
+                    """
+                            SELECT storagePath
+                            FROM request_files
+                            WHERE requestID = ?
+                            """,
+                    String.class,
+                    requestID);
 
             // Delete attachment metadata
             jdbcTemplate.update(
-                "DELETE FROM request_files WHERE requestID = ?",
-                requestID
-            );
+                    "DELETE FROM request_files WHERE requestID = ?",
+                    requestID);
 
             // Delete document details
             detailRows = jdbcTemplate.update(
-                "DELETE FROM document_requests WHERE requestID = ?",
-                requestID
-            );
+                    "DELETE FROM document_requests WHERE requestID = ?",
+                    requestID);
 
         } else if ("report".equals(request.serviceType())) {
 
             // Retrieve report photo paths
             storagePaths = jdbcTemplate.queryForList(
-                """
-                SELECT storagePath
-                FROM report_photos
-                WHERE requestID = ?
-                """,
-                String.class,
-                requestID
-            );
+                    """
+                            SELECT storagePath
+                            FROM report_photos
+                            WHERE requestID = ?
+                            """,
+                    String.class,
+                    requestID);
 
             // Delete report photo metadata
             jdbcTemplate.update(
-                "DELETE FROM report_photos WHERE requestID = ?",
-                requestID
-            );
+                    "DELETE FROM report_photos WHERE requestID = ?",
+                    requestID);
 
             // Delete report details
             detailRows = jdbcTemplate.update(
-                "DELETE FROM reports WHERE requestID = ?",
-                requestID
-            );
+                    "DELETE FROM reports WHERE requestID = ?",
+                    requestID);
 
         } else {
             throw error(HttpStatus.CONFLICT);
@@ -140,21 +128,20 @@ public class RequestDeletionService {
 
         // Delete the parent request
         int rows = jdbcTemplate.update(
-            """
-            DELETE FROM user_service_requests
-            WHERE requestid = ?
-            AND userid = ?
-            AND status = 'pending'
-            AND EXISTS (
-                SELECT 1 FROM users
-                WHERE userID = ?
-                AND authority = 'user'
-            )
-            """,
-            requestID,
-            userID,
-            userID
-        );
+                """
+                        DELETE FROM user_service_requests
+                        WHERE requestid = ?
+                        AND userid = ?
+                        AND status = 'pending'
+                        AND EXISTS (
+                            SELECT 1 FROM users
+                            WHERE userID = ?
+                            AND authority = 'user'
+                        )
+                        """,
+                requestID,
+                userID,
+                userID);
 
         if (rows != 1) {
             throw error(HttpStatus.CONFLICT);
@@ -174,9 +161,8 @@ public class RequestDeletionService {
 
                 // Accept generated storage filenames only
                 if (storagePath == null ||
-                    !storagePath.matches(
-                        "[0-9a-fA-F-]{36}\\.(jpg|png|gif|webp|pdf)"
-                    )) {
+                        !storagePath.matches(
+                                "[0-9a-fA-F-]{36}\\.(jpg|png|gif|webp|pdf)")) {
 
                     complete = false;
                     logger.warn("Invalid stored filename during cleanup");
@@ -187,10 +173,9 @@ public class RequestDeletionService {
                 Path file = base.resolve(storagePath).normalize();
 
                 if (!file.startsWith(base) ||
-                    Files.isSymbolicLink(file) ||
-                    !Files.isRegularFile(
-                        file, LinkOption.NOFOLLOW_LINKS
-                    )) {
+                        Files.isSymbolicLink(file) ||
+                        !Files.isRegularFile(
+                                file, LinkOption.NOFOLLOW_LINKS)) {
 
                     complete = false;
                     logger.warn("Stored file unavailable for cleanup");

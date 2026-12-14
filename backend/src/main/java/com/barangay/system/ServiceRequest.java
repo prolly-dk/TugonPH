@@ -1,4 +1,5 @@
 package com.barangay.system;
+
 import java.time.LocalDate;
 
 public class ServiceRequest {
@@ -18,18 +19,19 @@ public class ServiceRequest {
         this.rejectReason = rejectReason;
     }
 
-    public ServiceRequest(){
+    public ServiceRequest() {
 
     }
 
-    public ServiceRequest(Long requestID, Long userID, String serviceType, String serviceItem, LocalDate dateFilled, String status){
+    public ServiceRequest(Long requestID, Long userID, String serviceType, String serviceItem, LocalDate dateFilled,
+            String status) {
         this.requestID = requestID;
         this.userID = userID;
         this.serviceType = serviceType;
         this.serviceItem = serviceItem;
         this.dateFiled = dateFilled;
         this.status = status;
-        
+
     }
 
     public Long getRequestID() {
@@ -80,5 +82,4 @@ public class ServiceRequest {
         this.status = status;
     }
 
-        
 }

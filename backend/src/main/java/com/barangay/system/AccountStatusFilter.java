@@ -22,35 +22,30 @@ public class AccountStatusFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(
-        HttpServletRequest request
-    ) {
+            HttpServletRequest request) {
 
         String path = request.getServletPath();
 
         return !path.startsWith("/api/") ||
-            path.equals("/api/auth/login");
+                path.equals("/api/auth/login");
     }
 
     @Override
     protected void doFilterInternal(
-        HttpServletRequest request,
-        HttpServletResponse response,
-        FilterChain filterChain
-    ) throws ServletException, IOException {
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain) throws ServletException, IOException {
 
         HttpSession session = request.getSession(false);
 
         if (session != null &&
-            session.getAttribute("profile")
-                instanceof AuthService.Profile profile) {
+                session.getAttribute("profile") instanceof AuthService.Profile profile) {
 
-            String role =
-                staffService.currentRole(profile.userID());
+            String role = staffService.currentRole(profile.userID());
 
-            boolean active =
-                "user".equals(role) ||
-                "staff".equals(role) ||
-                "admin".equals(role);
+            boolean active = "user".equals(role) ||
+                    "staff".equals(role) ||
+                    "admin".equals(role);
 
             if (!active) {
 
@@ -61,8 +56,7 @@ public class AccountStatusFilter extends OncePerRequestFilter {
                 response.setCharacterEncoding("UTF-8");
 
                 response.getWriter().write(
-                    "{\"error\":\"login.errors.unauthorized\"}"
-                );
+                        "{\"error\":\"login.errors.unauthorized\"}");
 
                 return;
             }

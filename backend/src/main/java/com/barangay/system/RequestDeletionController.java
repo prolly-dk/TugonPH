@@ -18,18 +18,16 @@ public class RequestDeletionController {
     private final StaffService staffService;
 
     public RequestDeletionController(
-        RequestDeletionService deletionService,
-        StaffService staffService
-    ) {
+            RequestDeletionService deletionService,
+            StaffService staffService) {
         this.deletionService = deletionService;
         this.staffService = staffService;
     }
 
     @DeleteMapping("/{id}")
     public Map<String, Object> delete(
-        @PathVariable("id") long id,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") long id,
+            HttpServletRequest request) {
 
         long userID = StaffController.requireUser(request);
 
@@ -37,38 +35,32 @@ public class RequestDeletionController {
 
         if (!"user".equals(role)) {
             throw new ResponseStatusException(
-                HttpStatus.FORBIDDEN,
-                "common.errors.generic"
-            );
+                    HttpStatus.FORBIDDEN,
+                    "common.errors.generic");
         }
 
         // Database transaction
-        List<String> storagePaths =
-            deletionService.deletePending(userID, id);
+        List<String> storagePaths = deletionService.deletePending(userID, id);
 
         // Database deletion has committed at this point
-        boolean cleanupComplete =
-            deletionService.cleanupFiles(storagePaths);
+        boolean cleanupComplete = deletionService.cleanupFiles(storagePaths);
 
         return Map.of(
-            "success", true,
-            "requestID", id,
-            "cleanupPending", !cleanupComplete
-        );
+                "success", true,
+                "requestID", id,
+                "cleanupPending", !cleanupComplete);
     }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> handleError(
-        ResponseStatusException e
-    ) {
+            ResponseStatusException e) {
 
         return ResponseEntity
-            .status(e.getStatusCode())
-            .body(Map.of(
-                "error",
-                e.getReason() == null
-                    ? "common.errors.generic"
-                    : e.getReason()
-            ));
+                .status(e.getStatusCode())
+                .body(Map.of(
+                        "error",
+                        e.getReason() == null
+                                ? "common.errors.generic"
+                                : e.getReason()));
     }
 }

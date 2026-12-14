@@ -23,26 +23,24 @@ public class NewsRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    private final RowMapper<News> rowMapper = (rs, rowNum) ->
-        new News(
+    private final RowMapper<News> rowMapper = (rs, rowNum) -> new News(
             rs.getLong("newsID"),
             rs.getString("headline"),
             rs.getString("summary"),
             rs.getString("body"),
             rs.getString("imageUrl"),
             rs.getString("imageAlt"),
-            rs.getObject("datePublished", LocalDate.class)
-        );
+            rs.getObject("datePublished", LocalDate.class));
 
     // READ ALL
     public List<News> findAll() {
 
         String sql = """
-            SELECT newsID, headline, summary, body,
-                   imageUrl, imageAlt, datePublished
-            FROM news
-            ORDER BY datePublished DESC, newsID DESC
-            """;
+                SELECT newsID, headline, summary, body,
+                       imageUrl, imageAlt, datePublished
+                FROM news
+                ORDER BY datePublished DESC, newsID DESC
+                """;
 
         return jdbcTemplate.query(sql, rowMapper);
     }
@@ -51,12 +49,12 @@ public class NewsRepository {
     public List<News> findLatest() {
 
         String sql = """
-            SELECT newsID, headline, summary, body,
-                   imageUrl, imageAlt, datePublished
-            FROM news
-            ORDER BY datePublished DESC, newsID DESC
-            LIMIT 3
-            """;
+                SELECT newsID, headline, summary, body,
+                       imageUrl, imageAlt, datePublished
+                FROM news
+                ORDER BY datePublished DESC, newsID DESC
+                LIMIT 3
+                """;
 
         return jdbcTemplate.query(sql, rowMapper);
     }
@@ -65,15 +63,15 @@ public class NewsRepository {
     public Optional<News> findByID(long newsID) {
 
         String sql = """
-            SELECT newsID, headline, summary, body,
-                   imageUrl, imageAlt, datePublished
-            FROM news
-            WHERE newsID = ?
-            """;
+                SELECT newsID, headline, summary, body,
+                       imageUrl, imageAlt, datePublished
+                FROM news
+                WHERE newsID = ?
+                """;
 
         return jdbcTemplate.query(sql, rowMapper, newsID)
-            .stream()
-            .findFirst();
+                .stream()
+                .findFirst();
     }
 
     // CREATE
@@ -81,21 +79,20 @@ public class NewsRepository {
     public long save(News news, long postedBy) {
 
         String sql = """
-            INSERT INTO news (
-                headline, summary, body,
-                imageUrl, imageAlt,
-                datePublished, postedBy
-            )
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """;
+                INSERT INTO news (
+                    headline, summary, body,
+                    imageUrl, imageAlt,
+                    datePublished, postedBy
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
 
         jdbcTemplate.update(connection -> {
 
             PreparedStatement ps = connection.prepareStatement(
-                sql, Statement.RETURN_GENERATED_KEYS
-            );
+                    sql, Statement.RETURN_GENERATED_KEYS);
 
             ps.setString(1, news.headline());
             ps.setString(2, news.summary());
@@ -113,8 +110,7 @@ public class NewsRepository {
 
         if (key == null) {
             throw new IllegalStateException(
-                "Failed to generate news ID"
-            );
+                    "Failed to generate news ID");
         }
 
         return key.longValue();
@@ -124,26 +120,25 @@ public class NewsRepository {
     public boolean update(long newsID, News news) {
 
         String sql = """
-            UPDATE news
-            SET headline = ?,
-                summary = ?,
-                body = ?,
-                imageUrl = ?,
-                imageAlt = ?,
-                datePublished = ?
-            WHERE newsID = ?
-            """;
+                UPDATE news
+                SET headline = ?,
+                    summary = ?,
+                    body = ?,
+                    imageUrl = ?,
+                    imageAlt = ?,
+                    datePublished = ?
+                WHERE newsID = ?
+                """;
 
         int rows = jdbcTemplate.update(
-            sql,
-            news.headline(),
-            news.summary(),
-            news.body(),
-            news.imageUrl(),
-            news.imageAlt(),
-            Date.valueOf(news.datePublished()),
-            newsID
-        );
+                sql,
+                news.headline(),
+                news.summary(),
+                news.body(),
+                news.imageUrl(),
+                news.imageAlt(),
+                Date.valueOf(news.datePublished()),
+                newsID);
 
         return rows > 0;
     }
@@ -152,9 +147,9 @@ public class NewsRepository {
     public boolean delete(long newsID) {
 
         String sql = """
-            DELETE FROM news
-            WHERE newsID = ?
-            """;
+                DELETE FROM news
+                WHERE newsID = ?
+                """;
 
         return jdbcTemplate.update(sql, newsID) > 0;
     }

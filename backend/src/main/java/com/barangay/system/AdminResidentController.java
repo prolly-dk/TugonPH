@@ -23,9 +23,8 @@ public class AdminResidentController {
     private final StaffService staffService;
 
     public AdminResidentController(
-        AdminResidentRepository repository,
-        StaffService staffService
-    ) {
+            AdminResidentRepository repository,
+            StaffService staffService) {
         this.repository = repository;
         this.staffService = staffService;
     }
@@ -44,8 +43,7 @@ public class AdminResidentController {
 
     private ResponseStatusException error(HttpStatus status) {
         return new ResponseStatusException(
-            status, "common.errors.generic"
-        );
+                status, "common.errors.generic");
     }
 
     private String clean(String value) {
@@ -58,9 +56,8 @@ public class AdminResidentController {
 
     // INPUT VALIDATION
     private ResidentData validate(
-        String id,
-        ResidentData resident
-    ) {
+            String id,
+            ResidentData resident) {
 
         String barangayID = normalizeID(id);
         String firstName = clean(resident.nameFirst());
@@ -69,39 +66,36 @@ public class AdminResidentController {
         String address = clean(resident.address());
 
         if (barangayID.isEmpty() ||
-            barangayID.length() > 13 ||
-            firstName.isEmpty() ||
-            firstName.length() > 100 ||
-            middleName.length() > 100 ||
-            lastName.isEmpty() ||
-            lastName.length() > 100 ||
-            address.isEmpty() ||
-            address.length() > 255) {
+                barangayID.length() > 13 ||
+                firstName.isEmpty() ||
+                firstName.length() > 100 ||
+                middleName.length() > 100 ||
+                lastName.isEmpty() ||
+                lastName.length() > 100 ||
+                address.isEmpty() ||
+                address.length() > 255) {
 
             throw error(HttpStatus.BAD_REQUEST);
         }
 
         return new ResidentData(
-            barangayID,
-            firstName,
-            middleName,
-            lastName,
-            address
-        );
+                barangayID,
+                firstName,
+                middleName,
+                lastName,
+                address);
     }
 
     // CREATE
     @PostMapping(consumes = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Object> create(
-        @RequestBody ResidentData body,
-        HttpServletRequest request
-    ) {
+            @RequestBody ResidentData body,
+            HttpServletRequest request) {
 
         requireAdmin(request);
 
-        ResidentData resident =
-            validate(body.brngyID(), body);
+        ResidentData resident = validate(body.brngyID(), body);
 
         try {
             repository.save(resident);
@@ -110,20 +104,16 @@ public class AdminResidentController {
         }
 
         return Map.of(
-            "success", true,
-            "brngyID", resident.brngyID()
-        );
+                "success", true,
+                "brngyID", resident.brngyID());
     }
 
     // READ ALL
     @GetMapping
     public List<ResidentData> readAll(
-        @RequestParam(name = "limit", defaultValue = "50")
-        int limit,
-        @RequestParam(name = "offset", defaultValue = "0")
-        int offset,
-        HttpServletRequest request
-    ) {
+            @RequestParam(name = "limit", defaultValue = "50") int limit,
+            @RequestParam(name = "offset", defaultValue = "0") int offset,
+            HttpServletRequest request) {
 
         requireAdmin(request);
 
@@ -137,33 +127,28 @@ public class AdminResidentController {
     // READ INDIVIDUAL
     @GetMapping("/{id}")
     public ResidentData read(
-        @PathVariable("id") String id,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") String id,
+            HttpServletRequest request) {
 
         requireAdmin(request);
 
         return repository.findByID(normalizeID(id))
-            .orElseThrow(() -> error(HttpStatus.NOT_FOUND));
+                .orElseThrow(() -> error(HttpStatus.NOT_FOUND));
     }
 
     // UPDATE
-    @PutMapping(
-        value = "/{id}",
-        consumes = "application/json"
-    )
+    @PutMapping(value = "/{id}", consumes = "application/json")
     public Map<String, Object> update(
-        @PathVariable("id") String id,
-        @RequestBody ResidentData body,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") String id,
+            @RequestBody ResidentData body,
+            HttpServletRequest request) {
 
         requireAdmin(request);
 
         String barangayID = normalizeID(id);
 
         if (!clean(body.brngyID()).isEmpty() &&
-            !barangayID.equals(normalizeID(body.brngyID()))) {
+                !barangayID.equals(normalizeID(body.brngyID()))) {
 
             throw error(HttpStatus.BAD_REQUEST);
         }
@@ -180,17 +165,15 @@ public class AdminResidentController {
         }
 
         return Map.of(
-            "success", true,
-            "brngyID", barangayID
-        );
+                "success", true,
+                "brngyID", barangayID);
     }
 
     // DELETE
     @DeleteMapping("/{id}")
     public Map<String, Object> delete(
-        @PathVariable("id") String id,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") String id,
+            HttpServletRequest request) {
 
         requireAdmin(request);
 
@@ -210,23 +193,20 @@ public class AdminResidentController {
         }
 
         return Map.of(
-            "success", true,
-            "brngyID", barangayID
-        );
+                "success", true,
+                "brngyID", barangayID);
     }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> handleError(
-        ResponseStatusException e
-    ) {
+            ResponseStatusException e) {
 
         return ResponseEntity
-            .status(e.getStatusCode())
-            .body(Map.of(
-                "error",
-                e.getReason() == null
-                    ? "common.errors.generic"
-                    : e.getReason()
-            ));
+                .status(e.getStatusCode())
+                .body(Map.of(
+                        "error",
+                        e.getReason() == null
+                                ? "common.errors.generic"
+                                : e.getReason()));
     }
 }

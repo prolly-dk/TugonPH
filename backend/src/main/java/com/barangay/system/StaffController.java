@@ -13,7 +13,10 @@ import java.util.Map;
 @RequestMapping("/api/staff/requests")
 public class StaffController {
     private final StaffService service;
-    public StaffController(StaffService service) { this.service = service; }
+
+    public StaffController(StaffService service) {
+        this.service = service;
+    }
 
     static long requireUser(HttpServletRequest request) {
         HttpSession session = request.getSession(false);
@@ -33,13 +36,15 @@ public class StaffController {
         return service.detail(requireUser(request), id);
     }
 
-    public record StatusRequest(Long request_id, String status, String reason) {}
+    public record StatusRequest(Long request_id, String status, String reason) {
+    }
 
     @PatchMapping(value = "/{id}/status", consumes = "application/json")
     public Map<String, Object> status(@PathVariable("id") long id, @RequestBody StatusRequest body,
-                                      HttpServletRequest request) {
+            HttpServletRequest request) {
         long actor = requireUser(request);
-        if (body.request_id() != null && body.request_id() != id) throw StaffService.error(HttpStatus.BAD_REQUEST);
+        if (body.request_id() != null && body.request_id() != id)
+            throw StaffService.error(HttpStatus.BAD_REQUEST);
         service.updateStatus(actor, id, body.status(), body.reason());
         return Map.of("success", true, "requestID", id, "status", body.status());
     }
@@ -47,6 +52,6 @@ public class StaffController {
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> error(ResponseStatusException e) {
         return ResponseEntity.status(e.getStatusCode()).body(Map.of("error",
-            e.getReason() == null ? "common.errors.generic" : e.getReason()));
+                e.getReason() == null ? "common.errors.generic" : e.getReason()));
     }
 }

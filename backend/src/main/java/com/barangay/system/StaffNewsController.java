@@ -20,21 +20,20 @@ public class StaffNewsController {
     private final StaffService staffService;
 
     public StaffNewsController(
-        NewsRepository newsRepository,
-        StaffService staffService
-    ) {
+            NewsRepository newsRepository,
+            StaffService staffService) {
         this.newsRepository = newsRepository;
         this.staffService = staffService;
     }
 
     public record NewsRequest(
-        String headline,
-        String summary,
-        String body,
-        String imageUrl,
-        String imageAlt,
-        LocalDate datePublished
-    ) {}
+            String headline,
+            String summary,
+            String body,
+            String imageUrl,
+            String imageAlt,
+            LocalDate datePublished) {
+    }
 
     // Check staff or admin authority
     private long requireStaff(HttpServletRequest request) {
@@ -45,9 +44,8 @@ public class StaffNewsController {
 
         if (!staffService.isStaff(role)) {
             throw new ResponseStatusException(
-                HttpStatus.FORBIDDEN,
-                "common.errors.generic"
-            );
+                    HttpStatus.FORBIDDEN,
+                    "common.errors.generic");
         }
 
         return userID;
@@ -59,16 +57,14 @@ public class StaffNewsController {
 
     private ResponseStatusException invalid() {
         return new ResponseStatusException(
-            HttpStatus.BAD_REQUEST,
-            "common.errors.generic"
-        );
+                HttpStatus.BAD_REQUEST,
+                "common.errors.generic");
     }
 
     private ResponseStatusException notFound() {
         return new ResponseStatusException(
-            HttpStatus.NOT_FOUND,
-            "common.errors.generic"
-        );
+                HttpStatus.NOT_FOUND,
+                "common.errors.generic");
     }
 
     // Validate news information
@@ -81,12 +77,12 @@ public class StaffNewsController {
         String imageAlt = clean(request.imageAlt());
 
         if (headline.isEmpty() || headline.length() > 255 ||
-            summary.isEmpty() || summary.length() > 500 ||
-            body.isEmpty() ||
-            body.getBytes(StandardCharsets.UTF_8).length > 60000 ||
-            imageUrl.length() > 512 ||
-            imageAlt.length() > 255 ||
-            request.datePublished() == null) {
+                summary.isEmpty() || summary.length() > 500 ||
+                body.isEmpty() ||
+                body.getBytes(StandardCharsets.UTF_8).length > 60000 ||
+                imageUrl.length() > 512 ||
+                imageAlt.length() > 255 ||
+                request.datePublished() == null) {
 
             throw invalid();
         }
@@ -96,15 +92,13 @@ public class StaffNewsController {
             try {
                 URI uri = URI.create(imageUrl);
 
-                boolean https =
-                    "https".equalsIgnoreCase(uri.getScheme()) &&
-                    uri.getHost() != null &&
-                    uri.getUserInfo() == null;
+                boolean https = "https".equalsIgnoreCase(uri.getScheme()) &&
+                        uri.getHost() != null &&
+                        uri.getUserInfo() == null;
 
-                boolean local =
-                    imageUrl.startsWith("/assets/") &&
-                    !imageUrl.contains("..") &&
-                    !imageUrl.contains("\\");
+                boolean local = imageUrl.startsWith("/assets/") &&
+                        !imageUrl.contains("..") &&
+                        !imageUrl.contains("\\");
 
                 if (!https && !local) {
                     throw invalid();
@@ -116,23 +110,21 @@ public class StaffNewsController {
         }
 
         return new News(
-            null,
-            headline,
-            summary,
-            body,
-            imageUrl.isEmpty() ? null : imageUrl,
-            imageAlt.isEmpty() ? null : imageAlt,
-            request.datePublished()
-        );
+                null,
+                headline,
+                summary,
+                body,
+                imageUrl.isEmpty() ? null : imageUrl,
+                imageAlt.isEmpty() ? null : imageAlt,
+                request.datePublished());
     }
 
     // CREATE
     @PostMapping(consumes = "application/json")
     @ResponseStatus(HttpStatus.CREATED)
     public Map<String, Object> create(
-        @RequestBody NewsRequest body,
-        HttpServletRequest request
-    ) {
+            @RequestBody NewsRequest body,
+            HttpServletRequest request) {
 
         long userID = requireStaff(request);
 
@@ -141,34 +133,28 @@ public class StaffNewsController {
         long newsID = newsRepository.save(news, userID);
 
         return Map.of(
-            "success", true,
-            "newsID", newsID
-        );
+                "success", true,
+                "newsID", newsID);
     }
 
     // READ
     @GetMapping("/{id}")
     public News read(
-        @PathVariable("id") long id,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") long id,
+            HttpServletRequest request) {
 
         requireStaff(request);
 
         return newsRepository.findByID(id)
-            .orElseThrow(() -> notFound());
+                .orElseThrow(() -> notFound());
     }
 
     // UPDATE
-    @PutMapping(
-        value = "/{id}",
-        consumes = "application/json"
-    )
+    @PutMapping(value = "/{id}", consumes = "application/json")
     public Map<String, Object> update(
-        @PathVariable("id") long id,
-        @RequestBody NewsRequest body,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") long id,
+            @RequestBody NewsRequest body,
+            HttpServletRequest request) {
 
         requireStaff(request);
 
@@ -179,17 +165,15 @@ public class StaffNewsController {
         }
 
         return Map.of(
-            "success", true,
-            "newsID", id
-        );
+                "success", true,
+                "newsID", id);
     }
 
     // DELETE
     @DeleteMapping("/{id}")
     public Map<String, Object> delete(
-        @PathVariable("id") long id,
-        HttpServletRequest request
-    ) {
+            @PathVariable("id") long id,
+            HttpServletRequest request) {
 
         requireStaff(request);
 
@@ -198,23 +182,20 @@ public class StaffNewsController {
         }
 
         return Map.of(
-            "success", true,
-            "newsID", id
-        );
+                "success", true,
+                "newsID", id);
     }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> handleError(
-        ResponseStatusException e
-    ) {
+            ResponseStatusException e) {
 
         return ResponseEntity
-            .status(e.getStatusCode())
-            .body(Map.of(
-                "error",
-                e.getReason() == null
-                    ? "common.errors.generic"
-                    : e.getReason()
-            ));
+                .status(e.getStatusCode())
+                .body(Map.of(
+                        "error",
+                        e.getReason() == null
+                                ? "common.errors.generic"
+                                : e.getReason()));
     }
 }

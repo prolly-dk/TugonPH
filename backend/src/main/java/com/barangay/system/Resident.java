@@ -23,6 +23,7 @@ public class Resident {
     public String getBrngyID() {
         return brngyID;
     }
+
     public void setBrngyID(String brngyID) {
         this.brngyID = brngyID;
     }
@@ -30,6 +31,7 @@ public class Resident {
     public String getNameFirst() {
         return nameFirst;
     }
+
     public void setNameFirst(String nameFirst) {
         this.nameFirst = nameFirst;
     }
@@ -37,6 +39,7 @@ public class Resident {
     public String getNameMiddle() {
         return nameMiddle;
     }
+
     public void setNameMiddle(String nameMiddle) {
         this.nameMiddle = nameMiddle;
     }
@@ -44,6 +47,7 @@ public class Resident {
     public String getNameLast() {
         return nameLast;
     }
+
     public void setNameLast(String nameLast) {
         this.nameLast = nameLast;
     }
@@ -51,6 +55,7 @@ public class Resident {
     public String getAddress() {
         return address;
     }
+
     public void setAddress(String address) {
         this.address = address;
     }
