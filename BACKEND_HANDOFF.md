@@ -1,10 +1,10 @@
 # Tugon – Backend handoff for the frontend
 
-Updated: December 13, 2026 (Day 2)
+Updated: December 14, 2026 (Day 3)
 
-The core backend APIs are working. I tested registration, email/phone login, profile, document requests, reports, file access, staff status changes and news through PowerShell with the actual TiDB database. Frontend integration and final QA are next.
+The core backend APIs are working. I tested registration, email/phone login, profile, document requests, reports, file access, staff status changes and news through PowerShell with the actual TiDB database. I also added account management, admin resident management, staff news management, the finished document status and removal of completed requests from the resident main page. We decided to keep submitted transaction records and their attachments in the database instead of permanently deleting them. Frontend integration, hosting and final QA are next.
 
-Branch: `backEnd`. Staff batch pushed in `c8f6ba9`; the news and revised auth files are ready for the next commit.
+Branch: `backEnd`. The latest revisions, including removal of the permanent request deletion endpoint, have been pushed as reported. Use the latest branch for integration. The exact latest commit hash has not been rechecked in this handoff.
 
 **Note:** The JSON payloads, sample data and JavaScript examples in this handoff are AI-generated for reference. The API details are based on the current backend implementation. The JS examples haven't been tested on the frontend yet.
 
@@ -15,23 +15,28 @@ All Java files are under `backend/src/main/java/com/barangay/system/`.
 | File | What it handles |
 |---|---|
 | `AuthController.java` | Signup, login, session/profile retrieval and logout endpoints |
-| `AuthService.java` | Input validation, resident verification and BCrypt password hashing |
+| `AuthService.java` | Input validation, resident verification, BCrypt password hashing and login checks |
+| `AccountController.java`, `AccountStatusFilter.java` | Account contact/password updates, logical deactivation and session checks |
 | `Resident.java`, `ResidentRepository.java` | Resident records and Barangay ID lookup |
+| `AdminResidentController.java`, `AdminResidentRepository.java` | Admin-only resident CRUD |
 | `User.java`, `UserRepository.java` | User accounts, account lookup and registration |
 | `ServiceRequest.java`, `ServiceRequestRepository.java` | Request ID generation, request records and status updates |
 | `DocumentRequest.java`, `DocumentRequestRepository.java` | Document request details |
 | `Report.java`, `ReportRepository.java` | Issue report details |
-
 | `RequestController.java`, `RequestService.java` | Resident request list/details, document drafts, report and document submission |
 | `FileStorageService.java`, `FileController.java` | Private uploads and authorized file access |
 | `StaffController.java`, `StaffService.java` | Handle dashboard, case details and status changes |
-| `News.java`, `NewsRepository.java`, `NewsController.java` | Public news retrieval |
+| `News.java`, `NewsRepository.java`, `NewsController.java` | Public news retrieval and news database operations |
+| `StaffNewsController.java` | Staff/admin news creation, detail, editing and deletion |
+| `RequestVisibilityController.java` | Hide finished documents and resolved reports from the owner’s main page |
+
+
 
 ## 2. Running the backend
 
-Java 21, Spring Boot, Maven and JdbcTemplate. Database: TiDB Cloud (`tugon_database`).
+Java 21, Spring Boot 4.1.2, Maven and JdbcTemplate. Database: TiDB Cloud (`tugon_database`).
 
-Set `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` in the terminal before running the backend. I'll share the connection details privately if needed.
+Set `DB_URL`, `DB_USERNAME` and `DB_PASSWORD` in the same terminal before running the backend. I'll share the connection details privately if needed. Use the configured TLS database connection. If the database already has the `hiddenFromUser` column, do not run the migration again.
 
 ```powershell
 cd C:\TugonPH\backend
@@ -50,7 +55,7 @@ These are the current database tables, including the changes made after the orig
 |---|---|
 | `residents` | `brngyID` (PK, VARCHAR(13)), `nameFirst`, `nameMiddle`, `nameLast`, `address` |
 | `users` | `userID` (PK, BIGINT AUTO_INCREMENT), `authority`, `brngyID` (unique FK to residents), `emailAddress` (unique), `phoneNumber` (unique), `password`, `nameFirst`, `nameMiddle`, `nameLast`, `address` |
-| `user_service_requests` | `requestid` (PK, BIGINT), `userid` (FK to users), `servicetype`, `serviceitem`, `datefiled`, `status`, `rejectReason` |
+| `user_service_requests` | `requestid` (PK, BIGINT), `userid` (FK to users), `servicetype`, `serviceitem`, `datefiled`, `status`, `rejectReason`, `hiddenFromUser` |
 | `document_requests` | `requestID` (PK/FK to user_service_requests), `documentType`, `purpose`, `purposeOther`, `nameFirst`, `nameMiddle`, `nameLast`, `address`, `age`, `sex`, `birthDate` |
 | `reports` | `requestID` (PK/FK to user_service_requests), `reportTitle`, `reportTitleOther`, `description`, `location` |
 | `request_files` | `fileID` (PK, BIGINT AUTO_INCREMENT), `requestID` (FK to document_requests), `fileType`, `fileName`, `storagePath`, `mimeType`, `fileSize`, `uploadedAt` |
@@ -60,11 +65,22 @@ These are the current database tables, including the changes made after the orig
 Changes to take note of:
 
 - `userID` is numeric now, not a four-digit string. `nameFB` was removed. Passwords are stored as BCrypt hashes.
-- `user_service_requests`: all fields except `rejectReason` are required. Default status is `pending`. `rejectReason` is nullable and has a maximum of 500 characters.
+- `user_service_requests`: all fields except `rejectReason` are required. Default status is `pending`. `rejectReason` is nullable and has a maximum of 500 characters. `hiddenFromUser` is BOOLEAN NOT NULL DEFAULT FALSE (0 = visible, 1 = hidden from the resident list). Hiding never changes the status or deletes the request, document/report details or attachments.
+- `finished` is the final document status after collection. `readyForPickup` is no longer final. `resolved` is still final for reports.
+- `users.authority` may also be `disabled` for deactivated resident accounts. Disabled accounts retain their IDs, contact details and database relationships but cannot log in. Their existing sessions are rejected on subsequent authenticated API requests.
 - `request_id_seq` generates request IDs starting at `10000010`, incrementing by 1. Use the ID returned by the backend instead of generating one in JS. IDs can have gaps.
 - `document_requests.nameMiddle` defaults to an empty string. `purpose` and `purposeOther` are nullable. `reports.reportTitleOther` is nullable.
 - File metadata now has its own ID, original filename, storage path, MIME type, file size (bytes) and upload timestamp. The actual files are stored separately from the database.
 - The old dummy request records were cleared because their user IDs and request IDs didn't match. The residents and users tables were kept. The CSVs weren't imported; we'll generate new test data instead. The old news author IDs `1001` and `1002` don't exist in the current users table.
+
+The visibility migration is in `request_visibility_migration.sql`:
+
+```sql
+ALTER TABLE user_service_requests
+ADD COLUMN hiddenFromUser BOOLEAN NOT NULL DEFAULT FALSE;
+```
+
+This has already been applied to our shared TiDB database. For a fresh installation, include the column in the schema or apply the migration once, not both.
 
 ## 4. Authentication
 
@@ -78,6 +94,10 @@ These endpoints are ready for integration. All POST requests below accept JSON (
 | POST | `/api/auth/login` | Profile object |
 | GET | `/api/auth/me` | Profile object |
 | POST | `/api/auth/logout` | `{"success":true}` |
+| GET | `/api/auth/account` | Current account contact details and authority |
+| PUT | `/api/auth/profile` | `{"success":true}` |
+| PUT | `/api/auth/password` | `{"success":true,"loginRequired":true}` |
+| DELETE | `/api/auth/account` | `{"success":true,"deactivated":true}` |
 
 ### Sign up – step 1 (`pages/signup.html`)
 
@@ -139,7 +159,7 @@ On success, go to `signup_finished.html`. The user needs to log in separately.
 }
 ```
 
-`login` accepts either email or phone number. Invalid credentials return HTTP 401. Successful login returns the profile and sets the session cookie.
+`login` accepts either email or phone number. Invalid credentials or a disabled account return HTTP 401. Successful login returns the profile and sets the session cookie.
 
 Example successful response:
 
@@ -221,12 +241,79 @@ If the response is 401, redirect to `login.html`. The backend session timeout is
 
 Send `{}` as JSON. On success, redirect to the landing page. The session is invalidated; another call to `/api/auth/me` returns 401.
 
+### Account management
+
+These endpoints are available on the backend. There is no assumption that the corresponding account settings UI already exists.
+
+`GET /api/auth/account`
+
+```json
+{
+    "userID": 60005,
+    "emailAddress": "example@example.com",
+    "phoneNumber": "09000000001",
+    "authority": "user"
+}
+```
+
+The password and password hash are never returned. This endpoint uses the current account in the database instead of accepting a user ID from the frontend.
+
+`PUT /api/auth/profile`
+
+```json
+{
+    "email": "updated@example.com",
+    "phone": "09000000002",
+    "currentPassword": "ExamplePassword123!"
+}
+```
+
+Updates email and phone only. The current password is required. Contact details are normalized and checked for duplicates. A duplicate returns 409. This does not change the resident's Barangay ID, official names or address. Email/phone ownership verification is not implemented.
+
+`PUT /api/auth/password`
+
+```json
+{
+    "currentPassword": "ExamplePassword123!",
+    "newPassword": "DifferentExamplePassword456!",
+    "confirmPassword": "DifferentExamplePassword456!"
+}
+```
+
+The new password must match the confirmation, be at least 8 characters and no more than 72 UTF-8 bytes. On success, the current session is invalidated. Redirect to login and do not store either password. Other sessions are not automatically revoked by a password change in the current implementation.
+
+`DELETE /api/auth/account`
+
+```json
+{
+    "currentPassword": "ExamplePassword123!"
+}
+```
+
+This is logical account deletion for normal resident accounts, not SQL DELETE. Ask for confirmation before calling this endpoint. On success, the account is set to `authority: "disabled"`, the current session is invalidated and other existing sessions are blocked on their next authenticated API request. The account cannot log in again. Its service requests and database relationships remain. Staff/admin cannot use this self-deactivation endpoint. No reactivation or re-registration flow is available for a disabled account; its unique contact and Barangay ID fields remain reserved.
+
+AI-generated JS example for account deactivation (only call after confirmation and password entry):
+
+```javascript
+const response = await fetch('/api/auth/account', {
+    method: 'DELETE',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ currentPassword })
+});
+if (response.ok) location.href = '/pages/login.html';
+// Otherwise display the returned error key or a generic error.
+```
+
+Tested: account creation/read, contact updates, duplicate email rejection, password change to a different password, old password rejection, session invalidation, deactivation and blocked login/second session. Account test data was fictional.
+
 ## 5. Resident request tracking (`main_page.html`)
 
 | Method | Endpoint | Success response |
 |---|---|---|
-| GET | `/api/requests` | Array of the logged-in user's requests, newest first |
+| GET | `/api/requests` | Array of the logged-in user's visible requests, newest first |
 | GET | `/api/requests/{id}` | Object with `request` and either `document` or `report` |
+| PATCH | `/api/requests/{id}/hide` | `{"success":true,"requestID":10000012,"hiddenFromUser":true}` |
 
 Example list item (AI-generated example based on the tested response):
 
@@ -245,6 +332,34 @@ Example list item (AI-generated example based on the tested response):
 Use `serviceType`, `serviceItem`, `dateFiled` and `status` to populate the resident's list. Translate status values in JS if needed. `rejectReason` is available if rejected, even if the current resident UI doesn't display it. IDs are numbers and can have gaps. Dates are `YYYY-MM-DD`; request filing dates use Asia/Manila.
 
 The backend gets the owner from the session, not a submitted user ID. Another resident's request returns 404. Resident detail doesn't currently include file metadata; the staff detail endpoint does. The HTTP response for list endpoints is a JSON array, not a `value`/`Count` wrapper (PowerShell may display it that way).
+
+### Remove completed items from the main page
+
+Use a Remove button only for a report with `status: "resolved"` or a document request with `status: "finished"`. A document with `readyForPickup` is still waiting for collection and must remain visible.
+
+`PATCH /api/requests/{id}/hide`
+
+No JSON body is required. The backend checks the signed-in owner, current role and request status. A missing request or one owned by another resident returns 404. An ineligible status returns 409. Staff/admin cannot use this resident action (403). Repeating the hide action on an already hidden eligible request succeeds.
+
+AI-generated JS example:
+
+```javascript
+async function hideRequest(requestID) {
+    const response = await fetch(`/api/requests/${requestID}/hide`, {
+        method: 'PATCH', credentials: 'include'
+    });
+    if (!response.ok) {
+        // Display the error and leave the item visible.
+        return false;
+    }
+    return true;
+}
+// After success, reload GET /api/requests or remove the item from the list.
+```
+
+The hidden item is excluded from `GET /api/requests` even after a reload or another login. The owner's direct detail endpoint is unchanged. Staff Handle still returns all requests and can open their details/files. No data or physical files are deleted. There is no cancellation, unhide or permanent request deletion API in the agreed scope. Do not wire the Remove button to DELETE `/api/requests/{id}` (that endpoint was removed).
+
+Tested with the fictional resolved report and finished document: the resident list showed only the remaining rejected report, the staff list still contained all three records, and the attachment metadata remained in TiDB.
 
 ## 6. Document requests (`document_request.html`, `document_details.html`)
 
@@ -357,7 +472,7 @@ Signup always creates `authority: "user"`. Staff/admin accounts are provisioned 
 
 ### Handle dashboard
 
-The list returns the same fields as the resident request list plus `senderName`. Filter locally by `serviceType` and `status`. Done includes `resolved` and `readyForPickup`; rejected is separate. Use `handle_details.html?id=<requestID>` for the details link.
+The list returns the same fields as the resident request list plus `senderName`. Filter locally by `serviceType` and `status`. For the updated filters, Done should include `resolved` and `finished`; `readyForPickup` should remain a separate waiting-for-collection state. Rejected is separate. Keep hidden requests in staff results and counts. No separate statistics dashboard is needed; filter/count the existing list in JS. Use `handle_details.html?id=<requestID>` for the details link.
 
 ### Handle details
 
@@ -422,11 +537,42 @@ Send JSON to `PATCH /api/staff/requests/{id}/status`.
 | `pending` | `viewed`, `rejected` |
 | `viewed` | `inProcess`, `rejected` |
 | `inProcess` | `resolved` (reports), `readyForPickup` (documents), `rejected` |
-| `resolved`, `readyForPickup`, `rejected` | None (final) |
+| `readyForPickup` (documents only) | `finished` |
+| `resolved`, `finished`, `rejected` | None (final) |
+
+After the resident collects a document, staff/admin send `{"status":"finished"}` to the existing status endpoint. Add `finished` to the status labels/translations, staff action menu, confirmation panel and filters. Do not mark reports as finished. Do not show the finish action to residents.
 
 Rejection requires a nonblank reason up to 500 characters. Invalid transitions return 400. Concurrent stale updates can return 409; reload the current status instead of blindly retrying. The backend checks the old status in the UPDATE. On success reload the details/list. Do not update the UI as successful before the server responds.
 
-Tested the full report and document lifecycles, invalid transitions, rejection with/without reason, and persistence in TiDB. A normal user received 403 on the staff list. Admin is accepted by the code but not separately tested yet.
+Tested the full report and document lifecycles including the new `readyForPickup` to `finished` transition, invalid transitions, rejection with/without reason, and persistence in TiDB. A normal user received 403 on the staff list. Admin is accepted by the code; separate admin request handling still needs browser QA.
+
+### Admin resident records
+
+These endpoints manage the official resident registry, not service requests. They are admin-only, not regular staff endpoints. No resident management page is assumed to exist in the current frontend.
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/admin/residents` | Add a resident record |
+| GET | `/api/admin/residents?limit=20&offset=0` | List resident records |
+| GET | `/api/admin/residents/{brngyID}` | Retrieve a resident |
+| PUT | `/api/admin/residents/{brngyID}` | Update an unlinked resident record |
+| DELETE | `/api/admin/residents/{brngyID}` | Delete an unlinked resident record |
+
+Example POST/PUT fields (AI-generated):
+
+```json
+{
+    "brngyID": "DEMO-NEW-001",
+    "nameFirst": "Example",
+    "nameMiddle": "",
+    "nameLast": "Resident",
+    "address": "Demo Test Street"
+}
+```
+
+IDs are normalized to uppercase and limited to 13 characters. First and last names are required; middle name may be blank. Names are limited to 100 characters and address to 255. A PUT must not change the Barangay ID in the URL. List pagination accepts limit 1–100 and nonnegative offset. Duplicate IDs return 409, and records already linked to a user account (including a disabled account) cannot be updated/deleted through these endpoints (409). Missing IDs return 404. Ordinary residents and staff are not authorized (403).
+
+Tested admin create/read/list/update/delete, duplicate ID protection and database preservation using fictional records. Confirm the exact response envelope against the latest Java source/API before building the admin UI.
 
 ## 9. File retrieval
 
@@ -462,7 +608,33 @@ Public endpoints, no login required. Sorted by `datePublished` descending, then 
 }
 ```
 
-Use the returned array and a fallback image when imageUrl is null. Empty table returns `[]`. Full article body is already included. No separate news detail endpoint or publishing/edit/delete endpoint yet. Tested with zero records and four AI-generated demo articles; latest endpoint returned exactly three.
+Use the returned array and a fallback image when imageUrl is null. Empty table returns `[]`. Full article body is already included. The public list already contains the full article body. Tested with zero records and four AI-generated demo articles; latest endpoint returned exactly three.
+
+### Staff/admin news management
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/staff/news` | Create news (201, success and generated newsID) |
+| GET | `/api/staff/news/{id}` | Retrieve one article |
+| PUT | `/api/staff/news/{id}` | Edit news |
+| DELETE | `/api/staff/news/{id}` | Permanently delete news |
+
+Example news input (AI-generated; confirm field names with the latest StaffNewsController before frontend wiring):
+
+```json
+{
+    "headline": "[DEMO] Barangay announcement",
+    "summary": "Sample announcement summary",
+    "body": "Sample announcement details.",
+    "imageUrl": null,
+    "imageAlt": null,
+    "datePublished": "2026-12-14"
+}
+```
+
+The signed-in staff/admin user supplies `postedBy` through the session, not through browser input. Headline and summary are limited to 255 and 500 characters; body is limited to 60,000 UTF-8 bytes. Optional image URLs must be HTTPS or local `/assets/` paths. A publication date is required. News image upload is not implemented. News deletion is actual SQL DELETE and is separate from service request hiding.
+
+Tested news create/read/update/delete, a deleted article returning 404, unauthenticated deletion returning 401 and resident deletion returning 403. The staff news management UI is not assumed to be implemented. Public news pages keep using the existing read endpoints.
 
 ## 11. Error handling and frontend notes
 
@@ -470,13 +642,14 @@ Handled errors usually return `{"error":"translation.key"}`. Use the correct `.a
 
 | Status | Meaning |
 |---|---|
-| 200 | Successful read, signup step or update |
-| 201 | Document/report created |
+| 200 | Successful read, signup step, update, hide or deactivation |
+| 201 | Document/report or staff news created |
 | 400 | Invalid fields, missing draft/requirements, invalid transition or rejection reason |
 | 401 | Invalid login or missing/expired session |
-| 403 | Staff role required |
+| 403 | Account role does not permit this action |
 | 404 | Missing resource or resource not owned by the resident |
-| 409 | Conflicting concurrent status update |
+| 409 | Conflicting update, duplicate contact/ID, linked resident restriction or ineligible hide action |
+| 405 | HTTP method not supported (e.g. old permanent request DELETE route) |
 | 413 | Multipart size limit exceeded (some file validation paths return 400 instead) |
 | 5xx/network failure | Generic server/connection error |
 
@@ -486,11 +659,12 @@ Use relative API URLs and `credentials: 'include'` for session endpoints. Prefer
 
 ## 12. Remaining work / QA
 
-- Connect all frontend pages and test actual browser signup/login, profile, document/report forms, staff Handle, files and news. Test expiry/logout and confirm error translations.
-- Retest complete signup using the new two-field contact payload, and test other document categories, invalid file types, oversized files, file ownership/unauthenticated access, separate admin account, concurrent status updates and database rollback. Current tests are manual API tests, not a complete automated suite.
-- Create fresh pending demo requests for a live status demonstration. The existing three test requests are terminal: 10000010 resolved, 10000011 rejected, 10000012 readyForPickup. All are fictional. Use fresh private demo passwords; do not share database credentials in Git or documentation.
-- Set up the same-origin hosting environment, persistent private file storage and backups. Remove obsolete prototype endpoints before exposing the application. The temporary DatabaseController has already been removed locally. Review `Agent.java` separately.
-- Before public deployment, add appropriate rate limiting, CSRF protection, HTTPS/secure cookies, least-privilege database access and stronger identity verification. Rotate any exposed credentials. Barangay ID/name matching alone is not proof of identity. Do not use real IDs or resident records for public testing.
-- Not implemented: email/phone ownership verification, password recovery, profile picture upload, news publishing, separate staff assignment/messaging workflow, SMS, AI assistant and face liveness. No payment processing. Keep these separate from the tested request lifecycle.
+- Connect all frontend pages and test actual browser signup/login, profile, document/report forms, staff Handle, files and news. Test expiry/logout and confirm error translations. Add the new `finished` and Remove behavior to the current frontend branch. Account settings, admin registry and news editing UI should only be added if agreed with Dan.
+- Core API tests passed for the main request lifecycle, account operations, news CRUD, resident CRUD and hiding. Other document categories, invalid file types, oversized files, file ownership/unauthenticated access, separate admin request handling, concurrent status changes and database rollback still need QA. Current tests are manual API tests, not a complete automated suite.
+- Create fresh pending fictional demo requests for a live status demonstration. The original three demo requests are now 10000010 resolved (hidden), 10000011 rejected (visible), 10000012 finished (hidden); staff still sees all three. Use fresh private demo passwords. Do not share database credentials in Git or documentation.
+- The submitted request DELETE endpoint was removed and pushed as reported. Confirm on the running latest build that authenticated DELETE `/api/requests/{id}` is not supported and records/files remain. Do not use a destructive test against real records. Independent replacement/deletion of submitted attachments and cancellation are out of scope.
+- Set up same-origin hosting, persistent private file storage and backups. Before public deployment, add appropriate rate limiting, CSRF protection, HTTPS/secure cookies, least-privilege database access and stronger identity verification. Rotate any exposed credentials. Barangay ID/name matching alone is not proof of identity. Do not use real IDs or resident records for public testing.
+- Update the academic CRUD table and schema reference to include `hiddenFromUser`, `finished` and logical account deletion. Hiding completed requests is SQL UPDATE, not physical SQL DELETE. News deletion and restricted unlinked resident deletion demonstrate actual DELETE. File uploads/retrieval remain create/read only.
+- Not implemented or not approved for this scope: email/phone ownership verification, password recovery, profile picture upload, separate staff assignment/messaging workflow, SMS, AI assistant, face liveness, separate statistics dashboard, status history and notifications. No payment processing. Do not assume these are frontend requirements unless agreed with Dan.
 
-The core API contracts above are ready for frontend integration. This handoff is based on the backend source and manual API test results; the JS examples are reference snippets, not a tested frontend implementation.
+The core API contracts above are ready for frontend integration. This handoff is based on the December 13 handoff, the December 14 code and manual API test results shared in our chats. The latest repository contents and frontend browser behavior have not been independently rechecked; confirm new admin/news response envelopes and migration placement against the pushed branch. The JS examples are reference snippets, not a tested frontend implementation.
