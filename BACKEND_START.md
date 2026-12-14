@@ -4,7 +4,8 @@ What must be true before the Spring Boot backend in `backend/` will start and wo
 
 ## 1. Branch and code
 
-- [ ] **Bring in the latest backend first.** `origin/backEnd` is ahead of this branch (Day 3 handoff, "Prepare Spring Boot backend for cloud deployment"). Your `js/api.js` already calls endpoints that exist only there, such as `GET /api/news/latest` and `PATCH /api/requests/{id}/hide`. On the old backend they return 404.
+- [x] **Latest backend is on this branch.** Commit `3813a4e` brought in `origin/backEnd` up to `8872d55` ("Prepare Spring Boot backend for cloud deployment"), so every endpoint `js/api.js` calls exists.
+- [ ] **Check again before each session**, in case `backEnd` moved on:
   ```powershell
   git fetch origin
   git diff --stat HEAD origin/backEnd -- backend
@@ -74,7 +75,7 @@ Tested on 14 Dec 2026 (with a dummy database): `/`, `/pages/login.html` and `/js
 
 ## 7. Before each test session, in short
 
-1. `backend/` is in sync with `origin/backEnd`.
+1. `backend/` is still in sync with `origin/backEnd` (it is as of `3813a4e`).
 2. JDK 21+ is installed.
 3. `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` are set in the current window.
 4. Port 8080 is free.
