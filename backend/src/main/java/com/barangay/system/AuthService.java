@@ -244,6 +244,13 @@ public class AuthService {
             clean(user.getNameLast())
         ).trim().replaceAll("\\s+", " ");
 
+        if ("disabled".equals(user.getAuthority())) {
+            throw new ResponseStatusException(
+                HttpStatus.UNAUTHORIZED,
+                "login.errors.invalid"
+        );
+}
+
        return new Profile(
             user.getUserID(),
             user.getAuthority(),
