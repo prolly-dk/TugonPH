@@ -34,11 +34,6 @@
       "generic": "Something went wrong. Please try again",
       "fileTooBig": "A file is larger than 5 MB. Please choose a smaller one"
     },
-    "social": {
-      "google": "Continue with Google",
-      "facebook": "Continue with Facebook",
-      "or": "or"
-    },
     "footer": {
       "logoAlt": "Tugon – Barangay Manuyo Tres Online Service Desk",
       "aboutUs": "About Us",
