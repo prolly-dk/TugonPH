@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
 
 @Service
@@ -112,8 +113,9 @@ public class StaffService {
         return result;
     }
 
-    public void updateStatus(long actorID, long id, String status, String reason) {
-        requireStaff(actorID);
+    @Transactional
+    public void updateStatus(long actorID, long id,
+            String status, String reason) {
         ServiceRequest parent = find(id);
         if (status == null)
             throw error(HttpStatus.BAD_REQUEST);
@@ -156,6 +158,18 @@ public class StaffService {
                 """, status, rejectReason, id, expected, actorID);
         if (changed != 1)
             throw error(HttpStatus.CONFLICT);
+
+        jdbc.update("""
+                INSERT INTO notifications (
+                    userID,
+                    requestID,
+                    notificationType
+                )
+                VALUES (?, ?, ?)
+                """,
+                parent.getUserID(),
+                id,
+                status);
     }
 
     static ResponseStatusException error(HttpStatus status) {

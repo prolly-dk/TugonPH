@@ -1,6 +1,6 @@
 # Tugon – Backend handoff for the frontend
 
-Updated: December 14, 2026 (Day 3)
+Updated: December 15, 2026
 
 The core backend APIs are working. I tested registration, email/phone login, profile, document requests, reports, file access, staff status changes and news through PowerShell with the actual TiDB database. I also added account management, admin resident management, staff news management, the finished document status and removal of completed requests from the resident main page. We decided to keep submitted transaction records and their attachments in the database instead of permanently deleting them. Frontend integration, hosting and final QA are next.
 
@@ -657,14 +657,47 @@ Auth error examples: `signup.errors.invalidEmail`, `signup.errors.invalidPhone`,
 
 Use relative API URLs and `credentials: 'include'` for session endpoints. Prefer serving the frontend and backend from the same origin. Separate-origin hosting needs deliberate CORS and cookie configuration. Render returned user content with textContent rather than inserting it as HTML. Disable submit buttons during requests and handle failures without losing inputs where possible. The frontend should check `/api/auth/me` on signed-in pages and redirect appropriately; server-side permissions remain authoritative.
 
-## 12. Remaining work / QA
+## 12. Notification
 
-- Connect all frontend pages and test actual browser signup/login, profile, document/report forms, staff Handle, files and news. Test expiry/logout and confirm error translations. Add the new `finished` and Remove behavior to the current frontend branch. Account settings, admin registry and news editing UI should only be added if agreed with Dan.
-- Core API tests passed for the main request lifecycle, account operations, news CRUD, resident CRUD and hiding. Other document categories, invalid file types, oversized files, file ownership/unauthenticated access, separate admin request handling, concurrent status changes and database rollback still need QA. Current tests are manual API tests, not a complete automated suite.
-- Create fresh pending fictional demo requests for a live status demonstration. The original three demo requests are now 10000010 resolved (hidden), 10000011 rejected (visible), 10000012 finished (hidden); staff still sees all three. Use fresh private demo passwords. Do not share database credentials in Git or documentation.
-- The submitted request DELETE endpoint was removed and pushed as reported. Confirm on the running latest build that authenticated DELETE `/api/requests/{id}` is not supported and records/files remain. Do not use a destructive test against real records. Independent replacement/deletion of submitted attachments and cancellation are out of scope.
-- Set up same-origin hosting, persistent private file storage and backups. Before public deployment, add appropriate rate limiting, CSRF protection, HTTPS/secure cookies, least-privilege database access and stronger identity verification. Rotate any exposed credentials. Barangay ID/name matching alone is not proof of identity. Do not use real IDs or resident records for public testing.
-- Update the academic CRUD table and schema reference to include `hiddenFromUser`, `finished` and logical account deletion. Hiding completed requests is SQL UPDATE, not physical SQL DELETE. News deletion and restricted unlinked resident deletion demonstrate actual DELETE. File uploads/retrieval remain create/read only.
-- Not implemented or not approved for this scope: email/phone ownership verification, password recovery, profile picture upload, separate staff assignment/messaging workflow, SMS, AI assistant, face liveness, separate statistics dashboard, status history and notifications. No payment processing. Do not assume these are frontend requirements unless agreed with Dan.
+Notifications are automatically generated whenever barangay staff successfully update a request's status.
 
-The core API contracts above are ready for frontend integration. This handoff is based on the December 13 handoff, the December 14 code and manual API test results shared in our chats. The latest repository contents and frontend browser behavior have not been independently rechecked; confirm new admin/news response envelopes and migration placement against the pushed branch. The JS examples are reference snippets, not a tested frontend implementation.
+### GET /api/notifications
+
+- Authentication: Required
+
+- Authority: `user`
+
+- Returns the latest 50 notifications belonging to the authenticated resident, ordered from newest to oldest.
+
+
+**Response fields:**
+
+|Field|Description|
+|---|---|
+|notificationID|Unique notification ID|
+|requestID|Associated request ID|
+|notificationType|Status that triggered the notification|
+|serviceType|Document request or report|
+|serviceItem|Name of the requested service|
+|createdAt|Notification timestamp in ISO 8601 format|
+
+**Supported notification types:**
+
+- viewed
+
+- inProcess
+
+- readyForPickup
+
+- finished
+
+- resolved
+
+- rejected
+
+
+The frontend should translate notification messages using the localization files.
+
+Notifications are generated only after successful status changes. Failed status updates do not generate notifications.
+
+No mark-as-read, unread count, or notification deletion functionality is implemented.
