@@ -20,6 +20,8 @@ async function call(method, path, body) {
 const get = path => call('GET', path);
 const post = (path, body) => call('POST', path, body);
 const patch = (path, body) => call('PATCH', path, body);
+const put = (path, body) => call('PUT', path, body);
+const remove = path => call('DELETE', path);
 const json = form => Object.fromEntries(form);
 
 // ----- SECTION 3: ACCOUNTS ----
@@ -43,6 +45,14 @@ export const hideRequest = form => patch(`/requests/${form.get('request_id')}/hi
 // ---- SECTION 5: NEWS ----
 export const getNews = () => get('/news');
 export const getLatestNews = () => get('/news/latest');
+export const addNews = form => post('/staff/news', newsFields(form));
+export const editNews = form => put(`/staff/news/${form.get('news_id')}`, newsFields(form));
+export const removeNews = form => remove(`/staff/news/${form.get('news_id')}`);
+
+function newsFields(form) {
+  const { news_id, ...fields } = json(form);
+  return fields;
+}
 
 // ---- SECTION 6: DOCUMENT REQUEST ----
 export const sendRequirements = form => post('/requests/documents/requirements', form);
@@ -58,6 +68,11 @@ export const sendReport = form => post('/requests/reports', form);
 // ---- SECTION 8: HANDLE ----
 export const getAllRequests = () => get('/staff/requests');
 export const getCase = id => get(`/staff/requests/${id}`);
+export async function getFile(url) {
+  const response = await fetch(url, { credentials: 'include' });
+  if (!response.ok) throw { status: response.status };
+  return response.blob();
+}
 export const changeStatus = form => patch(`/staff/requests/${form.get('request_id')}/status`, {
   ...json(form),
   request_id: Number(form.get('request_id')),

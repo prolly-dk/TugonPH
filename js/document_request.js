@@ -1,8 +1,9 @@
 import { sendRequirements } from './api.js';
-import { startSignedInPage, onSubmit } from './common.js';
+import { startSignedInPage, showPage, onSubmit } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 await startSignedInPage();
+showPage();
 
 // ------ SECTION 2: DOCUMENT FORMS ----
 for (const form of document.querySelectorAll('.Doc_Form')) {

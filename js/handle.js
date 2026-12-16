@@ -1,5 +1,5 @@
 import { getAllRequests } from './api.js';
-import { startSignedInPage, setText, setDate, showStatus, errorText, t } from './common.js';
+import { startSignedInPage, showPage, setText, setDate, showStatus, errorText, t } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const rows = document.querySelector('.Handle_Table tbody');
@@ -16,6 +16,7 @@ try {
 } catch (error) {
   note.textContent = errorText(error);
 }
+showPage();
 
 function makeRow(request) {
   const row = template.cloneNode(true);

@@ -21,6 +21,7 @@
     "account": {
       "signUp": "Sign-Up",
       "logIn": "Log-In",
+      "mainPage": "Main Page",
       "menu": "Account",
       "switchAccount": "Switch Account",
       "logOut": "Log Out"
@@ -332,7 +333,35 @@
     "pageTitle": "News – Tugon",
     "title": "Latest News",
     "empty": "No news yet",
-    "close": "Close"
+    "close": "Close",
+    "add": "Add News",
+    "edit": "Edit",
+    "form": {
+      "addTitle": "Add News",
+      "editTitle": "Edit News",
+      "headline": "Headline",
+      "summary": "Short summary",
+      "summaryHint": "Shows under the headline on the news card",
+      "body": "Full news",
+      "bodyHint": "Press Enter to start a new paragraph",
+      "date": "Date",
+      "picture": "Picture link",
+      "pictureHint": "A link that starts with https://. Without a picture, the news shows a blue background.",
+      "pictureInvalid": "Use a link that starts with https://",
+      "pictureAlt": "Picture description",
+      "pictureAltHint": "What the picture shows, for people who can't see it",
+      "optional": "Optional",
+      "post": "Post",
+      "save": "Save Changes",
+      "cancel": "Cancel"
+    },
+    "remove": {
+      "button": "Remove",
+      "title": "Remove this news?",
+      "body": "It will be deleted for everyone. You can't bring it back.",
+      "submit": "Remove",
+      "cancel": "Cancel"
+    }
   },
 
   "documents": {
@@ -510,6 +539,8 @@
       "name": "Name",
       "photos": "Photo Documentation Provided:",
       "photoAlt": "Photo from the report",
+      "files": "Requirements Provided:",
+      "fileMissing": "This file can't be opened",
       "none": "N/A",
       "basicInfo": "Basic Information",
       "setStatus": "Set Status",

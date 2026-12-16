@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/shared.css">
   <link rel="stylesheet" href="css/landing_page.css">
   <link rel="stylesheet" href="css/news_cards.css">
+  <script type="module" src="js/landing.js"></script>
   <script type="module" src="js/news.js"></script>
 </head>
 <body>
@@ -47,11 +48,13 @@
     </details>
 
     <!-- ACCOUNT LINKS -->
-    <div class="Header_Account">
+    <div class="Header_Account Checking_Account">
       <!-- Sign-up button -->
-      <a class="Text_Button Text_Button_Bold" href="pages/signup.html" data-i18n="common.account.signUp">Sign-Up</a>
+      <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/signup.html" data-i18n="common.account.signUp">Sign-Up</a>
       <!-- Log-in button -->
-      <a class="Text_Button Text_Button_Bold" href="pages/login.html" data-i18n="common.account.logIn">Log-In</a>
+      <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/login.html" data-i18n="common.account.logIn">Log-In</a>
+      <!-- Main Page button -->
+      <a class="Text_Button Text_Button_Bold Member_Only" href="pages/main_page.html" data-i18n="common.account.mainPage">Main Page</a>
     </div>
   </header>
 
@@ -72,8 +75,12 @@
         <!-- HERO BUTTONS -->
         <div class="Hero_Action">
           <!-- Sign-up button -->
-          <a class="Yellow_Button" href="pages/signup.html">
+          <a class="Yellow_Button Guest_Only Checking_Account" href="pages/signup.html">
             <span data-i18n="landing.hero.signUp">Sign-Up</span>
+          </a>
+          <!-- Main Page button -->
+          <a class="Yellow_Button Member_Only" href="pages/main_page.html">
+            <span data-i18n="common.account.mainPage">Main Page</span>
           </a>
           <!-- Our Services button -->
           <a class="Yellow_Button Yellow_Button_Outline" href="#services">
@@ -147,7 +154,7 @@
     <section class="Landing_News" id="news" aria-labelledby="landing-news-title">
       <h2 class="Landing_News_Title" id="landing-news-title" data-i18n="landing.news.title">Latest News</h2>
       <!-- NEWS LIST -->
-      <ul class="Landing_News_List">
+      <ul class="Landing_News_List Checking_Account">
         <li class="News_Card">
           <div class="News_Card_Media">
             <img class="News_Card_Image" src="assets/Backgrounds/barangay-hall.jpg" alt="" data-news="image">
@@ -201,7 +208,7 @@
             <div class="Step_Numeral"><img src="assets/Icons/numeral-3.svg" alt="Step 3" data-i18n-alt="landing.signup.step3Alt"></div>
             <p class="Step_Text" data-i18n="landing.signup.step3">And enjoy your seamless Barangay Service!</p>
           </div>
-          <div class="Steps_Button">
+          <div class="Steps_Button Guest_Only Checking_Account">
             <!-- Sign-up button -->
             <a class="Yellow_Button" href="pages/signup.html">
               <span data-i18n="landing.signup.button">Sign-Up</span>
@@ -219,10 +226,18 @@
     </section>
   </main>
 
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+
   <!-- ------ SECTION 7: FOOTER ---- -->
   <footer class="Footer">
     <div class="Footer_Brand">
-      <img class="Footer_Logo" src="assets/Logo/tugon-logo.svg" alt="Tugon – Barangay Manuyo Tres Online Service Desk" data-i18n-alt="common.footer.logoAlt">
+      <!-- Footer logo link -->
+      <a class="Footer_Logo_Link" href="#top">
+        <img class="Footer_Logo" src="assets/Logo/tugon-logo.svg" alt="Tugon – Barangay Manuyo Tres Online Service Desk" data-i18n-alt="common.footer.logoAlt">
+      </a>
     </div>
     <!-- FOOTER LINKS -->
     <div class="Footer_Links">
@@ -246,9 +261,5 @@
     </div>
   </footer>
 </div>
-  <!-- Back-to-top button -->
-  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
-    <img src="assets/Icons/icon-dropdown.svg" alt="">
-  </a>
 </body>
 </html>

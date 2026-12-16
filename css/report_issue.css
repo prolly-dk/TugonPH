@@ -2,10 +2,6 @@
 /* FIELDS */
 .Report_Fields { display: flex; flex-direction: column; gap: 1.5625rem; }
 
-/* FIELD HINTS */
-.Field_Hint { font-size: 0.875rem; line-height: 1.4; color: var(--light-grey); }
-.Field_Label_Row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-
 /* ISSUE DROPDOWN */
 .Select_Wrap { position: relative; }
 .Select_Wrap::after {

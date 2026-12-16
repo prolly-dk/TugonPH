@@ -349,6 +349,9 @@
   color: var(--dark-blue);
 }
 .Field > legend { margin-bottom: 0.625rem; }
+/* FIELD HINTS */
+.Field_Hint { font-size: 0.875rem; line-height: 1.4; color: var(--light-grey); }
+.Field_Label_Row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .Field .Choices { flex-wrap: nowrap; padding-top: 0; }
 .Field .Choice { flex: 1; justify-content: center; min-height: 3.125rem; padding: 0 0.75rem; }
 

@@ -101,7 +101,7 @@ export function leave(page) {
   return new Promise(() => {});
 }
 
-function isStaff(user) {
+export function isStaff(user) {
   return user?.authority === 'staff' || user?.authority === 'admin';
 }
 
@@ -116,6 +116,10 @@ export async function startSignedInPage({ staffOnly = false } = {}) {
   if (staffOnly && me && !isStaff(me)) return leave('main_page.html');
   fillHeader(me);
   return me;
+}
+
+export function showPage() {
+  document.body.classList.remove('Checking_Account');
 }
 
 export function fillHeader(me) {

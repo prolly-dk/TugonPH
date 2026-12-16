@@ -1,8 +1,9 @@
 import { sendReport } from './api.js';
-import { startSignedInPage, onSubmit, t } from './common.js';
+import { startSignedInPage, showPage, onSubmit, t } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 await startSignedInPage();
+showPage();
 const form = document.querySelector('.Report_Form');
 const success = form.querySelector('.Form_Success');
 

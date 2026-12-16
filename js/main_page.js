@@ -1,5 +1,5 @@
 import { getMyRequests, hideRequest } from './api.js';
-import { startSignedInPage, onSubmit, setText, setDate, showStatus, t } from './common.js';
+import { startSignedInPage, showPage, onSubmit, setText, setDate, showStatus, t } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const list = document.querySelector('#activity-list');
@@ -17,6 +17,7 @@ try {
   console.error(error);
 }
 updateNote();
+showPage();
 
 function makeRow(request) {
   const row = template.cloneNode(true);
