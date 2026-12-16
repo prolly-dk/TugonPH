@@ -1,4 +1,4 @@
-import { getMe, logOut } from './api.js';
+import { getMe, logOut, getNotifications } from './api.js';
 
 // ------ SECTION 1: TEXT ----
 const TEXTS = await fetch(new URL('../lang/en_lang.json', import.meta.url))
@@ -21,6 +21,12 @@ export function setDate(time, isoDate) {
   time.dateTime = isoDate;
   time.textContent = new Date(year, month - 1, day)
     .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+function setDateTime(time, instant) {
+  time.dateTime = instant;
+  time.textContent = new Date(instant)
+    .toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 }
 
 const SITE_ROOT = new URL('../', import.meta.url);
@@ -115,8 +121,11 @@ export async function startSignedInPage({ staffOnly = false } = {}) {
 export function fillHeader(me) {
   document.querySelector('[data-user="name"]').textContent = me?.name ?? '';
   if (me?.picture) document.querySelector('.Account_Menu_Avatar').src = fileUrl(me.picture);
-  if (!isStaff(me)) {
+  if (isStaff(me)) {
+    for (const element of document.querySelectorAll('.Notification_Button, .Notification_Panel')) element.remove();
+  } else {
     for (const link of document.querySelectorAll('.Header a[href="handle.html"]')) link.remove();
+    startNotifications(me);
   }
   const logOutLink = document.querySelector('.Account_Menu_Item_Logout');
   logOutLink.addEventListener('click', async event => {
@@ -128,4 +137,55 @@ export function fillHeader(me) {
     }
     location.href = logOutLink.href;
   });
+}
+
+// ------ SECTION 8: NOTIFICATIONS ----
+function startNotifications(me) {
+  const panel = document.querySelector('.Notification_Panel');
+  const list = panel.querySelector('.Notification_List');
+  const note = panel.querySelector('.Notification_Note');
+  const template = list.querySelector('.Notification_Item');
+  const seenKey = `tugonSeenNotification-${me?.userID}`;
+  list.replaceChildren();
+
+  async function load() {
+    try {
+      const notifications = await getNotifications();
+      list.replaceChildren(...notifications.map(item => makeNotification(template, item)));
+      note.textContent = notifications.length ? '' : t('common.notifications.empty');
+      if (panel.matches(':popover-open') && notifications.length) {
+        localStorage.setItem(seenKey, notifications[0].notificationID);
+      }
+      showNewCount(countNew(notifications, localStorage.getItem(seenKey)));
+    } catch (error) {
+      list.replaceChildren();
+      note.textContent = errorText(error);
+    }
+  }
+
+  panel.addEventListener('toggle', event => {
+    if (event.newState === 'open') load();
+  });
+  load();
+}
+
+function countNew(notifications, lastSeen) {
+  const position = notifications.findIndex(item => String(item.notificationID) === lastSeen);
+  return position === -1 ? notifications.length : position;
+}
+
+function showNewCount(count) {
+  const button = document.querySelector('.Notification_Button');
+  const label = t('common.tools.notifications');
+  button.querySelector('.Notification_Count').textContent = count || '';
+  button.setAttribute('aria-label', count ? `${label} (${count} ${t('common.notifications.new')})` : label);
+}
+
+function makeNotification(template, notification) {
+  const row = template.cloneNode(true);
+  const field = name => row.querySelector(`[data-notification="${name}"]`);
+  field('item').textContent = notification.serviceItem;
+  setText(field('message'), `common.notifications.${notification.serviceType}.${notification.notificationType}`);
+  setDateTime(field('createdAt'), notification.createdAt);
+  return row;
 }

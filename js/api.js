@@ -62,3 +62,6 @@ export const changeStatus = form => patch(`/staff/requests/${form.get('request_i
   ...json(form),
   request_id: Number(form.get('request_id')),
 });
+
+// ---- SECTION 9: NOTIFICATIONS ----
+export const getNotifications = () => get('/notifications');

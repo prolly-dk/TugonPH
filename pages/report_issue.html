@@ -50,10 +50,24 @@
 
     <!-- HEADER TOOLS -->
     <div class="Header_Tools">
-      <!-- AI assistant button -->
-      <button class="Icon_Button" type="button" aria-label="AI assistant" data-i18n-aria-label="common.tools.aiAssistant" title="AI assistant" data-i18n-title="common.tools.aiAssistant">
-        <img src="../assets/Icons/icon-chat.svg" alt="">
+      <!-- Notifications button -->
+      <button class="Icon_Button Notification_Button" type="button" popovertarget="notification-panel" aria-label="Notifications" data-i18n-aria-label="common.tools.notifications" title="Notifications" data-i18n-title="common.tools.notifications">
+        <img class="Bell_Solid" src="../assets/Icons/icon-notification.svg" alt="">
+        <img class="Bell_Hollow" src="../assets/Icons/icon-notification-hollow.svg" alt="">
+        <span class="Notification_Count"></span>
       </button>
+      <!-- NOTIFICATION PANEL -->
+      <div class="Notification_Panel" id="notification-panel" popover role="dialog" aria-labelledby="notification-title">
+        <p class="Notification_Title" id="notification-title" data-i18n="common.tools.notifications">Notifications</p>
+        <ul class="Notification_List">
+          <li class="Notification_Item">
+            <p class="Notification_Name" data-notification="item">Certificate of Residency</p>
+            <p data-notification="message" data-i18n="common.notifications.documentRequest.readyForPickup">Your document is ready for pick-up at the barangay hall</p>
+            <time class="Notification_Time" data-notification="createdAt" datetime="2026-12-15T07:42:00Z">Dec 15, 2026, 3:42 PM</time>
+          </li>
+        </ul>
+        <p class="Notification_Note" role="status" data-i18n="common.notifications.loading">Loading…</p>
+      </div>
       <!-- Language button -->
       <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
         <img src="../assets/Icons/icon-globe.svg" alt="">

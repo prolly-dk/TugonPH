@@ -26,8 +26,26 @@
       "logOut": "Log Out"
     },
     "tools": {
-      "aiAssistant": "AI assistant",
+      "notifications": "Notifications",
       "language": "Language"
+    },
+    "notifications": {
+      "loading": "Loading…",
+      "empty": "No notifications yet",
+      "new": "new",
+      "documentRequest": {
+        "viewed": "The barangay has received your document request",
+        "inProcess": "Your document is being prepared",
+        "readyForPickup": "Your document is ready for pick-up at the barangay hall",
+        "finished": "Your document has been picked up. This request is finished",
+        "rejected": "Your document request was rejected"
+      },
+      "report": {
+        "viewed": "The barangay has received your report",
+        "inProcess": "The barangay is working on your report",
+        "resolved": "The issue you reported has been solved",
+        "rejected": "Your report was rejected"
+      }
     },
     "errors": {
       "serverDown": "Cannot reach the server. Please try again later",
@@ -60,7 +78,7 @@
     },
     "reportIssues": {
       "title": "Report Issues",
-      "body": "Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has reached the admins or solved"
+      "body": "Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has been viewed by staff or solved"
     }
   },
 
@@ -92,7 +110,7 @@
       },
       "liveUpdates": {
         "title": "Live updates",
-        "body": "Tugon keeps you updated on your requests and reports, so you always know whether they have reached the admins or are already solved"
+        "body": "Tugon keeps you updated on your requests and reports, so you always know whether they have been viewed by staff or are already solved"
       },
       "anytime": {
         "title": "Accessible anytime",
@@ -206,7 +224,7 @@
       },
       {
         "title": "4. Reporting issues",
-        "body": "Reports must be truthful and about matters within the barangay. Each report is tracked so you can see whether it has reached the admins or has been solved. False, malicious or abusive reports may lead to your account being suspended and may be referred to the proper authorities."
+        "body": "Reports must be truthful and about matters within the barangay. Each report is tracked so you can see whether it has been viewed by staff or solved. False, malicious or abusive reports may lead to your account being suspended and may be referred to the proper authorities."
       },
       {
         "title": "5. Proper use",
@@ -290,7 +308,7 @@
       },
       "statuses": {
         "pending": "Pending",
-        "viewed": "Reached the admins",
+        "viewed": "Viewed by staff",
         "inProcess": "Processing",
         "resolved": "Solved",
         "readyForPickup": "Ready for pick-up",
