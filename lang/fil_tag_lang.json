@@ -13,12 +13,12 @@
     "nav": {
       "label": "Main",
       "services": "Serbisyo",
-      "dashboard": "",
+      "dashboard": "Dashboard",
       "news": "Balita",
       "documents": "Dokumento",
       "report": "Pag-Ulat",
-      "handle": "",
-      "admin": ""
+      "handle": "Pagtugon",
+      "admin": "Admin"
     },
     "account": {
       "signUp": "Sign Up",
@@ -35,7 +35,7 @@
     "notifications": {
       "loading": "Loading...",
       "empty": "Walang notipikasyon",
-      "new": "",
+      "new": "bago",
       "documentRequest": {
         "viewed": "Ang barangay ay nakatanggap ng iyong panhingi ng dokumento",
         "inProcess": "Ang iyong dokumneto ay kasalukuyang pinoproseso",
@@ -104,7 +104,7 @@
     "why": {
       "title": "Bakit Piliin ang Tugon?",
       "digital": {
-        "title": "",
+        "title": "Digital",
         "body": "ANg Tugon ay nagbabahagi ng mga serbiso ng isang barangay hall sa pamamagitan ng online na paraan. Tulad ng panghingi ng dokumento at pag-ulat ng mga isyu"
       },
       "easySetup": {
@@ -326,10 +326,10 @@
         "cancel": "Ikansela"
       },
       "rejected": {
-        "button": "",
-        "title": "",
-        "body": "",
-        "cancel": ""
+        "button": "Tingnan ang rason",
+        "title": "Rason sa Pagtanggi",
+        "body": "Kapag inalis mo ito, hindi na ito makikita sa iyong pangunahing pahina. Mananatili pa rin ang record nito sa barangay.",
+        "cancel": "Isara"
       }
     },
     "services": {
@@ -577,76 +577,95 @@
   },
 
   "admin": {
-    "pageTitle": "",
-    "title": "",
-    "listTitle": "",
+    "pageTitle": "Admin - Tugon",
+    "title": "Mga Residente at Account",
+    "listTitle": "Mga residente, user at staff",
     "filters": {
-      "search": "",
-      "searchHint": "",
-      "account": "",
-      "withAccount": "",
-      "withoutAccount": ""
+      "search": "Maghanap",
+      "searchHint": "Pangalan, ID o E-mail",
+      "account": "Account",
+      "withAccount": "May account",
+      "withoutAccount": "Walang account"
     },
     "authorities": {
-      "resident": "",
-      "user": "",
-      "staff": "",
-      "admin": "",
-      "disabled": ""
+      "resident": "Residente",
+      "user": "User",
+      "staff": "Staff",
+      "admin": "Admin",
+      "disabled": "Naka-disable"
     },
     "table": {
-      "barangayId": "",
-      "userId": "",
-      "authority": "",
-      "name": "",
-      "email": "",
-      "phone": "",
-      "address": ""
+      "barangayId": "Barangay ID",
+      "userId": "User ID",
+      "authority": "Awtoridad",
+      "name": "Buong Pangalan",
+      "email": "E-mail",
+      "phone": "Telepono",
+      "address": "Tirahan"
     },
-    "none": "",
-    "empty": "",
+    "none": "N/A",
+    "empty": "Walang nahanap na tumutugma",
     "pages": {
-      "label": "",
-      "previous": "",
-      "next": "",
-      "page": "",
-      "of": ""
+      "label": "Mga pahina ng talahanayan",
+      "previous": "Nakaraan",
+      "next": "Kasunod",
+      "page": "Pahina",
+      "of": "sa"
     },
     "panel": {
-      "change": "",
-      "hint": "",
+      "change": "Palitan ang Awtoridad",
+      "hint": "Ang Staff ay maaaring tumugon sa mga ulat at hinihinging dokumento, at mag-post ng balita. Pagkatapos ng pagbabago, kailangang mag-Log In muli ng taong ito.",
       "locked": {
-        "resident": "",
-        "admin": "",
-        "disabled": ""
+        "resident": "Wala pang account ang residenteng ito, kaya walang awtoridad na maaaring palitan.",
+        "admin": "Hindi maaaring palitan dito ang awtoridad ng isang admin.",
+        "disabled": "Naka-disable ang account na ito. Hindi siya makakapag-Log In hangga't hindi ito ine-enable muli."
       },
-      "save": "",
-      "enable": "",
-      "disable": "",
-      "close": ""
+      "save": "I-Save",
+      "enable": "I-enable ang Account",
+      "disable": "I-disable ang Account",
+      "edit": "Iwasto ang Residente",
+      "delete": "Burahin ang Residente",
+      "close": "Isara"
     },
     "confirm": {
       "staff": {
-        "title": "",
-        "body": "",
-        "submit": ""
+        "title": "I-promote bilang Staff?",
+        "body": "Makakatugon na siya sa mga ulat at hinihinging dokumento, at makakapag-post ng balita. Kailangan niyang mag-Log In muli.",
+        "submit": "I-promote"
       },
       "user": {
-        "title": "",
-        "body": "",
-        "submit": ""
+        "title": "I-demote bilang User?",
+        "body": "Hindi na siya makakatugon sa mga ulat at hinihinging dokumento, o makakapag-post ng balita. Kailangan niyang mag-Log In muli.",
+        "submit": "I-demote"
       },
       "disabled": {
-        "title": "",
-        "body": "",
-        "submit": ""
+        "title": "I-disable ang account na ito?",
+        "body": "Hindi siya makakapag-Log In hangga't hindi ine-enable muli ng admin ang account. Mananatili ang kanyang mga ulat at hinihinging dokumento.",
+        "submit": "I-disable"
       },
       "enabled": {
-        "title": "",
-        "body": "",
-        "submit": ""
+        "title": "I-enable ang account na ito?",
+        "body": "Makakapag-Log In na siyang muli bilang User. Kung dati siyang Staff, maaari mo siyang i-promote muli pagkatapos nito.",
+        "submit": "I-enable"
       },
-      "cancel": ""
+      "delete": {
+        "title": "Burahin ang residenteng ito?",
+        "body": "Mawawala ang record niya sa listahan ng barangay, at hindi na ito maibabalik. Hindi siya makakagawa ng account hangga't hindi mo siya idinadagdag muli.",
+        "submit": "Burahin"
+      },
+      "cancel": "Ikansela"
+    },
+    "resident": {
+      "addTitle": "Magdagdag ng Residente",
+      "editTitle": "Iwasto ang Residente",
+      "idHint": "Hanggang 13 na karakter, hal. MT3-2026-0001",
+      "idLocked": "Hindi maaaring palitan ang Barangay ID",
+      "add": "Idagdag",
+      "save": "I-Save",
+      "errors": {
+        "idTaken": "Ginagamit na ng ibang residente ang Barangay ID na ito",
+        "hasAccount": "May account na ang residenteng ito, kaya hindi na maaaring palitan ang record niya dito"
+      }
     }
   }
 }

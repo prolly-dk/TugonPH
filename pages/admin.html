@@ -74,7 +74,7 @@
         <p class="Notification_Note" role="status" data-i18n="common.notifications.loading">Loading…</p>
       </div>
       <!-- Language button -->
-      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+      <button class="Icon_Button" type="button" popovertarget="language-panel" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
         <img src="../assets/Icons/icon-globe.svg" alt="">
       </button>
 
@@ -241,8 +241,14 @@
         <button class="Blue_Button Blue_Button_Wide Admin_Enable" type="button" popovertarget="confirm-panel">
           <span data-i18n="admin.panel.enable">Enable Account</span>
         </button>
+        <!-- Edit Resident button -->
+        <button class="Blue_Button Blue_Button_Wide Admin_Edit" type="button">
+          <span data-i18n="admin.panel.edit">Edit Resident</span>
+        </button>
         <!-- Disable Account button -->
         <button class="Text_Link Text_Link_Red Admin_Disable" type="button" popovertarget="confirm-panel" data-i18n="admin.panel.disable">Disable Account</button>
+        <!-- Delete Resident button -->
+        <button class="Text_Link Text_Link_Red Admin_Delete" type="button" popovertarget="confirm-panel" data-i18n="admin.panel.delete">Delete Resident</button>
         <!-- Close button -->
         <button class="Text_Link Text_Link_Blue" type="button" popovertarget="person-panel" popovertargetaction="hide" data-i18n="admin.panel.close">Close</button>
       </div>
@@ -250,8 +256,6 @@
 
     <!-- ------ SECTION 6: CONFIRM PANEL ---- -->
     <form class="Status_Panel" id="confirm-panel" popover role="dialog" aria-labelledby="confirm-panel-title" method="post">
-      <input type="hidden" name="user_id" value="">
-      <input type="hidden" name="authority" value="staff">
       <h2 class="Status_Panel_Title" id="confirm-panel-title" data-i18n="admin.confirm.staff.title">Promote to staff?</h2>
       <p class="Admin_Confirm_Name">Juan Perez Dela Cruz</p>
       <p class="Admin_Confirm_Body" data-i18n="admin.confirm.staff.body">They'll be able to handle requests and post news. They'll have to log in again.</p>
@@ -264,7 +268,55 @@
         <button class="Text_Link Text_Link_Blue" type="button" popovertarget="confirm-panel" popovertargetaction="hide" autofocus data-i18n="admin.confirm.cancel">Cancel</button>
       </div>
     </form>
+
+    <!-- ------ SECTION 7: RESIDENT FORM ---- -->
+    <dialog class="Form_Panel" id="resident-panel" aria-labelledby="resident-panel-title">
+      <form method="post">
+        <h2 class="Form_Panel_Title" id="resident-panel-title" data-i18n="admin.resident.addTitle">Add Resident</h2>
+
+        <!-- FIELDS -->
+        <div class="Field">
+          <label for="resident-id" data-i18n="admin.table.barangayId">Barangay ID</label>
+          <p class="Field_Hint" id="resident-id-hint" data-i18n="admin.resident.idHint">Up to 13 characters, e.g. MT3-2026-0001</p>
+          <input class="Field_Input Admin_Resident_Id" id="resident-id" name="brngyID" type="text" maxlength="13" pattern=".*\S.*" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="resident-id-hint" required>
+        </div>
+        <div class="Field">
+          <label for="resident-first-name" data-i18n="documents.details.firstName">First Name</label>
+          <input class="Field_Input" id="resident-first-name" name="nameFirst" type="text" maxlength="100" pattern=".*\S.*" autocomplete="off" required>
+        </div>
+        <div class="Field">
+          <label class="Field_Label_Row" for="resident-middle-name"><span data-i18n="documents.details.middleName">Middle Name</span> <span class="Requirement_Tag" data-i18n="documents.optional">Optional</span></label>
+          <input class="Field_Input" id="resident-middle-name" name="nameMiddle" type="text" maxlength="100" autocomplete="off">
+        </div>
+        <div class="Field">
+          <label for="resident-last-name" data-i18n="documents.details.lastName">Last Name</label>
+          <input class="Field_Input" id="resident-last-name" name="nameLast" type="text" maxlength="100" pattern=".*\S.*" autocomplete="off" required>
+        </div>
+        <div class="Field">
+          <label for="resident-address" data-i18n="documents.details.address">Address</label>
+          <input class="Field_Input" id="resident-address" name="address" type="text" maxlength="255" pattern=".*\S.*" autocomplete="off" required>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <p class="Form_Error" role="alert"></p>
+
+        <!-- ACTIONS -->
+        <div class="Form_Actions">
+          <!-- Add / Save button -->
+          <button class="Blue_Button Blue_Button_Wide" type="submit">
+            <span class="Admin_Resident_Submit" data-i18n="admin.resident.add">Add</span>
+          </button>
+          <!-- Cancel button -->
+          <button class="Text_Link Text_Link_Red Admin_Resident_Cancel" type="button" data-i18n="admin.confirm.cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
   </main>
+  <!-- Add Resident button -->
+  <button class="Blue_Button Add_Button Admin_Add" type="button">
+    <img src="../assets/Icons/icon-add.svg" alt="">
+    <span data-i18n="admin.resident.addTitle">Add Resident</span>
+  </button>
 
   <!-- Back-to-top button -->
   <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">

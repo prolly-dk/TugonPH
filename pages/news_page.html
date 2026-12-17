@@ -49,11 +49,15 @@
 
     <!-- ACCOUNT LINKS -->
     <div class="Header_Account">
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" popovertarget="language-panel" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
       <!-- Sign-up button -->
-      <a class="Text_Button Text_Button_Bold" href="signup.html" data-i18n="common.account.signUp">Sign-Up</a>
+      <a class="Text_Button Text_Button_Bold" href="signup.html" data-i18n="common.account.signUp">Sign Up</a>
       <!-- Log-in button -->
       <a class="Yellow_Button Yellow_Button_Sm" href="login.html">
-        <span data-i18n="common.account.logIn">Log-In</span>
+        <span data-i18n="common.account.logIn">Log In</span>
       </a>
     </div>
   </header>
@@ -145,10 +149,10 @@
 
     <!-- ------ SECTION 4: STAFF TOOLS ---- -->
     <!-- NEWS FORM -->
-    <dialog class="News_Form_Panel" aria-labelledby="news-form-title">
+    <dialog class="Form_Panel News_Form_Panel" aria-labelledby="news-form-title">
       <form class="News_Form" method="post">
         <input type="hidden" name="news_id" value="">
-        <h2 class="News_Form_Title" id="news-form-title" data-i18n="news.form.addTitle">Add News</h2>
+        <h2 class="Form_Panel_Title News_Form_Title" id="news-form-title" data-i18n="news.form.addTitle">Add News</h2>
 
         <!-- FIELDS -->
         <div class="Field">
@@ -212,7 +216,7 @@
   </main>
 
   <!-- Add News button -->
-  <button class="Blue_Button News_Add" type="button">
+  <button class="Blue_Button Add_Button News_Add" type="button">
     <img src="../assets/Icons/icon-add.svg" alt="">
     <span data-i18n="news.add">Add News</span>
   </button>

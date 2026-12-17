@@ -84,9 +84,11 @@ export const getNotifications = () => get('/notifications');
 // ---- SECTION 10: ADMIN ----
 export const getResidents = () => getEveryPage('/admin/residents');
 export const getAccounts = () => getEveryPage('/admin/users');
-export const changeAuthority = form => patch(`/admin/users/${form.get('user_id')}/authority`, {
-  authority: form.get('authority'),
-});
+export const addResident = resident => post('/admin/residents', resident);
+export const editResident = resident => put(residentPath(resident.brngyID), resident);
+export const removeResident = id => remove(residentPath(id));
+const residentPath = id => `/admin/residents/${encodeURIComponent(id)}`;
+export const changeAuthority = (userID, authority) => patch(`/admin/users/${userID}/authority`, { authority });
 
 async function getEveryPage(path) {
   const all = [];

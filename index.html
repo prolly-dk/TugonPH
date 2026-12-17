@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="landing.pageTitle">TugonPH – Barangay Online Service Desk</title>
+  <title data-i18n="landing.pageTitle">Tugon – Barangay Online Service Desk</title>
+  <script src="js/language_check.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;800&display=swap" rel="stylesheet">
@@ -49,10 +50,14 @@
 
     <!-- ACCOUNT LINKS -->
     <div class="Header_Account Checking_Account">
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" popovertarget="language-panel" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="assets/Icons/icon-globe.svg" alt="">
+      </button>
       <!-- Sign-up button -->
-      <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/signup.html" data-i18n="common.account.signUp">Sign-Up</a>
+      <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/signup.html" data-i18n="common.account.signUp">Sign Up</a>
       <!-- Log-in button -->
-      <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/login.html" data-i18n="common.account.logIn">Log-In</a>
+      <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/login.html" data-i18n="common.account.logIn">Log In</a>
       <!-- Main Page button -->
       <a class="Yellow_Button Yellow_Button_Sm Member_Only" href="pages/main_page.html">
         <span data-i18n="common.account.mainPage">Main Page</span>
@@ -78,7 +83,7 @@
         <div class="Hero_Action">
           <!-- Sign-up button -->
           <a class="Yellow_Button Guest_Only Checking_Account" href="pages/signup.html">
-            <span data-i18n="landing.hero.signUp">Sign-Up</span>
+            <span data-i18n="landing.hero.signUp">Sign Up</span>
           </a>
           <!-- Main Page button -->
           <a class="Yellow_Button Member_Only" href="pages/main_page.html">
@@ -204,7 +209,7 @@
           </div>
           <div class="Step">
             <div class="Step_Numeral"><img src="assets/Icons/numeral-2.svg" alt="Step 2" data-i18n-alt="landing.signup.step2Alt"></div>
-            <p class="Step_Text" data-i18n="landing.signup.step2">Sign-Up using your Registered Barangay ID</p>
+            <p class="Step_Text" data-i18n="landing.signup.step2">Sign Up using your Registered Barangay ID</p>
           </div>
           <div class="Step">
             <div class="Step_Numeral"><img src="assets/Icons/numeral-3.svg" alt="Step 3" data-i18n-alt="landing.signup.step3Alt"></div>
@@ -213,7 +218,7 @@
           <div class="Steps_Button Guest_Only Checking_Account">
             <!-- Sign-up button -->
             <a class="Yellow_Button" href="pages/signup.html">
-              <span data-i18n="landing.signup.button">Sign-Up</span>
+              <span data-i18n="landing.signup.button">Sign Up</span>
             </a>
           </div>
         </div>

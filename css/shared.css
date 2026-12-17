@@ -163,7 +163,68 @@
 .Checking_Account { visibility: hidden; animation: show-page 0s 5s forwards; }
 @keyframes show-page { to { visibility: visible; } }
 
-/* ------ SECTION 4: REDUCED MOTION ---- */
+/* ------ SECTION 4: LANGUAGE BUTTON ---- */
+/* Icon buttons (notifications, language) */
+.Icon_Button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+.Icon_Button img { width: 1.75rem; height: 1.75rem; }
+.Icon_Button:hover,
+.Icon_Button:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.Icon_Button:focus-visible { outline: 0.125rem solid var(--main-white); outline-offset: 0.125rem; }
+.Icon_Button:active { background: rgba(255, 255, 255, 0.2); }
+
+/* LANGUAGE PANEL */
+.Language_Panel {
+  position: absolute;
+  inset: calc(var(--header-height) + 0.5rem) 0.9375rem auto auto;
+  flex-direction: column;
+  width: 10rem;
+  margin: 0;
+  padding: 0.375rem;
+  border: 0.0625rem solid rgba(12, 25, 102, 0.12);
+  border-radius: 0.625rem;
+  background: var(--main-white);
+  box-shadow: 0 0.5rem 1.5rem rgba(12, 25, 102, 0.25);
+}
+.Language_Panel:popover-open { display: flex; }
+@supports (position-area: bottom) {
+  .Language_Panel {
+    inset: auto;
+    position-area: bottom;
+    margin-top: calc((var(--header-height) - 2.75rem) / 2 + 0.5rem);
+  }
+}
+body:has(.Language_Panel:popover-open) .Account_Menu_Panel { visibility: hidden; }
+/* Language choice buttons */
+.Language_Item {
+  padding: 0.625rem 0.875rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--dark-blue);
+  text-align: left;
+  cursor: pointer;
+}
+.Language_Item:hover,
+.Language_Item:focus-visible { background: rgba(0, 56, 168, 0.08); }
+.Language_Item:focus-visible { outline: 0.125rem solid var(--main-blue); outline-offset: -0.125rem; }
+.Language_Item[aria-current="true"],
+.Language_Item[aria-current="true"]:hover { background: var(--main-blue); color: var(--main-white); }
+
+/* ------ SECTION 5: REDUCED MOTION ---- */
 @media (prefers-reduced-motion: reduce) {
   .Yellow_Button,
   .Back_Link img,

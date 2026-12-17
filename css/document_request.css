@@ -346,6 +346,49 @@
   .Request_Form:has(.Choice_Other input:checked):has(.Purpose_Other:placeholder-shown) .Form_Hint { display: block; }
 }
 
+/* FORM PANEL */
+.Form_Panel {
+  width: min(40rem, 100% - 2.5rem);
+  max-width: none;
+  max-height: min(90svh, 100% - 2.5rem);
+  margin: auto;
+  padding: 2.1875rem;
+  overflow-y: auto;
+  border: 0;
+  border-block: 0.3125rem solid var(--main-blue);
+  border-radius: 1.25rem;
+  background: var(--main-white);
+  color: var(--black);
+  box-shadow: 0 1rem 3rem rgba(12, 25, 102, 0.4);
+  scrollbar-color: var(--main-blue) transparent;
+  scrollbar-width: thin;
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.2s, transform 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.Form_Panel[open] { opacity: 1; transform: none; }
+@starting-style {
+  .Form_Panel[open] { opacity: 0; transform: translateY(1rem); }
+}
+/* BACKDROP */
+.Form_Panel::backdrop {
+  background: rgba(12, 25, 102, 0);
+  transition: background 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+.Form_Panel[open]::backdrop { background: rgba(12, 25, 102, 0.6); }
+@starting-style {
+  .Form_Panel[open]::backdrop { background: rgba(12, 25, 102, 0); }
+}
+/* PAGE BEHIND THE FORM */
+body:has(.Form_Panel[open]) { overflow: hidden; }
+
+.Form_Panel form { display: flex; flex-direction: column; gap: 1.25rem; }
+.Form_Panel_Title { font-size: var(--text-subtitle); font-weight: 700; color: var(--dark-blue); }
+
+/* ADD BUTTON */
+.Add_Button { position: fixed; right: 1.875rem; bottom: 1.875rem; z-index: 30; gap: 0.5rem; }
+.Add_Button img { width: 1.5rem; height: 1.5rem; }
+
 /* ------ SECTION 4: REQUEST DETAILS ---- */
 .Details {
   width: min(56.25rem, 100% - 2.5rem);
@@ -509,12 +552,17 @@ body:has(.Fee_Panel:popover-open) { overflow: hidden; }
   .Details_Form .Form_Hint { flex: none; text-align: center; }
 
   .Fee_Panel { width: calc(100% - 2.5rem); padding: 2.1875rem 1.25rem 1.5625rem; }
+
+  .Form_Panel { width: calc(100% - 1.25rem); max-height: calc(100svh - 1.25rem); padding: 1.5625rem 1.25rem; }
+  .Add_Button { right: 1.25rem; bottom: 1.25rem; }
 }
 
 /* ------ SECTION 7: REDUCED MOTION ---- */
 @media (prefers-reduced-motion: reduce) {
   .Fee_Panel,
   .Fee_Panel::backdrop,
+  .Form_Panel,
+  .Form_Panel::backdrop,
   .Choice,
   .Select_Wrap::after,
   .Doc_Picker_Arrow img,

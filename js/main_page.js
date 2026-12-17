@@ -1,5 +1,5 @@
 import { getMyRequests, hideRequest } from './api.js';
-import { startSignedInPage, showPage, onSubmit, setText, setDate, showStatus, t } from './common.js';
+import { startSignedInPage, showPage, onSubmit, setText, setDate, showStatus, showItem } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const list = document.querySelector('#activity-list');
@@ -22,14 +22,12 @@ showPage();
 function makeRow(request) {
   const row = template.cloneNode(true);
   setText(row.querySelector('[data-field="type"]'), `home.activity.types.${request.serviceType}`);
-  row.querySelector('[data-field="item"]').textContent = request.serviceItem;
+  showItem(row.querySelector('[data-field="item"]'), request.serviceItem);
   setDate(row.querySelector('[data-field="dateFiled"]'), request.dateFiled);
   showStatus(row.querySelector('[data-field="status"]'), 'home.activity', request.status);
   const button = row.querySelector('.Activity_Remove');
   if (request.rejectReason) {
-    const key = 'home.activity.rejected.button';
-    button.dataset.i18nAriaLabel = button.dataset.i18nTitle = key;
-    button.ariaLabel = button.title = t(key);
+    button.dataset.i18nAriaLabel = button.dataset.i18nTitle = 'home.activity.rejected.button';
   }
   button.addEventListener('click', () => {
     fillRemovePanel(request);
@@ -39,7 +37,7 @@ function makeRow(request) {
 }
 
 function updateNote() {
-  note.textContent = list.children.length ? '' : t('home.activity.empty');
+  setText(note, list.children.length ? '' : 'home.activity.empty');
 }
 
 // ------ SECTION 3: REMOVE PANEL ----

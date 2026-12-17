@@ -1,5 +1,5 @@
 import { getAllRequests } from './api.js';
-import { startSignedInPage, showPage, setText, setDate, showStatus, errorText, t } from './common.js';
+import { startSignedInPage, showPage, setText, setDate, showStatus, showItem, errorKey } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const rows = document.querySelector('.Handle_Table tbody');
@@ -19,9 +19,9 @@ async function loadRows() {
   try {
     const requests = await getAllRequests();
     rows.replaceChildren(...requests.map(makeRow));
-    note.textContent = requests.length ? '' : t('handle.empty');
+    setText(note, requests.length ? '' : 'handle.empty');
   } catch (error) {
-    note.textContent = errorText(error);
+    setText(note, errorKey(error));
   }
 }
 
@@ -32,7 +32,7 @@ function makeRow(request) {
   row.dataset.status = request.status;
   id.lastChild.textContent = request.requestID;
   setText(type.lastElementChild, `handle.types.${request.serviceType}`);
-  item.lastElementChild.textContent = request.serviceItem;
+  showItem(item.lastElementChild, request.serviceItem);
   item.lastElementChild.href = `handle_details.html?id=${request.requestID}`;
   sender.lastChild.textContent = request.senderName;
   setDate(date.lastElementChild, request.dateFiled);

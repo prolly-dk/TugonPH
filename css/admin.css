@@ -86,6 +86,11 @@
 .Admin_Fields dd { margin: 0; font-weight: 500; color: var(--dark-blue); line-height: 1.5; overflow-wrap: anywhere; }
 /* CONFIRM PANEL */
 .Admin_Confirm_Name { max-width: 100%; font-weight: 700; color: var(--dark-blue); overflow-wrap: anywhere; }
+/* RESIDENT FORM */
+.Admin_Resident_Id { text-transform: uppercase; }
+.Admin_Resident_Id:read-only { border-color: rgba(107, 107, 107, 0.4); color: var(--light-grey); }
+/* Back-to-top button, above the Add Resident button */
+.Admin ~ .To_Top { bottom: 5.9375rem; }
 
 /* ------ SECTION 5: SMALL DESKTOPS AND TABLETS ---- */
 @media (max-width: 80rem) {
@@ -101,6 +106,8 @@
 
 /* ------ SECTION 6: PHONES ---- */
 @media (max-width: 48rem) {
+  .Admin { margin-bottom: 6.25rem; }
+  .Admin ~ .To_Top { bottom: 5.3125rem; }
   .Admin .Handle_Filters { flex-direction: column; gap: 1.25rem; }
   .Admin_Search { width: 100%; }
   .Admin_Table td,

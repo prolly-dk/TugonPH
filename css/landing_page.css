@@ -338,7 +338,7 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
   gap: 0.9375rem;
   width: 25rem;
 }
-.Steps_Title { font-size: var(--text-subtitle); font-weight: 400; white-space: nowrap; }
+.Steps_Title { font-size: var(--text-subtitle); font-weight: 400; text-align: center; }
 .Step {
   display: flex;
   align-items: center;
@@ -347,7 +347,6 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
 }
 .Step_Numeral { position: relative; flex-shrink: 0; width: 3.125rem; height: 3.125rem; }
 .Step_Numeral img { position: absolute; top: 0; left: 0; width: 3.625rem; height: 3.625rem; max-width: none; }
-.Step_Text { white-space: nowrap; }
 .Steps_Button { display: none; justify-content: center; width: 100%; height: 3.125rem; }
 
 /* PRIVACY CARD */
@@ -491,6 +490,8 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
   .Header .Text_Button { padding-inline: 0.375rem; }
   .Header_Menu_Toggle { gap: 0; padding-right: 0; }
   .Header_Logos { min-width: 2.25rem; }
+  .Logged_In .Header_Account { flex: 0 1 auto; min-width: 0; }
+  .Header .Yellow_Button_Sm { flex-shrink: 1; min-width: 6rem; padding-inline: 0.5rem; line-height: 1.1; text-align: center; white-space: normal; }
   .Footer { gap: 0.625rem; padding-inline: 0.625rem; }
 }
 

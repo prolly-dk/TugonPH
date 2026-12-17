@@ -623,6 +623,8 @@
       "save": "Save",
       "enable": "Enable Account",
       "disable": "Disable Account",
+      "edit": "Edit Resident",
+      "delete": "Delete Resident",
       "close": "Close"
     },
     "confirm": {
@@ -646,7 +648,24 @@
         "body": "They'll be able to log in again as a user. If they were staff before, you can promote them again after this.",
         "submit": "Enable"
       },
+      "delete": {
+        "title": "Delete this resident?",
+        "body": "Their record is removed from the barangay's list, and this can't be undone. They won't be able to sign up unless you add them again.",
+        "submit": "Delete"
+      },
       "cancel": "Cancel"
+    },
+    "resident": {
+      "addTitle": "Add Resident",
+      "editTitle": "Edit Resident",
+      "idHint": "Up to 13 characters, e.g. MT3-2026-0001",
+      "idLocked": "The Barangay ID can't be changed",
+      "add": "Add",
+      "save": "Save",
+      "errors": {
+        "idTaken": "This Barangay ID already belongs to a resident",
+        "hasAccount": "This resident has an account now, so their record can't be changed here"
+      }
     }
   }
 }

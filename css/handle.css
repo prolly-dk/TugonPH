@@ -409,6 +409,9 @@ body:has(.Status_Panel:popover-open) { overflow: hidden; }
   .Handle_Layout { grid-template-columns: minmax(0, 1fr); }
   .Handle_Filters { position: static; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem 2.5rem; }
   .Handle_Filters_Title { width: 100%; }
+  .Handle_Table th,
+  .Handle_Table td { padding-inline: 0.75rem; }
+  .Handle_Table td:nth-child(2) { white-space: normal; }
 }
 
 /* ------ SECTION 8: PHONES ---- */
@@ -435,6 +438,7 @@ body:has(.Status_Panel:popover-open) { overflow: hidden; }
     box-shadow: 0 0.25rem 1rem rgba(12, 25, 102, 0.15);
   }
   .Handle_Table td { padding: 0; border: 0; overflow-wrap: anywhere; }
+  .Handle_Table td:nth-child(n) { white-space: normal; }
   .Handle_Cell_Label { display: block; margin-bottom: 0.125rem; font-size: var(--text-small); color: var(--light-grey); }
   .Handle_Table tbody tr:has(.Handle_Row_Link:focus-visible) { outline-offset: 0.125rem; }
 

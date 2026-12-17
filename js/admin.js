@@ -1,5 +1,5 @@
-import { getResidents, getAccounts, changeAuthority } from './api.js';
-import { startSignedInPage, showPage, onSubmit, makeDropdown, setText, errorText, t } from './common.js';
+import { getResidents, getAccounts, addResident, editResident, removeResident, changeAuthority } from './api.js';
+import { startSignedInPage, showPage, onSubmit, makeDropdown, onLanguageChange, setText, errorKey, errorText, t } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const ROWS_PER_PAGE = 100;
@@ -18,6 +18,8 @@ const pageControl = document.querySelector('.Page_Control');
 const pageNumbers = document.querySelector('.Page_Numbers');
 const panel = document.querySelector('.Admin_Panel');
 const confirmPanel = document.querySelector('#confirm-panel');
+const formPanel = document.querySelector('#resident-panel');
+const residentForm = formPanel.querySelector('form');
 rows.replaceChildren();
 await startSignedInPage({ adminOnly: true });
 
@@ -27,8 +29,9 @@ let page = 1;
 try {
   people = await loadPeople();
   showTable();
+  onLanguageChange(showTable);
 } catch (error) {
-  note.textContent = errorText(error);
+  setText(note, errorKey(error));
 }
 showPage();
 
@@ -58,7 +61,7 @@ function showTable() {
   document.querySelector('.Admin_Count_Number').textContent = pages === 1
     ? found.length
     : `${first + 1}–${first + shown.length} ${t('admin.pages.of')} ${found.length}`;
-  note.textContent = found.length ? '' : t('admin.empty');
+  setText(note, found.length ? '' : 'admin.empty');
   showPageControl(pages);
 }
 
@@ -76,7 +79,9 @@ function fullName(person) {
 function fillPerson(element, person) {
   const details = { ...person, name: fullName(person) };
   for (const key of ['brngyID', 'userID', 'name', 'emailAddress', 'phoneNumber', 'address']) {
-    element.querySelector(`[data-person="${key}"]`).textContent = details[key] || t('admin.none');
+    const place = element.querySelector(`[data-person="${key}"]`);
+    setText(place, details[key] ? '' : 'admin.none');
+    if (details[key]) place.textContent = details[key];
   }
   const email = element.querySelector('[data-person="emailAddress"]');
   email.innerHTML = email.innerHTML.replace('@', '<wbr>@');
@@ -154,7 +159,6 @@ pageControl.querySelector('.Page_Next').addEventListener('click', () => goToPage
 
 // ------ SECTION 6: DETAILS PANEL ----
 let openPerson = null;
-let saving = Promise.resolve();
 const authorityList = document.querySelector('#person-authority');
 makeDropdown(authorityList);
 
@@ -166,6 +170,8 @@ function fillPanel(person) {
   panel.querySelector('.Admin_Save').hidden = !canChange;
   panel.querySelector('.Admin_Disable').hidden = !canChange;
   panel.querySelector('.Admin_Enable').hidden = person.authority !== 'disabled';
+  panel.querySelector('.Admin_Edit').hidden = person.authority !== 'resident';
+  panel.querySelector('.Admin_Delete').hidden = person.authority !== 'resident';
   const locked = panel.querySelector('.Admin_Locked');
   locked.hidden = canChange;
   if (canChange) authorityList.value = person.authority;
@@ -173,39 +179,115 @@ function fillPanel(person) {
 }
 
 // ------ SECTION 7: CONFIRM PANEL ----
-function fillConfirm(authority) {
-  const change = openPerson.authority === 'disabled' ? 'enabled' : authority;
-  confirmPanel.elements.user_id.value = openPerson.userID;
-  confirmPanel.elements.authority.value = authority;
+let confirmed = null;
+
+function askConfirm(change, action) {
+  confirmed = action;
   confirmPanel.querySelector('.Admin_Confirm_Name').textContent = fullName(openPerson);
   setText(confirmPanel.querySelector('.Status_Panel_Title'), `admin.confirm.${change}.title`);
   setText(confirmPanel.querySelector('.Admin_Confirm_Body'), `admin.confirm.${change}.body`);
   setText(confirmPanel.querySelector('.Admin_Confirm span'), `admin.confirm.${change}.submit`);
-  const color = change === 'disabled' ? 'Red' : 'Blue';
+  const color = change === 'disabled' || change === 'delete' ? 'Red' : 'Blue';
   confirmPanel.querySelector('.Admin_Confirm').className = `${color}_Button ${color}_Button_Wide Admin_Confirm`;
 }
 
-panel.querySelector('.Admin_Disable').addEventListener('click', () => fillConfirm('disabled'));
-panel.querySelector('.Admin_Enable').addEventListener('click', () => fillConfirm('user'));
+panel.querySelector('.Admin_Disable').addEventListener('click', () => askConfirm('disabled', () => setAuthority('disabled')));
+panel.querySelector('.Admin_Enable').addEventListener('click', () => askConfirm('enabled', () => setAuthority('user')));
+panel.querySelector('.Admin_Delete').addEventListener('click', () => askConfirm('delete', deleteResident));
 panel.querySelector('.Admin_Save').addEventListener('click', event => {
-  if (authorityList.value !== openPerson.authority) return fillConfirm(authorityList.value);
+  const authority = authorityList.value;
+  if (authority !== openPerson.authority) return askConfirm(authority, () => setAuthority(authority));
   event.preventDefault();
   panel.hidePopover();
 });
 
-onSubmit(confirmPanel, data => {
-  const person = openPerson;
-  const before = person.authority;
+onSubmit(confirmPanel, () => {
   panel.hidePopover();
-  showAuthority(person, data.get('authority'));
-  saving = saving.then(() => changeAuthority(data)).catch(error => {
-    showAuthority(person, before);
-    alert(errorText(error));
-  });
+  confirmed();
 });
 
-function showAuthority(person, authority) {
-  person.authority = authority;
-  fillPerson(person.row, person);
-  if (makeFilter()(person) !== person.row.isConnected) showTable();
+// ------ SECTION 8: SAVING IN THE BACKGROUND ----
+let saving = Promise.resolve();
+
+function save(send, undo) {
+  saving = saving.then(send).catch(error => {
+    undo();
+    alert(errorText(error));
+  });
+}
+
+function setAuthority(authority) {
+  const person = openPerson;
+  const before = person.authority;
+  updatePerson(person, { authority });
+  save(() => changeAuthority(person.userID, authority), () => updatePerson(person, { authority: before }));
+}
+
+function deleteResident() {
+  const person = openPerson;
+  people = people.filter(other => other !== person);
+  showTable();
+  save(() => removeResident(person.brngyID), () => {
+    people.push(person);
+    updatePerson(person, {});
+  });
+}
+
+function updatePerson(person, changes) {
+  Object.assign(person, changes, { searchText: null });
+  if (person.row) fillPerson(person.row, person);
+  people.sort(byBarangayId);
+  showTable();
+}
+
+// ------ SECTION 9: RESIDENT FORM ----
+const FIELDS = ['brngyID', 'nameFirst', 'nameMiddle', 'nameLast', 'address'];
+let formPerson = null;
+
+function openForm(person) {
+  formPerson = person;
+  const kind = person ? 'edit' : 'add';
+  for (const name of FIELDS) residentForm.elements[name].value = person?.[name] ?? '';
+  residentForm.elements.brngyID.readOnly = person !== null;
+  setText(residentForm.querySelector('.Form_Error'), '');
+  setText(residentForm.querySelector('.Form_Panel_Title'), `admin.resident.${kind}Title`);
+  setText(residentForm.querySelector('#resident-id-hint'), `admin.resident.${person ? 'idLocked' : 'idHint'}`);
+  setText(residentForm.querySelector('.Admin_Resident_Submit'), `admin.resident.${person ? 'save' : 'add'}`);
+  panel.hidePopover();
+  formPanel.showModal();
+}
+
+document.querySelector('.Admin_Add').addEventListener('click', () => openForm(null));
+panel.querySelector('.Admin_Edit').addEventListener('click', () => openForm(openPerson));
+formPanel.querySelector('.Admin_Resident_Cancel').addEventListener('click', () => formPanel.close());
+formPanel.addEventListener('close', () => {
+  if (!formPerson) return;
+  fillPanel(formPerson);
+  panel.showPopover();
+});
+
+onSubmit(residentForm, async data => {
+  const resident = Object.fromEntries(FIELDS.map(name => [name, data.get(name).trim()]));
+  resident.brngyID = resident.brngyID.toUpperCase();
+  try {
+    await (formPerson ? editResident(resident) : addResident(resident));
+  } catch (error) {
+    if (error.status !== 409) throw error;
+    throw { error: `admin.resident.errors.${formPerson ? 'hasAccount' : 'idTaken'}` };
+  }
+  if (!formPerson) {
+    formPerson = { authority: 'resident' };
+    people.push(formPerson);
+  }
+  updatePerson(formPerson, resident);
+  goToPerson(formPerson);
+  formPanel.close();
+});
+
+function goToPerson(person) {
+  const position = people.filter(makeFilter()).indexOf(person);
+  if (position === -1) return;
+  page = Math.floor(position / ROWS_PER_PAGE) + 1;
+  showTable();
+  person.row.scrollIntoView({ block: 'center' });
 }

@@ -1,5 +1,5 @@
 import { getCase, getFile, changeStatus } from './api.js';
-import { startSignedInPage, showPage, onSubmit, setText, setDate, showStatus, fileUrl, errorText, leave, t } from './common.js';
+import { startSignedInPage, showPage, onSubmit, setText, setDate, showStatus, showItem, fileUrl, errorText, leave } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const NEXT_STATUSES = {
@@ -43,7 +43,7 @@ else fillDocument(caseData.document, caseData.files);
 
 // ------ SECTION 3: REPORT DETAILS ----
 function fillReport(report, photos) {
-  field('handle.case.reportTitle').textContent = request.serviceItem;
+  showItem(field('handle.case.reportTitle'), request.serviceItem);
   field('handle.case.description').textContent = report.description;
   field('handle.case.location').textContent = report.location;
   const list = article.querySelector('.Case_Photos');
@@ -67,13 +67,14 @@ function showNone(list) {
 
 // ------ SECTION 4: DOCUMENT DETAILS ----
 function fillDocument(details, files) {
-  field('handle.case.documentRequested').textContent = request.serviceItem;
+  showItem(field('handle.case.documentRequested'), request.serviceItem);
   const purpose = field('documents.purpose.title');
   if (details.purpose === 'other') purpose.textContent = details.purposeOther;
   else if (details.purpose) setText(purpose.firstElementChild, `documents.purpose.${details.purpose}`);
   else purpose.parentElement.remove();
   field('documents.details.firstName').textContent = details.nameFirst;
-  field('documents.details.middleName').textContent = details.nameMiddle || t('handle.case.none');
+  if (details.nameMiddle) field('documents.details.middleName').textContent = details.nameMiddle;
+  else setText(field('documents.details.middleName'), 'handle.case.none');
   field('documents.details.lastName').textContent = details.nameLast;
   field('documents.details.address').textContent = details.address;
   field('documents.details.age').textContent = details.age;

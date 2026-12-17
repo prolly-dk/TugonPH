@@ -1,34 +1,10 @@
 import { getMe, logOut, getNotifications } from './api.js';
+import { t, setText, setDate, findKey, onLanguageChange } from './localization.js';
 
 // ------ SECTION 1: TEXT ----
-const TEXTS = await fetch(new URL('../lang/en_lang.json', import.meta.url))
-  .then(response => response.json())
-  .catch(() => ({}));
+export { t, setText, setDate, onLanguageChange };
 
-export function t(key) {
-  const text = key.split('.').reduce((group, part) => group?.[part], TEXTS);
-  return typeof text === 'string' ? text : key;
-}
-
-export function setText(element, key) {
-  element.dataset.i18n = key;
-  element.textContent = t(key);
-}
-
-// ------ SECTION 2: DATES AND FILE LINKS ----
-export function setDate(time, isoDate) {
-  const [year, month, day] = isoDate.split('-').map(Number);
-  time.dateTime = isoDate;
-  time.textContent = new Date(year, month - 1, day)
-    .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-}
-
-function setDateTime(time, instant) {
-  time.dateTime = instant;
-  time.textContent = new Date(instant)
-    .toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
-}
-
+// ------ SECTION 2: FILE LINKS ----
 const SITE_ROOT = new URL('../', import.meta.url);
 
 export function fileUrl(path) {
@@ -51,12 +27,22 @@ export function showStatus(element, group, status) {
   setText(element, `${group}.statuses.${status}`);
 }
 
+export function showItem(element, name) {
+  const key = findKey(name, ['documents.types', 'report.issues']);
+  setText(element, key);
+  if (!key) element.textContent = name;
+}
+
 // ------ SECTION 4: ERRORS ----
-export function errorText(error) {
+export function errorKey(error) {
   console.error(error);
-  if (error instanceof TypeError) return t('common.errors.serverDown');
+  if (error instanceof TypeError) return 'common.errors.serverDown';
   const key = error?.error;
-  return key && t(key) !== key ? t(key) : t('common.errors.generic');
+  return key && t(key) !== key ? key : 'common.errors.generic';
+}
+
+export function errorText(error) {
+  return t(errorKey(error));
 }
 
 // ------ SECTION 5: FORMS ----
@@ -69,14 +55,14 @@ export function onSubmit(form, send) {
     for (const [name, value] of [...data]) {
       if (value instanceof File && !value.name) data.delete(name);
     }
-    if (message) message.textContent = '';
+    if (message) setText(message, '');
     if (button) button.disabled = true;
     try {
       await send(data);
     } catch (error) {
       if (message) {
         form.querySelector(':popover-open')?.hidePopover();
-        message.textContent = errorText(error);
+        setText(message, errorKey(error));
       } else {
         alert(errorText(error));
       }
@@ -166,26 +152,29 @@ function startNotifications(me) {
   const note = panel.querySelector('.Notification_Note');
   const template = list.querySelector('.Notification_Item');
   const seenKey = `tugonSeenNotification-${me?.userID}`;
+  let newCount = 0;
   list.replaceChildren();
 
   async function load() {
     try {
       const notifications = await getNotifications();
       list.replaceChildren(...notifications.map(item => makeNotification(template, item)));
-      note.textContent = notifications.length ? '' : t('common.notifications.empty');
+      setText(note, notifications.length ? '' : 'common.notifications.empty');
       if (panel.matches(':popover-open') && notifications.length) {
         localStorage.setItem(seenKey, notifications[0].notificationID);
       }
-      showNewCount(countNew(notifications, localStorage.getItem(seenKey)));
+      newCount = countNew(notifications, localStorage.getItem(seenKey));
+      showNewCount(newCount);
     } catch (error) {
       list.replaceChildren();
-      note.textContent = errorText(error);
+      setText(note, errorKey(error));
     }
   }
 
   panel.addEventListener('toggle', event => {
     if (event.newState === 'open') load();
   });
+  onLanguageChange(() => showNewCount(newCount));
   load();
 }
 
@@ -204,9 +193,9 @@ function showNewCount(count) {
 function makeNotification(template, notification) {
   const row = template.cloneNode(true);
   const field = name => row.querySelector(`[data-notification="${name}"]`);
-  field('item').textContent = notification.serviceItem;
+  showItem(field('item'), notification.serviceItem);
   setText(field('message'), `common.notifications.${notification.serviceType}.${notification.notificationType}`);
-  setDateTime(field('createdAt'), notification.createdAt);
+  setDate(field('createdAt'), notification.createdAt);
   return row;
 }
 

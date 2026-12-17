@@ -1,5 +1,5 @@
 import { getMe, getNews, getLatestNews, addNews, editNews, removeNews } from './api.js';
-import { fillHeader, showPage, isStaff, onSubmit, setText, setDate, fileUrl, errorText, t } from './common.js';
+import { fillHeader, showPage, isStaff, onSubmit, setText, setDate, fileUrl, errorKey } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 const onNewsPage = document.querySelector('.News_List') !== null;
@@ -29,10 +29,10 @@ async function loadNews() {
       list.append(makeCard(item));
       panelPlace.append(makePanel(item));
     }
-    if (note) note.textContent = news.length ? '' : t('news.empty');
+    if (note) setText(note, news.length ? '' : 'news.empty');
   } catch (error) {
-    const text = errorText(error);
-    if (note) note.textContent = text;
+    const key = errorKey(error);
+    if (note) setText(note, key);
   }
 }
 
@@ -140,7 +140,7 @@ function openForm(item) {
     newsForm.elements[name].value = values[name] ?? '';
   }
   newsForm.elements.news_id.value = values.newsID ?? '';
-  newsForm.querySelector('.Form_Error').textContent = '';
+  setText(newsForm.querySelector('.Form_Error'), '');
   setText(newsForm.querySelector('.News_Form_Title'), item ? 'news.form.editTitle' : 'news.form.addTitle');
   setText(newsForm.querySelector('.News_Form_Submit'), item ? 'news.form.save' : 'news.form.post');
   formPanel.showModal();

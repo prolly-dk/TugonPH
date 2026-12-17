@@ -3,7 +3,7 @@ import { startSignedInPage, showPage, onSubmit, setText, leave } from './common.
 
 // ------ SECTION 1: PAGE START ----
 const documentName = document.querySelector('[data-document="name"]');
-documentName.textContent = '';
+setText(documentName, '');
 const me = await startSignedInPage();
 const form = document.querySelector('.Details_Form');
 let draft;

@@ -137,26 +137,6 @@ img { display: block; }
   justify-content: flex-end;
   gap: 0.9375rem;
 }
-/* Icon buttons (notifications, language) */
-.Icon_Button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-}
-.Icon_Button img { width: 1.75rem; height: 1.75rem; }
-.Icon_Button:hover,
-.Icon_Button:focus-visible { background: rgba(255, 255, 255, 0.12); }
-.Icon_Button:focus-visible { outline: 0.125rem solid var(--main-white); outline-offset: 0.125rem; }
-.Icon_Button:active { background: rgba(255, 255, 255, 0.2); }
-
 /* HOLLOW BELL */
 .Notification_Button .Bell_Hollow,
 .Notification_Button:has(+ .Notification_Panel:popover-open) .Bell_Solid { display: none; }
@@ -323,13 +303,13 @@ body:has(.Notification_Panel:popover-open) .Account_Menu_Panel { visibility: hid
 .Home {
   display: flex;
   flex-direction: column;
-  gap: 5.0625rem;
+  gap: 2.5rem;
   width: min(83.1875rem, 100% - 6.25rem);
-  margin: 5.0625rem auto 3.125rem;
+  margin: 2.1875rem auto 3.125rem;
 }
 
 /* ------ SECTION 5: REQUESTS AND REPORTS ---- */
-.Activity_Section { display: flex; flex-direction: column; gap: 1.75rem; }
+.Activity_Section { display: flex; flex-direction: column; gap: 1.25rem; }
 /* REQUEST BOX */
 .Overview {
   border-bottom: 0.3125rem solid var(--main-blue);
@@ -467,7 +447,7 @@ body:has(.Notification_Panel:popover-open) .Account_Menu_Panel { visibility: hid
 .Status_Rejected { background: rgba(206, 17, 38, 0.1); color: var(--main-red); }
 
 /* ------ SECTION 6: SERVICES ---- */
-.Services { display: flex; flex-direction: column; gap: 1.75rem; }
+.Services { display: flex; flex-direction: column; gap: 1.25rem; }
 .Services_Title,
 .Activity_Section_Title { font-size: var(--text-title); font-weight: 800; color: var(--dark-blue); }
 /* SERVICE CARDS */
@@ -493,7 +473,11 @@ body:has(.Notification_Panel:popover-open) .Account_Menu_Panel { visibility: hid
 .Service_Card:focus-visible { outline: 0.125rem solid var(--main-blue); outline-offset: 0.25rem; }
 .Service_Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
 .Service_Card_Icon { width: 3.125rem; height: 3.125rem; }
-.Service_Card_Title { font-size: var(--text-header); font-weight: 500; white-space: nowrap; }
+.Service_Card_Title { font-size: var(--text-header); font-weight: 500; line-height: 1.2; }
+@media (min-width: 48.0625rem) and (max-width: 64rem) {
+  .Services_Cards { gap: 0.9375rem; }
+  .Service_Card { flex: 1 1 0; gap: 0.75rem; min-width: 0; padding: 0 0.625rem; }
+}
 
 /* CARD ICONS */
 .Icon_Latest_News img { width: 100%; height: 100%; left: 0; top: 0; }
@@ -593,9 +577,8 @@ body:has(.Remove_Panel:popover-open) { overflow: hidden; }
   .Header_Logos { flex: 1 1 0; min-width: 2.75rem; }
   .Header_Logos img { width: 2.75rem; max-width: 100%; height: auto; aspect-ratio: 1; }
 
-  .Home { gap: 2.5rem; width: calc(100% - 2.5rem); margin: 1.875rem auto 2.5rem; }
+  .Home { gap: 1.875rem; width: calc(100% - 2.5rem); margin: 1.5625rem auto 2.5rem; }
 
-  .Activity_Section { gap: 1.25rem; }
   .Activity_Section_Title { font-size: var(--text-subtitle); text-align: center; }
 
   .Activity { height: auto; padding: 0.8125rem; }
@@ -613,7 +596,6 @@ body:has(.Remove_Panel:popover-open) { overflow: hidden; }
   .Remove_Panel { width: calc(100% - 2.5rem); padding: 2.1875rem 1.25rem 1.5625rem; }
   .Status { white-space: normal; }
 
-  .Services { gap: 1.25rem; }
   .Services_Title { font-size: var(--text-subtitle); text-align: center; }
   .Services_Cards { flex-direction: column; gap: 0.625rem; }
   .Service_Card { flex: none; justify-content: flex-start; }
