@@ -109,7 +109,8 @@ public class AdminUserController {
 
         // Only user and staff are allowed
         if (!"user".equals(newAuthority) &&
-                !"staff".equals(newAuthority)) {
+                !"staff".equals(newAuthority) &&
+                !"disabled".equals(newAuthority)) {
 
             throw error(HttpStatus.BAD_REQUEST);
         }
