@@ -94,7 +94,7 @@ public class AdminUserController {
                 limit, offset);
     }
 
-    // PROMOTE OR DEMOTE USER ACCOUNTS
+    // PROMOTE, DEMOTE, DISABLE, OR ENABLE ACCOUNTS
     @PatchMapping(
             value = "/{id}/authority",
             consumes = "application/json")
@@ -107,7 +107,7 @@ public class AdminUserController {
 
         String newAuthority = body.authority();
 
-        // Only user and staff are allowed
+        // Allowed target authorities
         if (!"user".equals(newAuthority) &&
                 !"staff".equals(newAuthority) &&
                 !"disabled".equals(newAuthority)) {
@@ -129,11 +129,19 @@ public class AdminUserController {
                 id).stream().findFirst()
                 .orElseThrow(() -> error(HttpStatus.NOT_FOUND));
 
-        // Protect admin and disabled accounts
+        // Protect administrator accounts
         if (!"user".equals(currentAuthority) &&
-                !"staff".equals(currentAuthority)) {
+                !"staff".equals(currentAuthority) &&
+                !"disabled".equals(currentAuthority)) {
 
-            throw error(HttpStatus.FORBIDDEN);
+        throw error(HttpStatus.FORBIDDEN);
+        }
+
+        // Restore disabled accounts as regular users only
+        if ("disabled".equals(currentAuthority) &&
+                !"user".equals(newAuthority)) {
+
+        throw error(HttpStatus.BAD_REQUEST);
         }
 
         if (!currentAuthority.equals(newAuthority)) {
