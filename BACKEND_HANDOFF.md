@@ -12,23 +12,23 @@ Branch: `backEnd`. The latest revisions, including removal of the permanent requ
 
 All Java files are under `backend/src/main/java/com/barangay/system/`.
 
-| File | What it handles |
-|---|---|
-| `AuthController.java` | Signup, login, session/profile retrieval and logout endpoints |
-| `AuthService.java` | Input validation, resident verification, BCrypt password hashing and login checks |
-| `AccountController.java`, `AccountStatusFilter.java` | Account contact/password updates, logical deactivation and session checks |
-| `Resident.java`, `ResidentRepository.java` | Resident records and Barangay ID lookup |
-| `AdminResidentController.java`, `AdminResidentRepository.java` | Admin-only resident CRUD |
-| `User.java`, `UserRepository.java` | User accounts, account lookup and registration |
-| `ServiceRequest.java`, `ServiceRequestRepository.java` | Request ID generation, request records and status updates |
-| `DocumentRequest.java`, `DocumentRequestRepository.java` | Document request details |
-| `Report.java`, `ReportRepository.java` | Issue report details |
-| `RequestController.java`, `RequestService.java` | Resident request list/details, document drafts, report and document submission |
-| `FileStorageService.java`, `FileController.java` | Private uploads and authorized file access |
-| `StaffController.java`, `StaffService.java` | Handle dashboard, case details and status changes |
-| `News.java`, `NewsRepository.java`, `NewsController.java` | Public news retrieval and news database operations |
-| `StaffNewsController.java` | Staff/admin news creation, detail, editing and deletion |
-| `RequestVisibilityController.java` | Hide finished documents and resolved reports from the owner’s main page |
+| File                                                           | What it handles                                                                   |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `AuthController.java`                                          | Signup, login, session/profile retrieval and logout endpoints                     |
+| `AuthService.java`                                             | Input validation, resident verification, BCrypt password hashing and login checks |
+| `AccountController.java`, `AccountStatusFilter.java`           | Account contact/password updates, logical deactivation and session checks         |
+| `Resident.java`, `ResidentRepository.java`                     | Resident records and Barangay ID lookup                                           |
+| `AdminResidentController.java`, `AdminResidentRepository.java` | Admin-only resident CRUD                                                          |
+| `User.java`, `UserRepository.java`                             | User accounts, account lookup and registration                                    |
+| `ServiceRequest.java`, `ServiceRequestRepository.java`         | Request ID generation, request records and status updates                         |
+| `DocumentRequest.java`, `DocumentRequestRepository.java`       | Document request details                                                          |
+| `Report.java`, `ReportRepository.java`                         | Issue report details                                                              |
+| `RequestController.java`, `RequestService.java`                | Resident request list/details, document drafts, report and document submission    |
+| `FileStorageService.java`, `FileController.java`               | Private uploads and authorized file access                                        |
+| `StaffController.java`, `StaffService.java`                    | Handle dashboard, case details and status changes                                 |
+| `News.java`, `NewsRepository.java`, `NewsController.java`      | Public news retrieval and news database operations                                |
+| `StaffNewsController.java`                                     | Staff/admin news creation, detail, editing and deletion                           |
+| `RequestVisibilityController.java`                             | Hide finished documents and resolved reports from the owner’s main page           |
 
 
 
@@ -574,6 +574,89 @@ IDs are normalized to uppercase and limited to 13 characters. First and last nam
 
 Tested admin create/read/list/update/delete, duplicate ID protection and database preservation using fictional records. Confirm the exact response envelope against the latest Java source/API before building the admin UI.
 
+## Admin Account Management
+
+These endpoints are exclusively accessible to accounts with `admin` authority.
+
+### GET /api/admin/users
+
+Retrieves registered accounts, including users, staff, administrators and disabled accounts.
+
+**Optional query parameters:**
+
+- `limit`: Default 50, maximum 100.
+    
+- `offset`: Default 0.
+    
+
+**Response fields:**
+
+- userID
+    
+- authority
+    
+- brngyID
+    
+- emailAddress
+    
+- phoneNumber
+    
+- nameFirst
+    
+- nameMiddle
+    
+- nameLast
+    
+- address
+    
+
+Passwords and password hashes are excluded from the response.
+
+### PATCH /api/admin/users/{id}/authority
+
+Changes the authority of an existing user or staff account.
+
+**Request body:**
+
+```
+{
+    "authority": "staff"
+}
+```
+
+Supported authority values:
+
+- `staff` — Promote a resident account.
+    
+- `user` — Demote a staff account.
+    
+
+**Restrictions:**
+
+- Only administrators can change account authorities.
+    
+- Administrator accounts cannot be modified.
+    
+- Disabled accounts cannot be reactivated.
+    
+- Promotion to administrator is prohibited.
+    
+- Affected accounts must log in again when their existing session no longer matches their current authority.
+    
+
+**HTTP response codes:**
+
+- 200 — Successful operation
+    
+- 400 — Invalid authority or parameters
+    
+- 401 — Unauthorized or invalidated session
+    
+- 403 — Insufficient permissions or protected account
+    
+- 404 — Account not found
+    
+- 409 — Concurrent account modification
 ## 9. File retrieval
 
 | Method | Endpoint | Response |

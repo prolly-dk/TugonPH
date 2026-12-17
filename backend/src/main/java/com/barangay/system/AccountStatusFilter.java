@@ -47,7 +47,7 @@ public class AccountStatusFilter extends OncePerRequestFilter {
                     "staff".equals(role) ||
                     "admin".equals(role);
 
-            if (!active) {
+            if (!active || !role.equals(profile.authority())) {
 
                 session.invalidate();
 
