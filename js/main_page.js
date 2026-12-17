@@ -25,8 +25,14 @@ function makeRow(request) {
   row.querySelector('[data-field="item"]').textContent = request.serviceItem;
   setDate(row.querySelector('[data-field="dateFiled"]'), request.dateFiled);
   showStatus(row.querySelector('[data-field="status"]'), 'home.activity', request.status);
-  row.querySelector('.Activity_Remove').addEventListener('click', () => {
-    removePanel.elements.request_id.value = request.requestID;
+  const button = row.querySelector('.Activity_Remove');
+  if (request.rejectReason) {
+    const key = 'home.activity.rejected.button';
+    button.dataset.i18nAriaLabel = button.dataset.i18nTitle = key;
+    button.ariaLabel = button.title = t(key);
+  }
+  button.addEventListener('click', () => {
+    fillRemovePanel(request);
     rowToRemove = row;
   });
   return row;
@@ -37,6 +43,15 @@ function updateNote() {
 }
 
 // ------ SECTION 3: REMOVE PANEL ----
+function fillRemovePanel(request) {
+  const words = `home.activity.${request.rejectReason ? 'rejected' : 'remove'}`;
+  removePanel.elements.request_id.value = request.requestID;
+  setText(removePanel.querySelector('.Remove_Panel_Title'), `${words}.title`);
+  removePanel.querySelector('.Remove_Panel_Reason').textContent = request.rejectReason ?? '';
+  setText(removePanel.querySelector('.Remove_Panel_Body'), `${words}.body`);
+  setText(removePanel.querySelector('.Remove_Panel_Cancel'), `${words}.cancel`);
+}
+
 onSubmit(removePanel, async data => {
   await hideRequest(data);
   removePanel.hidePopover();

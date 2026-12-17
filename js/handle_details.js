@@ -33,16 +33,13 @@ const article = examples.find(example => example.dataset.type === request.servic
 document.querySelector('.Back_Link').after(article);
 const field = key => article.querySelector(`dt[data-i18n="${key}"] + dd`);
 
-article.dataset.status = request.status;
 article.querySelector('.Case_Title').lastChild.textContent = request.requestID;
 setDate(article.querySelector('.Case_Meta time'), request.dateFiled);
-showStatus(article.querySelector('.Case_Meta .Status'), 'handle', request.status);
 field('handle.case.userId').textContent = sender.userID;
 field('handle.case.barangayId').textContent = sender.brngyID;
 field('handle.case.name').textContent = sender.name;
 if (isReport) fillReport(caseData.report, caseData.photos);
 else fillDocument(caseData.document, caseData.files);
-if (request.status === 'rejected') addRejectReason(request.rejectReason);
 
 // ------ SECTION 3: REPORT DETAILS ----
 function fillReport(report, photos) {
@@ -123,40 +120,65 @@ async function loadFile(item, file) {
 }
 
 // ------ SECTION 6: REASON FOR REJECTING ----
-function addRejectReason(reason) {
-  const box = document.createElement('div');
-  const term = document.createElement('dt');
-  const detail = document.createElement('dd');
-  box.className = 'Case_Field Case_Field_Wide';
-  setText(term, 'handle.case.rejectReason');
-  detail.textContent = reason;
-  box.append(term, detail);
-  article.querySelector('.Case_Fields').append(box);
-}
+const rejectReason = document.createElement('div');
+const rejectReasonText = document.createElement('dd');
+rejectReason.className = 'Case_Field Case_Field_Wide';
+rejectReason.append(document.createElement('dt'), rejectReasonText);
+setText(rejectReason.firstElementChild, 'handle.case.rejectReason');
 
-// ------ SECTION 7: SET STATUS ----
-const allowed = NEXT_STATUSES[request.status] ?? [];
+// ------ SECTION 7: CURRENT STATUS ----
 const wrongType = isReport ? 'For_Document' : 'For_Report';
 for (const element of document.querySelectorAll(`.Status_Panel .${wrongType}`)) element.remove();
 for (const input of document.querySelectorAll('.Status_Panel [name="request_id"]')) input.value = request.requestID;
 
-if (allowed.length === 0) {
-  const note = document.createElement('p');
-  note.className = 'Case_Finished';
-  setText(note, 'handle.case.finished');
-  article.querySelector('.Case_Status').replaceChildren(note);
-} else {
+const statusMenu = article.querySelector('.Status_Menu');
+const finishedNote = document.createElement('p');
+finishedNote.className = 'Case_Finished';
+setText(finishedNote, 'handle.case.finished');
+
+function showCaseStatus(status, reason) {
+  const allowed = NEXT_STATUSES[status] ?? [];
+  article.dataset.status = status;
+  showStatus(article.querySelector('.Case_Meta .Status'), 'handle', status);
+  statusMenu.open = false;
+  article.querySelector('.Case_Status').replaceChildren(allowed.length ? statusMenu : finishedNote);
   for (const button of article.querySelectorAll('.Status_Menu_Item')) {
-    const status = button.popoverTargetElement.querySelector('[name="status"]').value;
-    button.disabled = !allowed.includes(status);
+    button.disabled = !allowed.includes(button.popoverTargetElement.querySelector('[name="status"]').value);
   }
+  rejectReasonText.textContent = reason;
+  if (status === 'rejected') article.querySelector('.Case_Fields').append(rejectReason);
+  else rejectReason.remove();
 }
+showCaseStatus(request.status, request.rejectReason);
 showPage();
 
 // ------ SECTION 8: STATUS PANELS ----
+let savedStatus = request.status;
+let saving = null;
+
 for (const panel of document.querySelectorAll('.Status_Panel')) {
   onSubmit(panel, async data => {
-    await changeStatus(data);
-    location.reload();
+    const status = data.get('status');
+    panel.hidePopover();
+    showCaseStatus(status, data.get('reason'));
+    const save = Promise.resolve(saving).catch(() => {}).then(() => changeStatus(data));
+    saving = save;
+    try {
+      await save;
+      savedStatus = status;
+    } catch (error) {
+      showCaseStatus(savedStatus);
+      throw error;
+    } finally {
+      if (saving === save) saving = null;
+    }
   });
 }
+
+const backLink = document.querySelector('.Back_Link');
+backLink.addEventListener('click', async event => {
+  if (!saving) return;
+  event.preventDefault();
+  await saving.catch(() => {});
+  location.href = backLink.href;
+});

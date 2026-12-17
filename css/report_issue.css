@@ -2,30 +2,6 @@
 /* FIELDS */
 .Report_Fields { display: flex; flex-direction: column; gap: 1.5625rem; }
 
-/* ISSUE DROPDOWN */
-.Select_Wrap { position: relative; }
-.Select_Wrap::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: 1.125rem;
-  width: 0.625rem;
-  height: 0.625rem;
-  border-right: 0.1875rem solid var(--main-blue);
-  border-bottom: 0.1875rem solid var(--main-blue);
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
-.Field_Select {
-  padding-right: 3rem;
-  font-weight: 500;
-  color: var(--dark-blue);
-  appearance: none;
-  cursor: pointer;
-}
-.Field_Select:invalid { color: var(--light-grey); }
-.Field_Select option { color: var(--black); }
-
 /* OTHER ISSUE BOX */
 @supports selector(:has(*)) {
   .Report_Other { display: none; }

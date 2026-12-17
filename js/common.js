@@ -105,7 +105,12 @@ export function isStaff(user) {
   return user?.authority === 'staff' || user?.authority === 'admin';
 }
 
-export async function startSignedInPage({ staffOnly = false } = {}) {
+export function homePage(user) {
+  if (user?.authority === 'admin') return 'admin.html';
+  return user?.authority === 'staff' ? 'handle.html' : 'main_page.html';
+}
+
+export async function startSignedInPage({ staffOnly = false, adminOnly = false } = {}) {
   let me = null;
   try {
     me = await getMe();
@@ -113,7 +118,9 @@ export async function startSignedInPage({ staffOnly = false } = {}) {
     if (error.status === 401) return leave('login.html');
     console.error(error);
   }
-  if (staffOnly && me && !isStaff(me)) return leave('main_page.html');
+  let allowed = isStaff(me) === staffOnly;
+  if (adminOnly) allowed = me?.authority === 'admin';
+  if (me && !allowed) return leave(homePage(me));
   fillHeader(me);
   return me;
 }
@@ -125,7 +132,16 @@ export function showPage() {
 export function fillHeader(me) {
   document.querySelector('[data-user="name"]').textContent = me?.name ?? '';
   if (me?.picture) document.querySelector('.Account_Menu_Avatar').src = fileUrl(me.picture);
+  if (me?.authority !== 'admin') {
+    for (const link of document.querySelectorAll('.Header a[href="admin.html"]')) link.remove();
+  }
   if (isStaff(me)) {
+    for (const page of ['main_page.html', 'document_request.html', 'report_issue.html']) {
+      for (const link of document.querySelectorAll(`.Header a[href="${page}"]`)) link.remove();
+    }
+    for (const page of ['handle.html', 'admin.html']) {
+      for (const link of document.querySelectorAll(`.Header a[href="${page}"]`)) link.parentElement.prepend(link);
+    }
     for (const element of document.querySelectorAll('.Notification_Button, .Notification_Panel')) element.remove();
   } else {
     for (const link of document.querySelectorAll('.Header a[href="handle.html"]')) link.remove();
@@ -192,4 +208,72 @@ function makeNotification(template, notification) {
   setText(field('message'), `common.notifications.${notification.serviceType}.${notification.notificationType}`);
   setDateTime(field('createdAt'), notification.createdAt);
   return row;
+}
+
+// ------ SECTION 9: DROPDOWNS ----
+export function makeDropdown(select) {
+  const box = select.parentElement;
+  const list = document.createElement('div');
+  list.className = 'Select_List';
+  list.ariaHidden = 'true';
+  list.hidden = true;
+  box.classList.add('Select_Ready');
+  box.append(list);
+
+  const choices = () => [...select.options].filter(option => !option.disabled);
+
+  function showList() {
+    list.replaceChildren(...choices().map(makeItem));
+    list.hidden = false;
+    list.scrollIntoView({ block: 'nearest' });
+  }
+
+  function hideList() {
+    list.hidden = true;
+  }
+
+  function toggleList() {
+    if (list.hidden) showList();
+    else hideList();
+  }
+
+  function makeItem(option) {
+    const item = document.createElement('div');
+    item.className = option.selected ? 'Select_Item Select_Item_Chosen' : 'Select_Item';
+    item.textContent = option.text;
+    item.addEventListener('click', () => choose(option));
+    return item;
+  }
+
+  function choose(option) {
+    option.selected = true;
+    for (const name of ['input', 'change']) select.dispatchEvent(new Event(name, { bubbles: true }));
+  }
+
+  box.addEventListener('mousedown', event => event.preventDefault());
+  box.addEventListener('click', () => {
+    if (matchMedia('(hover: hover)').matches) select.focus();
+    toggleList();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!box.contains(event.target)) hideList();
+  });
+  select.addEventListener('blur', hideList);
+  select.addEventListener('change', () => {
+    if (!list.hidden) showList();
+  });
+  select.addEventListener('keydown', event => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+    if (['Enter', ' ', 'F4'].includes(event.key) || (step && event.altKey)) {
+      event.preventDefault();
+      toggleList();
+    } else if (step) {
+      event.preventDefault();
+      const next = choices()[choices().indexOf(select.selectedOptions[0]) + step];
+      if (next) choose(next);
+    } else if (event.key === 'Escape' && !list.hidden) {
+      event.preventDefault();
+      hideList();
+    }
+  });
 }

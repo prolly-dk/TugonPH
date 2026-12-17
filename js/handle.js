@@ -9,14 +9,21 @@ rows.replaceChildren();
 await startSignedInPage({ staffOnly: true });
 
 // ------ SECTION 2: TABLE ROWS ----
-try {
-  const requests = await getAllRequests();
-  for (const request of requests) rows.append(makeRow(request));
-  note.textContent = requests.length ? '' : t('handle.empty');
-} catch (error) {
-  note.textContent = errorText(error);
-}
+await loadRows();
 showPage();
+addEventListener('pageshow', event => {
+  if (event.persisted) loadRows();
+});
+
+async function loadRows() {
+  try {
+    const requests = await getAllRequests();
+    rows.replaceChildren(...requests.map(makeRow));
+    note.textContent = requests.length ? '' : t('handle.empty');
+  } catch (error) {
+    note.textContent = errorText(error);
+  }
+}
 
 function makeRow(request) {
   const row = template.cloneNode(true);

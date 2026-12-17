@@ -13,14 +13,16 @@
     "nav": {
       "label": "Main",
       "services": "Services",
+      "dashboard": "Dashboard",
       "news": "News",
       "documents": "Documents",
       "report": "Report",
-      "handle": "Handle"
+      "handle": "Handle",
+      "admin": "Admin"
     },
     "account": {
-      "signUp": "Sign-Up",
-      "logIn": "Log-In",
+      "signUp": "Sign Up",
+      "logIn": "Log In",
       "mainPage": "Main Page",
       "menu": "Account",
       "switchAccount": "Switch Account",
@@ -54,7 +56,7 @@
       "fileTooBig": "A file is larger than 5 MB. Please choose a smaller one"
     },
     "footer": {
-      "logoAlt": "Tugon – Barangay Manuyo Tres Online Service Desk",
+      "logoAlt": "Tugon",
       "aboutUs": "About Us",
       "contactUs": "Contact Us",
       "documentRequest": "Document Request",
@@ -84,14 +86,14 @@
   },
 
   "landing": {
-    "pageTitle": "TugonPH – Barangay Online Service Desk",
+    "pageTitle": "Tugon – Barangay Online Service Desk",
     "hero": {
       "titlePlace": "Manuyo Tres",
       "titleLine1": "Barangay Services",
       "titleLine2": "At the Convenience of your Own Home",
       "text1": "Tugon is an online Barangay Service Desk that offers services of a typical Barangay Hall Digitally!",
       "text2": "No need to wait for long queues and deal with the hassle of commuting",
-      "signUp": "Sign-Up",
+      "signUp": "Sign Up",
       "services": "Our Services",
       "why": "Why Use Us?"
     },
@@ -123,11 +125,11 @@
       "stepsTitle": "3 Step Account Creation!",
       "step1": "Enter your E-mail Address and Phone Number",
       "step1Alt": "Step 1",
-      "step2": "Sign-Up using your Registered Barangay ID",
+      "step2": "Sign Up using your Registered Barangay ID",
       "step2Alt": "Step 2",
       "step3": "And enjoy your seamless Barangay Service!",
       "step3Alt": "Step 3",
-      "button": "Sign-Up"
+      "button": "Sign Up"
     },
     "news": {
       "title": "Latest News",
@@ -147,9 +149,14 @@
     "forgotPassword": "Forgot Password?",
     "submit": "Log In",
     "createAccount": "Create Account",
+    "disabled": {
+      "pageTitle": "Account Disabled – Tugon",
+      "subtitle": "Account Disabled",
+      "body": "This account has been disabled, so you can't log in with it. If you think this is a mistake, please go to the barangay hall."
+    },
     "errors": {
       "invalid": "Incorrect e-mail, phone number or password",
-      "unauthorized": "Please log in to continue"
+      "unauthorized": "Please Log In to continue"
     }
   },
 
@@ -322,6 +329,12 @@
         "body": "It won't show on your main page anymore. The barangay still keeps its record.",
         "submit": "Remove",
         "cancel": "Cancel"
+      },
+      "rejected": {
+        "button": "See reason",
+        "title": "Why this was rejected",
+        "body": "If you remove it, it won't show on your main page anymore. The barangay still keeps its record.",
+        "cancel": "Close"
       }
     },
     "services": {
@@ -565,6 +578,80 @@
       "finishedBody": "The case closes, and its status can't be changed anymore.",
       "body": "The user will see the new status on their main page.",
       "submit": "Confirm"
+    }
+  },
+
+  "admin": {
+    "pageTitle": "Admin – Tugon",
+    "title": "Residents and Accounts",
+    "listTitle": "Residents, users and staff",
+    "filters": {
+      "search": "Search",
+      "searchHint": "Name, ID or e-mail",
+      "account": "Account",
+      "withAccount": "With an account",
+      "withoutAccount": "Without an account"
+    },
+    "authorities": {
+      "resident": "Resident",
+      "user": "User",
+      "staff": "Staff",
+      "admin": "Admin",
+      "disabled": "Disabled"
+    },
+    "table": {
+      "barangayId": "Barangay ID",
+      "userId": "User ID",
+      "authority": "Authority",
+      "name": "Full Name",
+      "email": "E-mail",
+      "phone": "Phone",
+      "address": "Address"
+    },
+    "none": "N/A",
+    "empty": "No one matches these filters",
+    "pages": {
+      "label": "Table pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page",
+      "of": "of"
+    },
+    "panel": {
+      "change": "Change authority",
+      "hint": "Staff can handle requests and post news. After a change, the person has to log in again.",
+      "locked": {
+        "resident": "This resident has no account yet, so there is no authority to change.",
+        "admin": "The authority of an admin can't be changed here.",
+        "disabled": "This account is disabled. The person can't log in until it's enabled again."
+      },
+      "save": "Save",
+      "enable": "Enable Account",
+      "disable": "Disable Account",
+      "close": "Close"
+    },
+    "confirm": {
+      "staff": {
+        "title": "Promote to staff?",
+        "body": "They'll be able to handle requests and post news. They'll have to log in again.",
+        "submit": "Promote"
+      },
+      "user": {
+        "title": "Demote to user?",
+        "body": "They won't be able to handle requests or post news anymore. They'll have to log in again.",
+        "submit": "Demote"
+      },
+      "disabled": {
+        "title": "Disable this account?",
+        "body": "They won't be able to log in until an admin enables the account again. Their requests and reports are kept.",
+        "submit": "Disable"
+      },
+      "enabled": {
+        "title": "Enable this account?",
+        "body": "They'll be able to log in again as a user. If they were staff before, you can promote them again after this.",
+        "submit": "Enable"
+      },
+      "cancel": "Cancel"
     }
   }
 }

@@ -1,0 +1,121 @@
+/* ------ SECTION 1: SEARCH BOX ---- */
+.Admin_Search { gap: 0; }
+.Admin_Search .Field_Input { height: 2.75rem; }
+
+/* ------ SECTION 2: PEOPLE TABLE ---- */
+.Admin_Table th,
+.Admin_Table td { padding: 0.875rem 0.75rem; }
+.Admin_Table th:first-child,
+.Admin_Table td:first-child { padding-left: 1.25rem; }
+.Admin_Table td { overflow-wrap: anywhere; }
+.Admin_Table td:nth-child(3) { white-space: nowrap; }
+.Admin_Table td:nth-child(4) { overflow-wrap: break-word; }
+.Admin_Table td:nth-child(5) { min-width: 9.375rem; white-space: normal; }
+/* Open details button */
+.Admin_Row_Button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ------ SECTION 3: PAGE CONTROL ---- */
+.Page_Control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.Page_Control[hidden] { display: none; }
+.Page_Numbers { display: flex; align-items: center; gap: 0.375rem; }
+/* Page buttons */
+.Page_Button {
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0 0.625rem;
+  border: 0.125rem solid var(--main-blue);
+  border-radius: 0.625rem;
+  background: var(--main-white);
+  font: inherit;
+  font-weight: 700;
+  color: var(--main-blue);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.Page_Button:hover { background: rgba(0, 56, 168, 0.08); }
+.Page_Button:focus-visible { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.125rem; }
+.Page_Button[aria-current="page"] { background: var(--main-blue); color: var(--main-white); }
+.Page_Button:disabled { border-color: rgba(107, 107, 107, 0.4); background: none; color: var(--light-grey); cursor: default; }
+.Page_Gap { color: var(--light-grey); }
+
+/* ------ SECTION 4: DETAILS PANEL ---- */
+.Admin_Panel {
+  width: min(37.5rem, 100% - 2.5rem);
+  max-height: calc(100svh - 2.5rem);
+  overflow-y: auto;
+  scrollbar-color: var(--main-blue) transparent;
+  scrollbar-width: thin;
+}
+.Admin_Panel [hidden] { display: none; }
+.Admin_Panel .Status_Panel_Title { outline: none; overflow-wrap: anywhere; }
+/* DETAILS */
+.Admin_Fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1.875rem;
+  width: 100%;
+  margin: 0;
+  padding-block: 1.25rem;
+  border-block: 0.0625rem solid rgba(12, 25, 102, 0.12);
+  text-align: left;
+}
+.Admin_Field_Wide { grid-column: 1 / -1; }
+.Admin_Fields dt {
+  margin-bottom: 0.25rem;
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--light-grey);
+}
+.Admin_Fields dd { margin: 0; font-weight: 500; color: var(--dark-blue); line-height: 1.5; overflow-wrap: anywhere; }
+/* CONFIRM PANEL */
+.Admin_Confirm_Name { max-width: 100%; font-weight: 700; color: var(--dark-blue); overflow-wrap: anywhere; }
+
+/* ------ SECTION 5: SMALL DESKTOPS AND TABLETS ---- */
+@media (max-width: 80rem) {
+  .Admin .Handle_Layout { grid-template-columns: minmax(0, 1fr); }
+  .Admin .Handle_Filters { position: static; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem 2.5rem; }
+  .Admin .Handle_Filters_Title { width: 100%; }
+  .Admin_Search { width: 15.625rem; }
+}
+@media (min-width: 48.0625rem) and (max-width: 60rem) {
+  .Admin_Table_Area { overflow-x: auto; }
+  .Admin_Table { min-width: 54rem; }
+}
+
+/* ------ SECTION 6: PHONES ---- */
+@media (max-width: 48rem) {
+  .Admin .Handle_Filters { flex-direction: column; gap: 1.25rem; }
+  .Admin_Search { width: 100%; }
+  .Admin_Table td,
+  .Admin_Table td:first-child { min-width: 0; padding: 0; }
+  .Admin_Table td:nth-child(5),
+  .Admin_Table td:nth-child(7) { grid-column: 1 / -1; }
+  .Admin_Table .Status { display: inline-block; }
+
+  .Page_Numbers { order: -1; justify-content: center; width: 100%; }
+  .Admin_Panel { width: calc(100% - 1.25rem); max-height: calc(100svh - 1.25rem); }
+  .Admin_Fields { gap: 1rem 1.25rem; }
+  .Admin_Fields div:nth-child(n + 3) { grid-column: 1 / -1; }
+}
+
+/* ------ SECTION 7: REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+  .Page_Button { transition: none; }
+}

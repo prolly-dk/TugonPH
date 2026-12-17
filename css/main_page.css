@@ -22,10 +22,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100svh;
   margin: 0;
   background: var(--main-white);
   font-family: 'Roboto', sans-serif;
@@ -33,7 +29,6 @@ body {
   line-height: normal;
   color: var(--black);
 }
-main { flex: 1 0 auto; }
 
 p, h1, h2, h3 { margin: 0; }
 a { color: inherit; text-decoration: none; }
@@ -96,6 +91,14 @@ img { display: block; }
   background: rgba(255, 255, 255, 0.05);
 }
 .Text_Button[aria-current="page"] { font-weight: 700; }
+/* Admin button */
+.Header .Yellow_Button:focus-visible { outline-color: var(--main-white); }
+.Header .Yellow_Button[aria-current="page"] { text-decoration: underline 0.125rem; text-underline-offset: 0.25rem; }
+
+/* Narrow tablets */
+@media (max-width: 60rem) {
+  .Header_Nav { gap: 0.25rem; }
+}
 
 /* PHONE MENU */
 .Header_Menu { position: relative; display: none; }
@@ -124,6 +127,7 @@ img { display: block; }
   transform: translateX(-50%);
 }
 .Header_Menu_List .Text_Button { width: 100%; justify-content: flex-start; }
+.Header_Menu_List .Yellow_Button { width: 100%; margin-bottom: 0.375rem; }
 
 /* HEADER TOOLS */
 .Header_Tools {
@@ -337,7 +341,7 @@ body:has(.Notification_Panel:popover-open) .Account_Menu_Panel { visibility: hid
 /* SCROLL AREA */
 .Activity {
   interpolate-size: allow-keywords;
-  height: 15.625rem;
+  height: 29.0625rem;
   padding: 0.8125rem 3.4375rem;
   overflow-y: auto;
   background: linear-gradient(to bottom, rgba(1, 156, 239, 0.1), rgba(0, 56, 168, 0.14));
@@ -372,7 +376,7 @@ body:has(.Notification_Panel:popover-open) .Account_Menu_Panel { visibility: hid
 .Activity_Toggle:has(input:focus-visible) { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.25rem; }
 .Activity_Toggle_Less { display: none; }
 @supports selector(:has(*)) {
-  .Activity_Section:has(.Activity_Item:nth-child(3)) .Activity_Toggle { display: flex; }
+  .Activity_Section:has(.Activity_Item:nth-child(5)) .Activity_Toggle { display: flex; }
   .Activity_Section:has(#activity-expand:checked) .Activity { height: auto; overflow: visible; }
   .Activity_Section:has(#activity-expand:checked) .Activity_Toggle_More { display: none; }
   .Activity_Section:has(#activity-expand:checked) .Activity_Toggle_Less { display: inline; }
@@ -536,6 +540,20 @@ body:has(.Notification_Panel:popover-open) .Account_Menu_Panel { visibility: hid
 body:has(.Remove_Panel:popover-open) { overflow: hidden; }
 .Remove_Panel_Title { font-size: var(--text-header); font-weight: 700; color: var(--dark-blue); }
 .Remove_Panel p { line-height: 1.5; }
+/* REASON FOR REJECTING */
+.Remove_Panel_Reason {
+  width: 100%;
+  max-height: 12.5rem;
+  padding: 0.9375rem 1.25rem;
+  border-left: 0.3125rem solid var(--main-red);
+  border-radius: 0.625rem;
+  background: rgba(206, 17, 38, 0.06);
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+}
+.Remove_Panel_Reason:empty { display: none; }
 /* PANEL ACTIONS */
 .Remove_Panel_Actions {
   display: flex;
@@ -580,7 +598,10 @@ body:has(.Remove_Panel:popover-open) { overflow: hidden; }
   .Activity_Section { gap: 1.25rem; }
   .Activity_Section_Title { font-size: var(--text-subtitle); text-align: center; }
 
-  .Activity { height: 25rem; padding: 0.8125rem; }
+  .Activity { height: auto; padding: 0.8125rem; }
+  @supports selector(:has(*)) {
+    .Activity_Section:not(:has(#activity-expand:checked)) .Activity_Item:nth-child(n + 5) { display: none; }
+  }
   .Activity_Item {
     flex-wrap: wrap;
     align-items: flex-start;

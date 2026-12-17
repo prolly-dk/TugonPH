@@ -11,6 +11,9 @@ const panelPlace = panelTemplate.parentElement;
 const formPanel = document.querySelector('.News_Form_Panel');
 const newsForm = document.querySelector('.News_Form');
 const removePanel = document.querySelector('#news-remove-panel');
+for (const template of [cardTemplate, panelTemplate]) {
+  template.querySelector('[data-news="image"]').removeAttribute('src');
+}
 clearNews();
 if (onNewsPage) startStaffTools();
 await Promise.all([loadNews(), onNewsPage && useSignedInHeader()]);
@@ -95,6 +98,7 @@ async function useSignedInHeader() {
     if (isStaff(me)) document.body.classList.add('Staff_View');
     const page = await fetch('main_page.html').then(response => response.text());
     const header = new DOMParser().parseFromString(page, 'text/html').querySelector('.Header');
+    for (const link of header.querySelectorAll('[aria-current]')) link.removeAttribute('aria-current');
     for (const link of header.querySelectorAll('a[href="news_page.html"]')) link.setAttribute('aria-current', 'page');
     document.querySelector('.Header').replaceWith(header);
     fillHeader(me);

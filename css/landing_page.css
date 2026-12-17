@@ -24,7 +24,8 @@
   --header-height: 6.25rem;
 
   --perspective: 62.5;
-  --parallax-depth: 18.75;
+  --parallax-depth: 12.5;
+  --band-depth: 5;
 }
 
 /* ------ SECTION 2: PAGE BASICS ---- */
@@ -106,7 +107,6 @@ body:not(.Logged_In) .Member_Only,
   background: rgba(255, 255, 255, 0.05);
 }
 .Text_Button_Bold { font-weight: 700; }
-.Header .Member_Only { width: auto; }
 .Header_Nav .Text_Button { width: auto; min-width: 4.25rem; }
 
 /* PHONE MENU */
@@ -191,22 +191,58 @@ body:not(.Logged_In) .Member_Only,
 .Hero_Action { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; width: 100%; }
 
 /* Yellow button focus ring */
+.Header .Yellow_Button:focus-visible,
 .Panel_1 .Yellow_Button:focus-visible,
 .Signup .Yellow_Button:focus-visible { outline-color: var(--main-white); }
 
-/* ------ SECTION 5: SERVICES ---- */
-.Services {
+/* ------ SECTION 5: LATEST NEWS ---- */
+.Landing_News {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3.125rem;
-  margin: calc(3.125rem - 100vh * var(--parallax-depth) / var(--perspective)) 0 1.5625rem;
+  gap: 1.875rem;
+  margin: calc(3.125rem - 50vh * var(--parallax-depth) / var(--perspective)) 0 3.125rem;
+  padding: 0 3.125rem;
+  color: var(--dark-blue);
+}
+.Landing_News { scroll-margin-top: 1.875rem; }
+.Landing_News_Title { font-size: var(--text-title); font-weight: 800; }
+/* NEWS LIST */
+.Landing_News_List {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5625rem;
+  width: 100%;
+  max-width: 68.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.Parallax:has(.News_Panel:popover-open) { overflow: hidden; }
+
+/* ------ SECTION 6: SERVICES ---- */
+/* JUMP MARKER */
+.Services_Anchor { display: block; scroll-margin-top: calc(60vh * var(--band-depth) / var(--perspective)); }
+
+/* SERVICES BAND */
+.Services {
+  position: relative;
+  z-index: 10;
+  transform: translateY(calc(-60vh * var(--band-depth) / var(--perspective)))
+             translateZ(calc(var(--band-depth) * 1rem))
+             scale(calc(1 - var(--band-depth) / var(--perspective)));
+  transform-origin: 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.875rem;
+  padding: 2.5rem 0;
+  border-block: 0.1875rem solid var(--main-blue);
+  background: linear-gradient(to bottom, rgba(1, 156, 239, 0.08), rgba(0, 56, 168, 0.12)), var(--main-white);
   color: var(--dark-blue);
   text-align: center;
 }
 .Services_Title { font-size: var(--text-title); font-weight: 800; }
-.Services,
-.Landing_News { scroll-margin-top: 1.875rem; }
 /* SERVICE CARDS */
 .Services_Cards {
   display: flex;
@@ -233,7 +269,6 @@ a.Card:hover,
 a.Card:focus-visible { background: rgba(0, 56, 168, 0.06); transform: translateY(-0.1875rem); }
 a.Card:focus-visible { outline: 0.125rem solid var(--main-blue); outline-offset: 0.25rem; }
 a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
-.Services .Card { scroll-margin-top: 10.625rem; }
 .Card_Icon { width: 3.125rem; height: 3.125rem; }
 .Card_Title { font-size: var(--text-header); font-weight: 500; white-space: nowrap; }
 .Card_Body { width: 18.75rem; text-align: left; }
@@ -243,34 +278,21 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
 .Icon_Report_Issues img { width: 74.94%; height: 76.63%; left: 12.41%; top: 12.09%; }
 .Icon_Data_Privacy img { width: 133%; height: 133%; left: -16.95%; top: -16.43%; }
 
-/* ------ SECTION 6: WHY TUGON ---- */
-/* JUMP MARKER */
-.Why_Anchor { display: block; scroll-margin-top: calc(20vh * var(--parallax-depth) / var(--perspective)); }
-
-/* WHY BAND */
+/* ------ SECTION 7: WHY TUGON ---- */
 .Why {
-  position: relative;
-  z-index: 10;
-  transform: translateY(calc(-20vh * var(--parallax-depth) / var(--perspective)))
-             translateZ(calc(var(--parallax-depth) * 1rem))
-             scale(calc(1 - var(--parallax-depth) / var(--perspective)));
-  transform-origin: 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3.125rem;
-  margin-bottom: 1.5625rem;
-  padding: 2.5rem 3.125rem;
-  border-block: 0.1875rem solid var(--main-blue);
-  background: linear-gradient(to bottom, rgba(1, 156, 239, 0.08), rgba(0, 56, 168, 0.12)), var(--main-white);
+  gap: 1.875rem;
+  padding: 0 3.125rem 3.125rem;
   color: var(--dark-blue);
 }
 .Why_Title { font-size: var(--text-title); font-weight: 800; }
 /* WHY LIST */
 .Why_List {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 3.125rem;
   width: 100%;
   max-width: 68.75rem;
   margin: 0;
@@ -278,41 +300,10 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
   list-style: none;
 }
 /* WHY ITEM */
-.Why_Item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5625rem;
-  width: min(37.5rem, 100%);
-  text-align: left;
-}
-.Why_Item:nth-child(even) { align-self: flex-end; }
+.Why_Item { display: flex; align-items: flex-start; gap: 1.5625rem; }
 .Why_Icon { flex-shrink: 0; width: 3.125rem; height: 3.125rem; }
 .Why_Item_Title { margin-bottom: 0.625rem; font-size: var(--text-header); font-weight: 500; }
 .Why_Item p { color: var(--black); }
-
-/* ------ SECTION 7: LATEST NEWS ---- */
-.Landing_News {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3.125rem;
-  margin-bottom: 4.6875rem;
-  padding: 0 3.125rem;
-  color: var(--dark-blue);
-}
-.Landing_News_Title { font-size: var(--text-title); font-weight: 800; }
-/* NEWS LIST */
-.Landing_News_List {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5625rem;
-  width: 100%;
-  max-width: 68.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.Parallax:has(.News_Panel:popover-open) { overflow: hidden; }
 
 /* ------ SECTION 8: SIGN-UP ---- */
 .Signup {
@@ -321,7 +312,7 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
   align-items: center;
   justify-content: center;
   gap: 3.125rem 4.375rem;
-  padding: 6.25rem 3.125rem;
+  padding: 2.5rem 3.125rem;
   background: linear-gradient(to bottom, var(--main-blue), var(--dark-blue));
   color: var(--main-white);
 }
@@ -369,7 +360,40 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
 .Privacy_Card .Card_Title { font-size: var(--text-subtitle); font-weight: 400; }
 .Privacy_Card .Card_Body { width: 100%; }
 
-/* ------ SECTION 9: PHONES ---- */
+/* ------ SECTION 9: FOOTER ---- */
+.Footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border-top: 0.25rem solid var(--dark-red);
+}
+/* LOGO */
+.Footer_Brand { flex-shrink: 0; }
+.Footer_Logo_Link { display: block; border-radius: 0.625rem; }
+.Footer_Logo_Link:focus-visible { outline: 0.1875rem solid var(--dark-blue); outline-offset: 0.25rem; }
+.Footer_Logo { width: 6rem; height: auto; }
+/* FOOTER LINKS */
+.Footer_Links { display: contents; }
+.Footer_Column {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  align-items: flex-start;
+  gap: 0.9375rem;
+  font-size: var(--text-small);
+  white-space: nowrap;
+}
+.Footer_Column a:hover { text-decoration: underline; }
+/* SOCIALS */
+.Social { display: flex; align-items: center; gap: 0.9375rem; }
+.Social img { flex-shrink: 0; width: 1.25rem; height: 1.25rem; }
+
+/* BACK-TO-TOP BUTTON */
+.To_Top { position: sticky; margin: -5rem 1.875rem 1.875rem auto; }
+
+/* ------ SECTION 10: PHONES ---- */
 @media (max-width: 48rem) {
   :root { --header-height: 4.6875rem; }
 
@@ -411,11 +435,17 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
   .Hero_Action { flex-direction: column; align-items: center; gap: 0.75rem; }
   .Hero_Action .Yellow_Button { width: min(15.1654rem, 100%); }
 
+  .Landing_News {
+    gap: 1.5625rem;
+    margin: calc(1.5625rem - 50vh * var(--parallax-depth) / var(--perspective)) 0 3.125rem;
+    margin-top: calc(1.5625rem - 50svh * var(--parallax-depth) / var(--perspective));
+    padding: 0 1.25rem;
+  }
+  .Landing_News_List { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 25rem; }
+
   .Services {
     gap: 1.5625rem;
-    margin: calc(-100vh * var(--parallax-depth) / var(--perspective)) 0 1.25rem;
-    margin-top: calc(-100svh * var(--parallax-depth) / var(--perspective));
-    padding: 0.875rem 1.25rem;
+    padding: 1.875rem 1.25rem;
   }
   .Services_Cards {
     flex-direction: column;
@@ -430,21 +460,16 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
     min-height: 16.6667rem;
   }
   .Services .Card_Body { width: 100%; }
-  .Services .Card { scroll-margin-top: 8.75rem; }
 
-  .Why { gap: 1.5625rem; margin: 0 0 1.25rem; padding: 1.875rem 1.25rem; }
-  .Why_List { gap: 1.875rem; }
-  .Why_Item { width: 85%; gap: 0.9375rem; }
+  .Why { gap: 1.5625rem; padding: 0 1.25rem 2.5rem; }
+  .Why_List { grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr)); gap: 1.875rem; }
+  .Why_Item { gap: 0.9375rem; }
   .Why_Icon { width: 2.5rem; height: 2.5rem; }
-
-  .Landing_News { gap: 1.5625rem; margin-bottom: 3.125rem; padding: 0 1.25rem; }
-  .Landing_News_List { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 25rem; }
 
   .Signup {
     flex-direction: column;
     justify-content: center;
-    min-height: 43.75rem;
-    padding: 3.125rem 0.625rem;
+    padding: 2.5rem 0.625rem;
   }
   .Signup_Intro { width: 100%; }
   .Signup_Heading { display: none; }
@@ -454,26 +479,31 @@ a.Card:active { background: rgba(0, 56, 168, 0.12); transform: none; }
   .Step_Text { flex: 1; white-space: normal; }
   .Steps_Button { display: flex; }
   .Privacy_Card { display: none; }
+
+  .Footer_Logo { width: 5rem; }
+  .Footer_Column_Pages { display: none; }
+  .To_Top { margin: -4rem 1.25rem 1.25rem auto; }
 }
 
-/* ------ SECTION 10: NARROW PHONES ---- */
+/* ------ SECTION 11: NARROW PHONES ---- */
 @media (max-width: 25rem) {
   .Header { gap: 0; padding-inline: 0.625rem; }
   .Header .Text_Button { padding-inline: 0.375rem; }
   .Header_Menu_Toggle { gap: 0; padding-right: 0; }
   .Header_Logos { min-width: 2.25rem; }
+  .Footer { gap: 0.625rem; padding-inline: 0.625rem; }
 }
 
-/* ------ SECTION 11: REDUCED MOTION ---- */
+/* ------ SECTION 12: REDUCED MOTION ---- */
 @media (prefers-reduced-motion: reduce) {
   a.Card { transition: none; }
   a.Card:hover,
   a.Card:focus-visible { transform: none; }
   .Parallax { perspective: none; }
   .Panel_1,
-  .Why { transform: none; }
-  .Services { margin-top: 3.125rem; }
+  .Services { transform: none; }
+  .Landing_News { margin-top: 3.125rem; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 48rem) {
-  .Services { margin-top: 0; }
+  .Landing_News { margin-top: 1.5625rem; }
 }

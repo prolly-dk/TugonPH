@@ -1,5 +1,6 @@
 // ------ SECTION 1: SETTINGS ----
 const API_ROOT = '/api';
+const DISABLED_PAGE = new URL('../pages/account_disabled.html', import.meta.url);
 
 // ------ SECTION 2: SENDING A REQUEST ----
 async function call(method, path, body) {
@@ -13,6 +14,10 @@ async function call(method, path, body) {
 
     const response = await fetch(API_ROOT + path, options);
     const answer = await response.json().catch(() => ({}));
+    if (answer.error === 'login.errors.disabled') {
+        location.replace(DISABLED_PAGE);
+        return new Promise(() => {});
+    }
     if (!response.ok) throw { status: response.status, ...answer };
     return answer;
 }
@@ -80,3 +85,20 @@ export const changeStatus = form => patch(`/staff/requests/${form.get('request_i
 
 // ---- SECTION 9: NOTIFICATIONS ----
 export const getNotifications = () => get('/notifications');
+
+// ---- SECTION 10: ADMIN ----
+export const getResidents = () => getEveryPage('/admin/residents');
+export const getAccounts = () => getEveryPage('/admin/users');
+export const changeAuthority = form => patch(`/admin/users/${form.get('user_id')}/authority`, {
+  authority: form.get('authority'),
+});
+
+async function getEveryPage(path) {
+  const all = [];
+  let part;
+  do {
+    part = await get(`${path}?limit=100&offset=${all.length}`);
+    all.push(...part);
+  } while (part.length === 100);
+  return all;
+}

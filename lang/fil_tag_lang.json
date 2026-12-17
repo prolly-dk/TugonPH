@@ -1,0 +1,657 @@
+{
+  "meta": {
+    "code": "fil_tag",
+    "name": "Tagalog"
+  },
+
+  "common": {
+    "brand": "Tugon",
+    "tagline": "Barangay Manuyo Tres Online Service Desk",
+    "logoLabel": "Tugon Home",
+    "toTop": "Bumalik sa itaas",
+    "back": "Bumalik",
+    "nav": {
+      "label": "Main",
+      "services": "Serbisyo",
+      "dashboard": "",
+      "news": "Balita",
+      "documents": "Dokumento",
+      "report": "Pag-Ulat",
+      "handle": "",
+      "admin": ""
+    },
+    "account": {
+      "signUp": "Sign Up",
+      "logIn": "Log In",
+      "mainPage": "Pangunahing Pahina",
+      "menu": "Account",
+      "switchAccount": "Magpalit ng Account",
+      "logOut": "Mag Log Out"
+    },
+    "tools": {
+      "notifications": "Notipikasyon",
+      "language": "Lingwahe"
+    },
+    "notifications": {
+      "loading": "Loading...",
+      "empty": "Walang notipikasyon",
+      "new": "",
+      "documentRequest": {
+        "viewed": "Ang barangay ay nakatanggap ng iyong panhingi ng dokumento",
+        "inProcess": "Ang iyong dokumneto ay kasalukuyang pinoproseso",
+        "readyForPickup": "Ang iyong dokumento ay handa na para kuhain",
+        "finished": "Ang iyong dokumneto ay natanggap na. Maraming Salamat!",
+        "rejected": "Ang iyong paghingi ng dokumento ay tinanggihan"
+      },
+      "report": {
+        "viewed": "Ang barangay ay nakatanggap ng iyong ulat",
+        "inProcess": "Ang barangay ay kasalukuyang tinutugunan ang iyong ulat",
+        "resolved": "Ang iyonh ulat ay natugunan na. Maraming Salamat!",
+        "rejected": "Ang inyong ulat ay tinanggihan"
+      }
+    },
+    "errors": {
+      "serverDown": "Hindi maabot ang server. Pakisubukang mulit mamaya",
+      "generic": "May nangyaring aberya. Pakisubukang muli mamaya",
+      "fileTooBig": "Ang iyong file ay higit sa 5MB. Pakisubukang muli gamit ang mas maliit na file"
+    },
+    "footer": {
+      "logoAlt": "Tugon – Barangay Manuyo Tres Online Service Desk",
+      "aboutUs": "Tungkol sa Amin",
+      "contactUs": "Makipag-ugnayan",
+      "documentRequest": "Paghingi ng Dokumento",
+      "services": "Serbisyo",
+      "reportIssues": "Pag-Ulat ng Isyu",
+      "news": "Balita",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "email": "Email",
+      "phone": "Telepono"
+    }
+  },
+
+  "services": {
+    "latestNews": {
+      "title": "Nagbabagang Balita",
+      "body": "Ang Tugon ay naghahatid ng mga pinakabagong balita sa mga nangyayari sa loob ng barangay"
+    },
+    "documentRequest": {
+      "title": "Panghingi ng Dokumento",
+      "body": "Ang Tugon ay nagbibigay ng sistema upang makahingi ng mga dokumento mula sa barnangay"
+    },
+    "reportIssues": {
+      "title": "Pag-Ulat ng Isyu",
+      "body": "Ang Tugon ay tumatanggap ng mga ulat mula sa mga residente tungkol sa mga isyu sa barangay"
+    }
+  },
+
+  "landing": {
+    "pageTitle": "Tugon – Barangay Online Service Desk",
+    "hero": {
+      "titlePlace": "Manuyo Tres",
+      "titleLine1": "Serbisyo ng Barangay",
+      "titleLine2": "Sa inyong mga Bahay",
+      "text1": "Ang Tugon ay isang online na sistema na nagbibigay ng mg serbisyo ng isang barangay sa ga residente nito",
+      "text2": "Hindi na kailangan pang maghintay sa mahabang pila, o magpakahirap bumyahe",
+      "signUp": "Sign Up",
+      "services": "Aming Serbisyo",
+      "why": "Balik Piliin ang Tugon?"
+    },
+    "services": {
+      "title": "Mga Inaalok na Serbisyo",
+      "intro": "Ang Tugon ay nagbibigay ng mga serbisyo na karaniwang makukuha sa isang barangay, ngunit sa digital na paraan"
+    },
+    "why": {
+      "title": "Bakit Piliin ang Tugon?",
+      "digital": {
+        "title": "",
+        "body": "ANg Tugon ay nagbabahagi ng mga serbiso ng isang barangay hall sa pamamagitan ng online na paraan. Tulad ng panghingi ng dokumento at pag-ulat ng mga isyu"
+      },
+      "easySetup": {
+        "title": "Madaling pag-setup",
+        "body": "Ang paggawa ng account ay magagawa sa tatlong hakbang lamang. Magbigay lamang ng email o numero ng telepono, pangalan, at iyong Barangay ID number!"
+      },
+      "liveUpdates": {
+        "title": "Live na Updates",
+        "body": "Ang Tugon ay nagpapahayag ng kalagayan ng iyong mga hinihinging dokumento at mga ulat, upang malaman mo kung ano ang nangyayari sa iyong mga hinihingi at ulat"
+      },
+      "anytime": {
+        "title": "Anumang Oras, Kahit Saan",
+        "body": "Ang Tugon ay malalapitan sa kahit ano mang oras. Gamit ang kahit anong device na mayroong internet, Kahit saan!"
+      }
+    },
+    "signup": {
+      "heading": "Madaliang Pag-Access sa iyong Account",
+      "stepsTitle": "3 Hakbang na Paggawa ng Account",
+      "step1": "Ilagay ang iyong E-mail address at Numero ng Telepono",
+      "step1Alt": "Step 1",
+      "step2": "Magsign Up sa pamamagitan ng iyong rehistradong Barangay ID",
+      "step2Alt": "Step 2",
+      "step3": "I-Enjoy ang iyong mga serbisyo sa Barangay!",
+      "step3Alt": "Step 3",
+      "button": "Sign Up"
+    },
+    "news": {
+      "title": "Nagbabagang Balita",
+      "seeAll": "Tingnan ang lahat ng Balita"
+    },
+    "privacy": {
+      "title": "Tiyak ang Pribadong Impormasyon",
+      "body": "Ang Tugon ay tinitiyak na ang lahat ng pribadong impormasyon ay mananatiling pribado at hindi ibabahagi sa iba pang partido"
+    }
+  },
+
+  "login": {
+    "pageTitle": "Log In - Tugon",
+    "title": "Log In",
+    "loginLabel": "E-mail o Numero ng Telepono",
+    "passwordLabel": "Password",
+    "forgotPassword": "Nalimutan ang Password?",
+    "submit": "Log In",
+    "createAccount": "Gumawa ng Account",
+    "disabled": {
+      "pageTitle": "",
+      "subtitle": "",
+      "body": ""
+    },
+    "errors": {
+      "invalid": "Maling E-mail o Password. Pakisubukang muli",
+      "unauthorized": "Mag Log In upang makapagpatuloy"
+    }
+  },
+
+  "signup": {
+    "pageTitle": "Sign Up - Tugon",
+    "title": "Sign Up",
+    "next": "Kasunod",
+    "back": "Bumalik",
+    "exit": "Umalis",
+    "logIn": "Log In",
+    "step1": {
+      "subtitle": "E-mail at Numero ng Telepono",
+      "email": "E-mail address",
+      "phone": "Numero ng Telepono"
+    },
+    "step2": {
+      "subtitle": "Kredensyal ng Barangay",
+      "firstName": "Unang Pangalan",
+      "middleName": "Gitnang Pangalan",
+      "lastName": "Huling Pangalan / Apelyido",
+      "idNumber": "ID No.",
+      "agreeTerms": "Sumasang-ayon sa mga Tuntunin at Kondisyon",
+      "termsLink": "Tuntunin at Kondisyon",
+      "agreePrivacy": "Nabasa at sumasang-ayon sa Data Privacy Act",
+      "privacyLink": "Data Privacy Act",
+      "consentHint": "I-check ang kahon upang magpatuloy"
+    },
+    "password": {
+      "subtitle": "Gumawa ng Password",
+      "password": "Password",
+      "passwordConfirm": "Kumpirmahin ang Password",
+      "hint": "Hindi bababa sa 8 na karakter o titik",
+      "submit": "Create Account"
+    },
+    "finished": {
+      "subtitle": "Mayroon ka nang Account!"
+    },
+    "errors": {
+      "emailTaken": "Ang E-mail na ito ay ginagamit na",
+      "phoneTaken": "Ang Numero ng Telepono na ito ay ginagamit na",
+      "idNotFound": "Ang Barangay ID na ito ay hindi nakarehistro sa aming sistema",
+      "nameMismatch": "Ang iyong pangalan ay hindi tugma sa Barangay ID",
+      "idTaken": "Ang Barangay ID na ito ay ginagamit na",
+      "passwordMismatch": "Ang password ay hindi magkapareho",
+      "invalidEmail": "Magbigay ng wastong E-mail address",
+      "invalidPhone": "Magbigay ng wastong Numero ng Telepono. Hal. 09535795425",
+      "incomplete": "Bumalik sa unang hakbang at kumpletuhin ang mga impormasyon",
+      "consentRequired": "I-check ang mga kahon upang magpatuloy",
+      "invalidPassword": "Gumamit ng 8 - 72 na karakter o titik para sa password",
+      "incompleteResident": "Ang record ng residente sa ID ay hindi kumpleto. Makipag-ugnayan sa Barangay",
+      "accountTaken": "Ang account na ito ay ginagami na. Mag Log In upang magpatuloy"
+    }
+  },
+
+  "terms": {
+    "updated": "Huling Update: Nobyembre 2026",
+    "sections": [
+      {
+        "title": "1. Tungkol sa Tugon",
+        "body": "Ang Tugon ay isang online na sistema ng Barangay Manuyo Tres. Ito ay hinahayaan ang mga rehistradong residente magbasa ng mga balita sa barangay, manghingi ng mga dokumento, at mag-ulat ng mga isyu sa loob ng barangay ng hindi pumupunta barangay hall"
+      },
+      {
+        "title": "2. Ang Iyong Account",
+        "items": [
+          "Ikaw ay dapat isang residente ng Barangay Manuyo Dos na mayroong rehistradong Barangay ID upang gumawa ng account",
+          "Ang mga impormasyong iyong ibibigay ay dapat na makatotohanan, kompleto, at pagmamay-ari mo. Bawat residente ay limitado sa isang account",
+          "Itiyak na ang iyong Password ay pribado. Ikaw ay responsable sa lahat ng ginawa sa iyong account"
+        ]
+      },
+      {
+        "title": "3. Paghingi ng Dokumento",
+        "body": "Ang paghihingi ng dokumento sa pamamagitan ng Tugon ay hindi garantisadong na maaaprubahan. Ang bawat paghingi ng dokumento ay sinusuri ng mga Barangay Staff sa ilalim ng parehas na paraan at kinakailangan sa paghingi sa Barangay Hall"
+      },
+      {
+        "title": "4. Pag-Ulat ng mga Isyu",
+        "body": "Ang mga ulat ay dapat na makatotohanan at mga paksa ay dapat na nakapaloob lamang sa barnagay. Ang bawat ulat ay sinusubaybayan upang iyong malaman ano ang sitwasyon ng iyong ulat. Ang mga mali, malisosyo o mapang-abusong ulat ay maaaring magduot sa pagka-suspendido ng iyong account at maaaring isangguni sa mga awtoridad"
+      },
+      {
+        "title": "5. Angkop na Paggamit",
+        "body": "Huwag magpanggap na ibang tao, gumamit nang account ng ibang residente, maghayag ng mapanakit na nilalaman, o makasagabal sa ga proseso ng Tugon"
+      },
+      {
+        "title": "6. Availability",
+        "body": "Ang Barangay ay nilalayong magamit ang Tugon kahit ano mang oras, ngunit ito ay maaaring hindi magamit dahil sa pagaayos ng sitema o mga aberyang hindi kontrolado ng barnagay. Ang barangay hall ay mananatiling bukas para sa mga personal na mga transaksyon"
+      },
+      {
+        "title": "7. Suspensyon",
+        "body": "Ang barangay ay maaaring mag suspendide o isara ng mga account na lumalabag sa mga tuntunin at kondisyon"
+      },
+      {
+        "title": "8. Mga Pagbabago sa mga Tuntunin",
+        "body": "Ang mga tuntunin na ito ay maaaring mabago. Ang mga pagbabago ay makikita sa Tugon, at ang paggamit muli sa Tugon ay naghihiwatig ng pagsang-ayon sa panibagong Tuntunin at Kondisyon"
+      },
+      {
+        "title": "9. Kontak",
+        "body": "Para sa mga katanungan tungkol sa mga tuntuning ito, maaaring bumisita sa Barangay Manuyo Tres Hall o gamitin ang mga contact details sa makikita sa pangunahing pahina ng Tugon"
+      }
+    ]
+  },
+
+  "privacyNotice": {
+    "intro": "Ang Barangay Manuyo Tres ay pinapahalagahan ang iyong pagkapribado at hinawakan ag iyong mga personal na imprmasyon sang ayon sa Data Privacy Act of 2012 (Republic Act No. 10173) at mga batas ng National Privacy Commission (NPC)",
+    "sections": [
+      {
+        "title": "Ano ang aming kinokolekta",
+        "items": [
+          "Ang iyong e-mail address at numero ng telepono",
+          "Ang iyong unang, gitna, at huling pangalan at iyong Barangay ID number",
+          "Mga detalye na iyong ibinigay sa paghingi ng mga dokumento at pag-ulat ng mga isyu"
+        ]
+      },
+      {
+        "title": "Bakit namin kinokolekta",
+        "items": [
+          "Upang mapatunayan na ikaw ay isang residente para makagawa ng account",
+          "Upang maproseso ang mga dokumento at mga ulat",
+          "Upang maipahayag ang sitwasyon ng iyong hinihiling na dokumento at ulat"
+        ]
+      },
+      {
+        "title": "Sino ang maaaring makakita",
+        "body": "Tanging awtoridad o mga barangay personel ang maaaring makakita ng iyong mga personal na impormasyon"
+      },
+      {
+        "title": "Paano namin papanatilihing ligtas",
+        "body": "Ang iyong impormasyon ay protektado sa pamamagitan ng pang-organisasayonal, pisikal, at teknikal na mga pamamaraan ng seguridad."
+      },
+      {
+        "title": "Iyong mga Karapatan",
+        "body": "Sa ilalim ng Data Privacy Act, may karapatan kang malaman, ma-access ang iyong impormasyon, tumutol sa pagproseso, pagtama ng impormasyon, itigil o burahin, paggamit sa data portability, paghingi ng danyos sa pinsala, at paghain ng reklmao sa National Privay Commission"
+      },
+      {
+        "title": "Makipagugnayan sa aming Data Protection Officer",
+        "body": "Upang magamit ang iyong mga karapatan o magtanong tungkol sa iyong impormasyon, makipagugnayan sa Data Protection Officer sa Barangay Manuyo Tres hall"
+      }
+    ]
+  },
+
+  "home": {
+    "pageTitle": "Pangunahing Pahina - Tugon",
+    "profile": {
+      "changePicture": "Palitan ang personal na litrato (hanggang 5 MB)",
+      "pictureAlt": "Personal na litrato"
+    },
+    "activity": {
+      "heading": "Mga Dokumento at Ulat",
+      "empty": "Wala pang paghingi ng dokumento o pag ulat",
+      "showAll": "Ipakita lahat",
+      "showLess": "Bawasan ang Nakikita",
+      "type": "Uri",
+      "item": "Paksa",
+      "dateFiled": "Petsa",
+      "status": "Kalagayan",
+      "types": {
+        "documentRequest": "Paghingi ng Dokumento",
+        "report": "Pag-Ulat"
+      },
+      "statuses": {
+        "pending": "Naghihintay",
+        "viewed": "Tiningan ng Staff",
+        "inProcess": "Pinoproseso",
+        "resolved": "Nalutas",
+        "readyForPickup": "Maaari nang makuha",
+        "finished": "Tapos na",
+        "rejected": "Hindi Tinanggap"
+      },
+      "remove": {
+        "button": "Alisin sa Listahan",
+        "title": "Sigurado kang aalisin na ito sa listahan",
+        "body": "Hindi na ito makikita sa pangunahing pahina",
+        "submit": "Alisin",
+        "cancel": "Ikansela"
+      },
+      "rejected": {
+        "button": "",
+        "title": "",
+        "body": "",
+        "cancel": ""
+      }
+    },
+    "services": {
+      "title": "Serbisyo"
+    }
+  },
+
+  "news": {
+    "pageTitle": "Balita - Tugon",
+    "title": "Nagbabagang Balita",
+    "empty": "Walang pang Balita",
+    "close": "Isara",
+    "add": "Magdagdag ng Balita",
+    "edit": "Iwasto",
+    "form": {
+      "addTitle": "Magdagdag ng Balita",
+      "editTitle": "Iwasto ang Balita",
+      "headline": "Ulo ng Balita",
+      "summary": "Buod",
+      "summaryHint": "Pinapakita sa ibaba ng ulo ng balita",
+      "body": "Buong Balita",
+      "bodyHint": "Pindutin ang Enter upang gumawa ng bagong talata",
+      "date": "Petsa",
+      "picture": "Link ng Imahe",
+      "pictureHint": "Isang link na nagsisimula sa https://. Magpapakita ng asul (blue) na background kapag walang imahe",
+      "pictureInvalid": "Gumamit ng link na nagsisimula sa https://",
+      "pictureAlt": "Deskripsyon ng Imahe",
+      "pictureAltHint": "Pinapakita ng imahe, para sa mga taong hindi nakikita ito",
+      "optional": "Opsyonal",
+      "post": "I-Post",
+      "save": "I-Save ang Pagbabago",
+      "cancel": "Ikansela"
+    },
+    "remove": {
+      "button": "Alisin sa Listahan",
+      "title": "Alisin ang Balitang ito?",
+      "body": "Ito ay mawawala sa lahat. Hindi na ito maaaring maibalik",
+      "submit": "Alisin",
+      "cancel": "Ikansela"
+    }
+  },
+
+  "documents": {
+    "pageTitle": "Paghingi ng Dokumento - Tugon",
+    "title": "Paghingi ng Dokumento",
+    "chooseLabel": "Dokumentong nais hingin",
+    "choose": "Pumili ng Dokumentong nais hingin",
+    "chooseHint": "Ang mga kinakailangan ng dokumento na pinili mo ay lalabas rito",
+    "requirements": "Kinakailangan",
+    "optional": "Opsyonal",
+    "fileLimit": "Imahe o PDF, hindi tataas sa 5MB lamang",
+    "next": "Kasunod",
+    "completeHint": "Kumpletuhin ang mga kinakailangan upang magpatuloy",
+    "types": {
+      "barangayCertificate": "Barangay Certificate",
+      "certificateOfResidency": "Certificate of Residency",
+      "certificateOfIndigency": "Certificate f Indigency",
+      "firstTimeJobSeeker": "First-Time Job Seeker Certificate",
+      "communityTaxCertificate": "Community Tax Certificate (Cedula)"
+    },
+    "items": {
+      "validId": {
+        "name": "Valid ID",
+        "hint": "Kahit anong ID na galing sa gobyerno na may litrato mo"
+      },
+      "validIdOrPsa": {
+        "name": "Valid ID",
+        "hint": "Walang Valid ID? I-upload ang iyong PSA Birth Certificate"
+      },
+      "proofOfResidency": {
+        "name": "Katunayan ng pagiging Residente",
+        "hint": "Isang bill ng tubig o kuryente na nagpapakita ng iyong address"
+      },
+      "cedula": {
+        "name": "Cedula",
+        "hint": "Ang iyong Community Tax Certificate"
+      },
+      "proofOfEducation": {
+        "name": "Katunayan ng Natamang Edukasyon",
+        "hint": "Iyong diploma, certificate of completion o transcript of records"
+      },
+      "proofOfIncome": {
+        "name": "Katunayan ng Kita",
+        "hint": "Isang payslip, certificate of employment o income tax return"
+      }
+    },
+    "purpose": {
+      "title": "Layunin o Paggagamitan",
+      "hint": "Saan gagamitin ang dokumentong ito",
+      "medicalAssistance": "Tulong Pang-Medikal",
+      "educationalAssistance": "Tulong Pang-Edukasyon",
+      "financialAid": "Tulong Pinansyal",
+      "burialAid": "Tulong Panglibing",
+      "other": "Iba pa",
+      "otherLabel": "Iba pang layunin o paggagamitan",
+      "otherPlaceholder": "I-type ang iyong layunin"
+    },
+    "details": {
+      "pageTitle": "Detalye ng Paghingi - Tugon",
+      "title": "Detalye ng Paghingi",
+      "document": "Dokumento",
+      "firstName": "Unang Pangalan",
+      "middleName": "Gitnang Pangalan",
+      "lastName": "Huling Pangalan / Apelyido",
+      "address": "Tirahan",
+      "age": "Edad",
+      "sex": "Kasarian",
+      "male": "Lalaki",
+      "female": "Babae",
+      "birthDate": "Petsa ng Kapanganakan",
+      "submit": "Ipasa",
+      "completeHint": "Ilagay ang lahat nang hinihinging impormasyon"
+    },
+    "fee": {
+      "title": "Bago mo ipasa",
+      "amount": "₱50.00",
+      "paid": "Ikaw ay magbabayad ng ₱50.00 bago mo makuha ang iyong dokumento  ",
+      "free": "Libre",
+      "freeText": "Ang Certificate of Indigency ay walang bayad",
+      "confirm": "Kumpirmahin",
+      "cancel": "Ikansela"
+    }
+  },
+
+  "report": {
+    "pageTitle": "Mag-Ulat ng Isyu - Tugon",
+    "title": "Mag-Ulat ng Isyu",
+    "titleLabel": "Pamagat ng Ulat",
+    "choose": "Pumili ng isyu na iyong iuulat",
+    "issues": {
+      "noiseComplaint": "Reklamo Tungkol sa Ingay",
+      "potholes": "Potholes",
+      "brokenStreetlight": "Sirang Streetlight",
+      "mishandledTrash": "Hindi Tamang Pagtapon ng Basura",
+      "other": "Iba pa"
+    },
+    "otherLabel": "Iba pang isyu",
+    "otherPlaceholder": "I-type ang isyu",
+    "description": "Deskripsyon ng Ulat",
+    "descriptionPlaceholder": "Ano ang iyong nakita, kailan ito nangyari and paano ito nakaapkto sa iyong lugar",
+    "photos": "Imahe para sa Dokumentasyon",
+    "optional": "Opsyonal",
+    "photosHint": "Ang mga Imahe a maaaring makatulong sa paghahanap and pagresolba ng isyu",
+    "photosLimit": "Mga Imahe, hindi tataas sa 5 MB",
+    "location": "Asan ito nangyari?",
+    "locationHint": "Kung nasaan naganap ang isyu, o ang pinakamalapit na palatandaan",
+    "submit": "Iulat",
+    "clear": "Burahin",
+    "completeHint": "Ilagay lahat ng kinakailangang impormasyon upang magpatuloy",
+    "confirm": {
+      "title": "Ipadala ang Ulat?",
+      "body": "Tignang mabuti ang mga impormasyong naitala kung ito ay tama. Hindi na maaari itong palitan kapag naipadala na",
+      "send": "Ipadala",
+      "cancel": "Ikansela"
+    },
+    "done": {
+      "title": "Naihaid na ang Ulat",
+      "body": "Maraming Salamat! Ang barangay ay nakatanggap na ng iyong ulat. Puwede mo itong makita sa pangunahing pahina",
+      "close": "Tapusin",
+      "viewReports": "Tignan ang mga ulat"
+    }
+  },
+
+  "handle": {
+    "pageTitle": "Pagtugon - Tugon",
+    "title": "Pagtugon sa mga Ulat at Hinihinging Dokumento",
+    "listTitle": "Hinihinging Dokumento at Reports",
+    "filters": {
+      "title": "Salain",
+      "type": "Uri",
+      "all": "Lahat",
+      "documentRequests": "Paghingi ng Dokumento",
+      "reports": "Mga ulat",
+      "status": "Kalagayan",
+      "reset": "Ibalik ang Pagsasala"
+    },
+    "statuses": {
+      "pending": "Naghihintay",
+      "viewed": "Natingan",
+      "inProcess": "Pinoproseso",
+      "resolved": "Nalutas",
+      "readyForPickup": "Maaari nang makuha",
+      "done": "Tapos na",
+      "finished": "Tapos na",
+      "rejected": "Hindi Tinanggap"
+    },
+    "types": {
+      "documentRequest": "Paghingi ng Dokumento",
+      "report": "Pag-Ulat"
+    },
+    "table": {
+      "id": "ID",
+      "type": "Uri",
+      "item": "Paksa",
+      "submittedBy": "Inisumite ni",
+      "dateFiled": "Petsa",
+      "status": "Kalagayan"
+    },
+    "shown": "napakita",
+    "empty": "Wala pang paghingi ng dokumento o pag ulat na tutugunan",
+    "cancel": "Ikansela",
+    "case": {
+      "pageTitle": "Pagtugon - Tugon",
+      "request": "Request #",
+      "dateFiled": "Petsa",
+      "currentStatus": "Kasulukuyang Kalagayan",
+      "type": "Uri",
+      "reportTitle": "Pamagat ng Ulat",
+      "documentRequested": "Dokumentong Hinihingi",
+      "description": "Deskripsyon",
+      "location": "Asan ito?",
+      "submittedBy": "Inisumite ni",
+      "userId": "User ID",
+      "barangayId": "Barangay ID",
+      "name": "Pangalan",
+      "photos": "Imahe para sa Dokumentasyon",
+      "photoAlt": "Imahe mula sa ulat",
+      "files": "Kailangang Impormasyon",
+      "fileMissing": "Ang file na ito ay hindi maaaring mabuksan",
+      "none": "N/A",
+      "basicInfo": "Batayang Impormasyon",
+      "setStatus": "Palitan ang Kalagayan",
+      "statusOrder": "Ang kalagayan ay nakaayon sa sa pagkakasunod-sunod, kaya ang susunod lng ang maaaring mapili",
+      "finished": "Ang kaso na ito ay tapos na, ang kalagayan nito ay hindi na maaaring palitan",
+      "rejectReason": "Rason sa Pagtanggi"
+    },
+    "reject": {
+      "titleReport": "Tanggihan ang ulat na ito",
+      "titleDocument": "Tanggihan ang paghingi ng dokumento",
+      "reason": "Rason sa pagtanggi",
+      "placeholder": "Makikita ng user ang raso na ito",
+      "hint": "Magsulat ng rason upang magpatuloy",
+      "submit": "Tanggihan"
+    },
+    "confirm": {
+      "viewed": "Palitan ang kalagayan sa Natingan?",
+      "inProcess": "Palitan ang kalagaan sa Pinoproseso?",
+      "resolved": "Markahan ang ulat na ito ng Nalutas?",
+      "readyForPickup": "Markahan ang paghingi ng dokumento ng Maaari nang Makuha?",
+      "finished": "Markahan ito ng Tapos na?",
+      "finishedBody": "Ang kaso na ito a magsasara, at ag kalagayan nito ay hindi na maaaring baguhin",
+      "body": "Makikita ng user ang bagong kalagaan sa kanilang pangunahing pahina",
+      "submit": "Ikumpirma"
+    }
+  },
+
+  "admin": {
+    "pageTitle": "",
+    "title": "",
+    "listTitle": "",
+    "filters": {
+      "search": "",
+      "searchHint": "",
+      "account": "",
+      "withAccount": "",
+      "withoutAccount": ""
+    },
+    "authorities": {
+      "resident": "",
+      "user": "",
+      "staff": "",
+      "admin": "",
+      "disabled": ""
+    },
+    "table": {
+      "barangayId": "",
+      "userId": "",
+      "authority": "",
+      "name": "",
+      "email": "",
+      "phone": "",
+      "address": ""
+    },
+    "none": "",
+    "empty": "",
+    "pages": {
+      "label": "",
+      "previous": "",
+      "next": "",
+      "page": "",
+      "of": ""
+    },
+    "panel": {
+      "change": "",
+      "hint": "",
+      "locked": {
+        "resident": "",
+        "admin": "",
+        "disabled": ""
+      },
+      "save": "",
+      "enable": "",
+      "disable": "",
+      "close": ""
+    },
+    "confirm": {
+      "staff": {
+        "title": "",
+        "body": "",
+        "submit": ""
+      },
+      "user": {
+        "title": "",
+        "body": "",
+        "submit": ""
+      },
+      "disabled": {
+        "title": "",
+        "body": "",
+        "submit": ""
+      },
+      "enabled": {
+        "title": "",
+        "body": "",
+        "submit": ""
+      },
+      "cancel": ""
+    }
+  }
+}

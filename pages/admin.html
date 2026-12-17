@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="admin.pageTitle">Admin – Tugon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/main_page.css">
+  <link rel="stylesheet" href="../css/document_request.css">
+  <link rel="stylesheet" href="../css/handle.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body class="Checking_Account">
+
+  <!-- ------ SECTION 1: HEADER ---- -->
+  <header class="Header" id="top">
+    <!-- LOGO -->
+    <a class="Header_Logos" href="../index.html" aria-label="Tugon home" data-i18n-aria-label="common.logoLabel">
+      <picture>
+        <source media="(max-width: 48rem)" srcset="../assets/Logo/tugon-logo-icon.svg">
+        <img src="../assets/Logo/tugon-logo-header.svg" alt="">
+      </picture>
+    </a>
+
+    <!-- NAVIGATION -->
+    <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
+      <a class="Text_Button" href="main_page.html" data-i18n="common.nav.dashboard">Dashboard</a>
+      <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+      <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
+      <a class="Yellow_Button Yellow_Button_Sm" href="admin.html" aria-current="page" data-i18n="common.nav.admin">Admin</a>
+    </nav>
+
+    <!-- PHONE MENU -->
+    <details class="Header_Menu">
+      <!-- Services menu button -->
+      <summary class="Text_Button Header_Menu_Toggle">
+        <span data-i18n="common.nav.services">Services</span>
+        <img class="Header_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+      </summary>
+      <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
+        <a class="Text_Button" href="main_page.html" data-i18n="common.nav.dashboard">Dashboard</a>
+        <a class="Text_Button" href="news_page.html" data-i18n="common.nav.news">News</a>
+        <a class="Text_Button" href="document_request.html" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="report_issue.html" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="handle.html" data-i18n="common.nav.handle">Handle</a>
+        <a class="Yellow_Button Yellow_Button_Sm" href="admin.html" aria-current="page" data-i18n="common.nav.admin">Admin</a>
+      </nav>
+    </details>
+
+    <!-- HEADER TOOLS -->
+    <div class="Header_Tools">
+      <!-- Notifications button -->
+      <button class="Icon_Button Notification_Button" type="button" popovertarget="notification-panel" aria-label="Notifications" data-i18n-aria-label="common.tools.notifications" title="Notifications" data-i18n-title="common.tools.notifications">
+        <img class="Bell_Solid" src="../assets/Icons/icon-notification.svg" alt="">
+        <img class="Bell_Hollow" src="../assets/Icons/icon-notification-hollow.svg" alt="">
+        <span class="Notification_Count"></span>
+      </button>
+      <!-- NOTIFICATION PANEL -->
+      <div class="Notification_Panel" id="notification-panel" popover role="dialog" aria-labelledby="notification-title">
+        <p class="Notification_Title" id="notification-title" data-i18n="common.tools.notifications">Notifications</p>
+        <ul class="Notification_List">
+          <li class="Notification_Item">
+            <p class="Notification_Name" data-notification="item">Certificate of Residency</p>
+            <p data-notification="message" data-i18n="common.notifications.documentRequest.readyForPickup">Your document is ready for pick-up at the barangay hall</p>
+            <time class="Notification_Time" data-notification="createdAt" datetime="2026-12-15T07:42:00Z">Dec 15, 2026, 3:42 PM</time>
+          </li>
+        </ul>
+        <p class="Notification_Note" role="status" data-i18n="common.notifications.loading">Loading…</p>
+      </div>
+      <!-- Language button -->
+      <button class="Icon_Button" type="button" aria-label="Language" data-i18n-aria-label="common.tools.language" title="Language" data-i18n-title="common.tools.language">
+        <img src="../assets/Icons/icon-globe.svg" alt="">
+      </button>
+
+      <!-- ACCOUNT MENU -->
+      <details class="Account_Menu">
+        <!-- Account menu button -->
+        <summary class="Account_Menu_Toggle" aria-label="Account" data-i18n-aria-label="common.account.menu" title="Account" data-i18n-title="common.account.menu">
+          <img class="Account_Menu_Icon" src="../assets/Icons/icon-account.svg" alt="">
+          <img class="Account_Menu_Arrow" src="../assets/Icons/icon-dropdown.svg" alt="">
+        </summary>
+        <div class="Account_Menu_Panel">
+          <!-- USER -->
+          <div class="Account_Menu_User">
+            <!-- Profile picture button -->
+            <label class="Account_Menu_Photo" for="profile-photo" title="Change profile picture (up to 5 MB)" data-i18n-title="home.profile.changePicture">
+              <img class="Account_Menu_Avatar" src="../assets/Icons/avatar-placeholder.svg" alt="Profile picture" data-i18n-alt="home.profile.pictureAlt">
+              <span class="Account_Menu_Edit"><img src="../assets/Icons/icon-edit.svg" alt=""></span>
+              <input class="Visually_Hidden" id="profile-photo" name="profile_photo" type="file" accept="image/*" data-max-size="5242880">
+            </label>
+            <p class="Account_Menu_Name" data-user="name">Juan Perez Dela Cruz</p>
+          </div>
+          <!-- ACCOUNT LINKS -->
+          <nav class="Account_Menu_List" aria-label="Account" data-i18n-aria-label="common.account.menu">
+            <!-- Switch Account button -->
+            <a class="Account_Menu_Item" href="login.html" data-i18n="common.account.switchAccount">Switch Account</a>
+            <!-- Log Out button -->
+            <a class="Account_Menu_Item Account_Menu_Item_Logout" href="../index.html" data-i18n="common.account.logOut">Log Out</a>
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main class="Handle Admin">
+
+    <!-- ------ SECTION 2: TITLE ---- -->
+    <h1 class="Handle_Title" data-i18n="admin.title">Residents and Accounts</h1>
+
+    <div class="Handle_Layout">
+
+      <!-- ------ SECTION 3: FILTERS ---- -->
+      <form class="Handle_Filters" method="get" aria-labelledby="filters-title">
+        <h2 class="Handle_Filters_Title" id="filters-title" data-i18n="handle.filters.title">Filter</h2>
+
+        <!-- SEARCH BOX -->
+        <div class="Handle_Filters_Group Admin_Search">
+          <label class="Handle_Filters_Label" for="person-search" data-i18n="admin.filters.search">Search</label>
+          <input class="Field_Input" id="person-search" name="search" type="search" autocomplete="off" placeholder="Name, ID or e-mail" data-i18n-placeholder="admin.filters.searchHint">
+        </div>
+
+        <!-- ACCOUNT FILTER -->
+        <fieldset class="Handle_Filters_Group">
+          <legend data-i18n="admin.filters.account">Account</legend>
+          <label class="Filter_Option"><input type="radio" name="account" value="all" checked><span data-i18n="handle.filters.all">All</span></label>
+          <label class="Filter_Option"><input type="radio" name="account" value="with"><span data-i18n="admin.filters.withAccount">With an account</span></label>
+          <label class="Filter_Option"><input type="radio" name="account" value="without"><span data-i18n="admin.filters.withoutAccount">Without an account</span></label>
+        </fieldset>
+
+        <!-- AUTHORITY FILTER -->
+        <fieldset class="Handle_Filters_Group">
+          <legend data-i18n="admin.table.authority">Authority</legend>
+          <label class="Filter_Option"><input type="checkbox" name="authority" value="resident" checked><span data-i18n="admin.authorities.resident">Resident</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="authority" value="user" checked><span data-i18n="admin.authorities.user">User</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="authority" value="staff" checked><span data-i18n="admin.authorities.staff">Staff</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="authority" value="admin" checked><span data-i18n="admin.authorities.admin">Admin</span></label>
+          <label class="Filter_Option"><input type="checkbox" name="authority" value="disabled" checked><span data-i18n="admin.authorities.disabled">Disabled</span></label>
+        </fieldset>
+
+        <!-- Reset filters button -->
+        <button class="Text_Link Text_Link_Red Handle_Filters_Reset" type="reset">
+          <span class="Clear_Icon"></span>
+          <span data-i18n="handle.filters.reset">Reset filters</span>
+        </button>
+      </form>
+
+      <!-- ------ SECTION 4: PEOPLE TABLE ---- -->
+      <section class="Handle_List" aria-labelledby="admin-list-title">
+        <h2 class="Visually_Hidden" id="admin-list-title" data-i18n="admin.listTitle">Residents, users and staff</h2>
+        <!-- TABLE -->
+        <div class="Admin_Table_Area">
+          <table class="Handle_Table Admin_Table">
+            <!-- TABLE HEADER -->
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="admin.table.barangayId">Barangay ID</th>
+                <th scope="col" data-i18n="admin.table.userId">User ID</th>
+                <th scope="col" data-i18n="admin.table.authority">Authority</th>
+                <th scope="col" data-i18n="admin.table.name">Full Name</th>
+                <th scope="col" data-i18n="admin.table.email">E-mail</th>
+                <th scope="col" data-i18n="admin.table.phone">Phone</th>
+                <th scope="col" data-i18n="admin.table.address">Address</th>
+              </tr>
+            </thead>
+            <!-- TABLE ROWS -->
+            <tbody>
+              <tr>
+                <td><span class="Handle_Cell_Label" data-i18n="admin.table.barangayId">Barangay ID</span><span data-person="brngyID">MT3-2026-0001</span></td>
+                <td><span class="Handle_Cell_Label" data-i18n="admin.table.userId">User ID</span><span data-person="userID">1</span></td>
+                <td><span class="Handle_Cell_Label" data-i18n="admin.table.authority">Authority</span><span class="Status Status_Received" data-person="authority" data-i18n="admin.authorities.user">User</span></td>
+                <td>
+                  <span class="Handle_Cell_Label" data-i18n="admin.table.name">Full Name</span>
+                  <!-- Open details button -->
+                  <button class="Handle_Row_Link Admin_Row_Button" type="button" popovertarget="person-panel" data-person="name">Juan Perez Dela Cruz</button>
+                </td>
+                <td><span class="Handle_Cell_Label" data-i18n="admin.table.email">E-mail</span><span data-person="emailAddress">juan@example.com</span></td>
+                <td><span class="Handle_Cell_Label" data-i18n="admin.table.phone">Phone</span><span data-person="phoneNumber">09000000000</span></td>
+                <td><span class="Handle_Cell_Label" data-i18n="admin.table.address">Address</span><span data-person="address">1 Example Street</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- ROW COUNT -->
+        <p class="Handle_Count"><span class="Admin_Count_Number"></span> <span data-i18n="handle.shown">shown</span></p>
+        <!-- EMPTY MESSAGE -->
+        <p class="Handle_Note" role="status"></p>
+
+        <!-- PAGE CONTROL -->
+        <nav class="Page_Control" aria-label="Table pages" data-i18n-aria-label="admin.pages.label" hidden>
+          <!-- Previous page button -->
+          <button class="Page_Button Page_Previous" type="button" data-i18n="admin.pages.previous">Previous</button>
+          <!-- PAGE NUMBERS -->
+          <div class="Page_Numbers">
+            <!-- Page number button -->
+            <button class="Page_Button" type="button">1</button>
+          </div>
+          <!-- Next page button -->
+          <button class="Page_Button Page_Next" type="button" data-i18n="admin.pages.next">Next</button>
+        </nav>
+      </section>
+    </div>
+
+    <!-- ------ SECTION 5: DETAILS PANEL ---- -->
+    <div class="Status_Panel Admin_Panel" id="person-panel" popover role="dialog" aria-labelledby="person-panel-title">
+      <h2 class="Status_Panel_Title" id="person-panel-title" tabindex="-1" autofocus data-person="name">Juan Perez Dela Cruz</h2>
+      <span class="Status Status_Received" data-person="authority" data-i18n="admin.authorities.user">User</span>
+      <!-- DETAILS -->
+      <dl class="Admin_Fields">
+        <div><dt data-i18n="admin.table.barangayId">Barangay ID</dt><dd data-person="brngyID">MT3-2026-0001</dd></div>
+        <div><dt data-i18n="admin.table.userId">User ID</dt><dd data-person="userID">1</dd></div>
+        <div><dt data-i18n="admin.table.email">E-mail</dt><dd data-person="emailAddress">juan@example.com</dd></div>
+        <div><dt data-i18n="admin.table.phone">Phone</dt><dd data-person="phoneNumber">09000000000</dd></div>
+        <div class="Admin_Field_Wide"><dt data-i18n="admin.table.address">Address</dt><dd data-person="address">1 Example Street</dd></div>
+      </dl>
+      <!-- CHANGE AUTHORITY -->
+      <div class="Field Status_Panel_Field Admin_Change">
+        <label for="person-authority" data-i18n="admin.panel.change">Change authority</label>
+        <div class="Select_Wrap">
+          <select class="Field_Input Field_Select" id="person-authority">
+            <option value="user" data-i18n="admin.authorities.user">User</option>
+            <option value="staff" data-i18n="admin.authorities.staff">Staff</option>
+          </select>
+        </div>
+        <p class="Field_Hint" data-i18n="admin.panel.hint">Staff can handle requests and post news. After a change, the person has to log in again.</p>
+      </div>
+      <!-- LOCKED NOTE -->
+      <p class="Case_Finished Admin_Locked" data-i18n="admin.panel.locked.resident">This resident has no account yet, so there is no authority to change.</p>
+      <!-- PANEL ACTIONS -->
+      <div class="Status_Panel_Actions">
+        <!-- Save button -->
+        <button class="Blue_Button Blue_Button_Wide Admin_Save" type="button" popovertarget="confirm-panel">
+          <span data-i18n="admin.panel.save">Save</span>
+        </button>
+        <!-- Enable Account button -->
+        <button class="Blue_Button Blue_Button_Wide Admin_Enable" type="button" popovertarget="confirm-panel">
+          <span data-i18n="admin.panel.enable">Enable Account</span>
+        </button>
+        <!-- Disable Account button -->
+        <button class="Text_Link Text_Link_Red Admin_Disable" type="button" popovertarget="confirm-panel" data-i18n="admin.panel.disable">Disable Account</button>
+        <!-- Close button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="person-panel" popovertargetaction="hide" data-i18n="admin.panel.close">Close</button>
+      </div>
+    </div>
+
+    <!-- ------ SECTION 6: CONFIRM PANEL ---- -->
+    <form class="Status_Panel" id="confirm-panel" popover role="dialog" aria-labelledby="confirm-panel-title" method="post">
+      <input type="hidden" name="user_id" value="">
+      <input type="hidden" name="authority" value="staff">
+      <h2 class="Status_Panel_Title" id="confirm-panel-title" data-i18n="admin.confirm.staff.title">Promote to staff?</h2>
+      <p class="Admin_Confirm_Name">Juan Perez Dela Cruz</p>
+      <p class="Admin_Confirm_Body" data-i18n="admin.confirm.staff.body">They'll be able to handle requests and post news. They'll have to log in again.</p>
+      <div class="Status_Panel_Actions">
+        <!-- Confirm button -->
+        <button class="Blue_Button Blue_Button_Wide Admin_Confirm" type="submit">
+          <span data-i18n="admin.confirm.staff.submit">Promote</span>
+        </button>
+        <!-- Cancel button -->
+        <button class="Text_Link Text_Link_Blue" type="button" popovertarget="confirm-panel" popovertargetaction="hide" autofocus data-i18n="admin.confirm.cancel">Cancel</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Back-to-top button -->
+  <a class="To_Top" href="#top" aria-label="Back to top" data-i18n-aria-label="common.toTop" title="Back to top" data-i18n-title="common.toTop">
+    <img src="../assets/Icons/icon-dropdown.svg" alt="">
+  </a>
+</body>
+</html>

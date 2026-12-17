@@ -29,8 +29,8 @@
     <!-- NAVIGATION -->
     <nav class="Header_Nav" aria-label="Main" data-i18n-aria-label="common.nav.label">
       <a class="Text_Button" href="#news" data-i18n="common.nav.news">News</a>
-      <a class="Text_Button" href="#document-request" data-i18n="common.nav.documents">Documents</a>
-      <a class="Text_Button" href="#report-issues" data-i18n="common.nav.report">Report</a>
+      <a class="Text_Button" href="#services" data-i18n="common.nav.documents">Documents</a>
+      <a class="Text_Button" href="#services" data-i18n="common.nav.report">Report</a>
     </nav>
 
     <!-- PHONE MENU -->
@@ -42,8 +42,8 @@
       </summary>
       <nav class="Header_Menu_List" aria-label="Main" data-i18n-aria-label="common.nav.label">
         <a class="Text_Button" href="#news" data-i18n="common.nav.news">News</a>
-        <a class="Text_Button" href="#document-request" data-i18n="common.nav.documents">Documents</a>
-        <a class="Text_Button" href="#report-issues" data-i18n="common.nav.report">Report</a>
+        <a class="Text_Button" href="#services" data-i18n="common.nav.documents">Documents</a>
+        <a class="Text_Button" href="#services" data-i18n="common.nav.report">Report</a>
       </nav>
     </details>
 
@@ -54,7 +54,9 @@
       <!-- Log-in button -->
       <a class="Text_Button Text_Button_Bold Guest_Only" href="pages/login.html" data-i18n="common.account.logIn">Log-In</a>
       <!-- Main Page button -->
-      <a class="Text_Button Text_Button_Bold Member_Only" href="pages/main_page.html" data-i18n="common.account.mainPage">Main Page</a>
+      <a class="Yellow_Button Yellow_Button_Sm Member_Only" href="pages/main_page.html">
+        <span data-i18n="common.account.mainPage">Main Page</span>
+      </a>
     </div>
   </header>
 
@@ -94,63 +96,7 @@
       </div>
     </section>
 
-    <!-- ------ SECTION 3: SERVICES ---- -->
-    <section class="Services" id="services">
-      <h2 class="Services_Title" data-i18n="landing.services.title">Services Offered</h2>
-      <p data-i18n="landing.services.intro">Tugon provides several services that a barangay hall can offer, but this time it’s fully digital!</p>
-      <!-- SERVICE CARDS -->
-      <div class="Services_Cards">
-        <a class="Card" id="document-request" href="pages/login.html">
-          <div class="Crop Card_Icon Icon_Document_Request"><img src="assets/Icons/icon-document-request.png" alt=""></div>
-          <h2 class="Card_Title" data-i18n="services.documentRequest.title">Document Request</h2>
-          <p class="Card_Body" data-i18n="services.documentRequest.body">Tugon provides a system to request various documents from the respective barangay</p>
-        </a>
-        <a class="Card" id="report-issues" href="pages/login.html">
-          <div class="Crop Card_Icon Icon_Report_Issues"><img src="assets/Icons/icon-report-issues.png" alt=""></div>
-          <h2 class="Card_Title" data-i18n="services.reportIssues.title">Report Issues</h2>
-          <p class="Card_Body" data-i18n="services.reportIssues.body">Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has been viewed by staff or solved</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- ------ SECTION 4: WHY TUGON ---- -->
-    <span class="Why_Anchor" id="why"></span>
-    <section class="Why" aria-labelledby="why-title">
-      <h2 class="Why_Title" id="why-title" data-i18n="landing.why.title">Why Tugon?</h2>
-      <!-- WHY LIST -->
-      <ul class="Why_List">
-        <li class="Why_Item">
-          <img class="Why_Icon" src="assets/Icons/icon-digital.svg" alt="">
-          <div>
-            <h3 class="Why_Item_Title" data-i18n="landing.why.digital.title">Digital</h3>
-            <p data-i18n="landing.why.digital.body">Tugon brings the services of the barangay hall online, from requesting documents to reporting issues, without the paperwork and the long queues</p>
-          </div>
-        </li>
-        <li class="Why_Item">
-          <img class="Why_Icon" src="assets/Icons/icon-easy-setup.svg" alt="">
-          <div>
-            <h3 class="Why_Item_Title" data-i18n="landing.why.easySetup.title">Easy to set up</h3>
-            <p data-i18n="landing.why.easySetup.body">Creating an account only takes 3 steps. Enter your e-mail address and phone number, sign up using your registered Barangay ID and you are ready to go</p>
-          </div>
-        </li>
-        <li class="Why_Item">
-          <img class="Why_Icon" src="assets/Icons/icon-live-updates.svg" alt="">
-          <div>
-            <h3 class="Why_Item_Title" data-i18n="landing.why.liveUpdates.title">Live updates</h3>
-            <p data-i18n="landing.why.liveUpdates.body">Tugon keeps you updated on your requests and reports, so you always know whether they have been viewed by staff or are already solved</p>
-          </div>
-        </li>
-        <li class="Why_Item">
-          <img class="Why_Icon" src="assets/Icons/icon-anytime.svg" alt="">
-          <div>
-            <h3 class="Why_Item_Title" data-i18n="landing.why.anytime.title">Accessible anytime</h3>
-            <p data-i18n="landing.why.anytime.body">Tugon is available any time of the day on your phone or computer, so you can reach your barangay from the convenience of your own home</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- ------ SECTION 5: LATEST NEWS ---- -->
+    <!-- ------ SECTION 3: LATEST NEWS ---- -->
     <section class="Landing_News" id="news" aria-labelledby="landing-news-title">
       <h2 class="Landing_News_Title" id="landing-news-title" data-i18n="landing.news.title">Latest News</h2>
       <!-- NEWS LIST -->
@@ -187,6 +133,62 @@
           <p>You can still send document requests and reports through Tugon during the holidays. They will be processed when the office opens again.</p>
         </div>
       </div>
+    </section>
+
+    <!-- ------ SECTION 4: SERVICES ---- -->
+    <span class="Services_Anchor" id="services"></span>
+    <section class="Services">
+      <h2 class="Services_Title" data-i18n="landing.services.title">Services Offered</h2>
+      <p data-i18n="landing.services.intro">Tugon provides several services that a barangay hall can offer, but this time it’s fully digital!</p>
+      <!-- SERVICE CARDS -->
+      <div class="Services_Cards">
+        <a class="Card" id="document-request" href="pages/login.html">
+          <div class="Crop Card_Icon Icon_Document_Request"><img src="assets/Icons/icon-document-request.png" alt=""></div>
+          <h2 class="Card_Title" data-i18n="services.documentRequest.title">Document Request</h2>
+          <p class="Card_Body" data-i18n="services.documentRequest.body">Tugon provides a system to request various documents from the respective barangay</p>
+        </a>
+        <a class="Card" id="report-issues" href="pages/login.html">
+          <div class="Crop Card_Icon Icon_Report_Issues"><img src="assets/Icons/icon-report-issues.png" alt=""></div>
+          <h2 class="Card_Title" data-i18n="services.reportIssues.title">Report Issues</h2>
+          <p class="Card_Body" data-i18n="services.reportIssues.body">Tugon allows users to report issues within their barangay via ticketing system. Which tracks whether the issue has been viewed by staff or solved</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ------ SECTION 5: WHY TUGON ---- -->
+    <section class="Why" id="why" aria-labelledby="why-title">
+      <h2 class="Why_Title" id="why-title" data-i18n="landing.why.title">Why Tugon?</h2>
+      <!-- WHY LIST -->
+      <ul class="Why_List">
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-digital.svg" alt="">
+          <div>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.digital.title">Digital</h3>
+            <p data-i18n="landing.why.digital.body">Tugon brings the services of the barangay hall online, from requesting documents to reporting issues, without the paperwork and the long queues</p>
+          </div>
+        </li>
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-easy-setup.svg" alt="">
+          <div>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.easySetup.title">Easy to set up</h3>
+            <p data-i18n="landing.why.easySetup.body">Creating an account only takes 3 steps. Enter your e-mail address and phone number, sign up using your registered Barangay ID and you are ready to go</p>
+          </div>
+        </li>
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-live-updates.svg" alt="">
+          <div>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.liveUpdates.title">Live updates</h3>
+            <p data-i18n="landing.why.liveUpdates.body">Tugon keeps you updated on your requests and reports, so you always know whether they have been viewed by staff or are already solved</p>
+          </div>
+        </li>
+        <li class="Why_Item">
+          <img class="Why_Icon" src="assets/Icons/icon-anytime.svg" alt="">
+          <div>
+            <h3 class="Why_Item_Title" data-i18n="landing.why.anytime.title">Accessible anytime</h3>
+            <p data-i18n="landing.why.anytime.body">Tugon is available any time of the day on your phone or computer, so you can reach your barangay from the convenience of your own home</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- ------ SECTION 6: SIGN-UP ---- -->
@@ -236,7 +238,7 @@
     <div class="Footer_Brand">
       <!-- Footer logo link -->
       <a class="Footer_Logo_Link" href="#top">
-        <img class="Footer_Logo" src="assets/Logo/tugon-logo.svg" alt="Tugon – Barangay Manuyo Tres Online Service Desk" data-i18n-alt="common.footer.logoAlt">
+        <img class="Footer_Logo" src="assets/Logo/tugon-logo-footer.svg" alt="Tugon" data-i18n-alt="common.footer.logoAlt">
       </a>
     </div>
     <!-- FOOTER LINKS -->
@@ -246,15 +248,15 @@
         <a href="#" data-i18n="common.footer.contactUs">Contact Us</a>
       </div>
       <div class="Footer_Column Footer_Column_Pages">
-        <a href="#" data-i18n="common.footer.documentRequest">Document Request</a>
-        <a href="#" data-i18n="common.footer.services">Services</a>
-        <a href="#" data-i18n="common.footer.reportIssues">Report Issues</a>
+        <a href="#services" data-i18n="common.footer.documentRequest">Document Request</a>
+        <a href="#services" data-i18n="common.footer.services">Services</a>
+        <a href="#services" data-i18n="common.footer.reportIssues">Report Issues</a>
         <a href="pages/news_page.html" data-i18n="common.footer.news">News</a>
       </div>
       <!-- SOCIALS -->
-      <div class="Footer_Column Footer_Socials">
-        <a class="Social" href="#"><img src="assets/Icons/icon-facebook.svg" alt=""><span data-i18n="common.footer.facebook">Facebook</span></a>
-        <a class="Social" href="#"><img src="assets/Icons/icon-instagram.svg" alt=""><span data-i18n="common.footer.instagram">Instagram</span></a>
+      <div class="Footer_Column">
+        <a class="Social" href="https://www.facebook.com/share/1FbYhHv3DY/" target="_blank" rel="noopener"><img src="assets/Icons/icon-facebook.svg" alt=""><span data-i18n="common.footer.facebook">Facebook</span></a>
+        <a class="Social" href="https://www.instagram.com/tugonbrgy3?knvt=ZW85ZG5uYXJvNnk2" target="_blank" rel="noopener"><img src="assets/Icons/icon-instagram.svg" alt=""><span data-i18n="common.footer.instagram">Instagram</span></a>
         <a class="Social" href="mailto:tugonPH@gov.ph"><img src="assets/Icons/icon-mail.svg" alt=""><span data-i18n="common.footer.email">tugon@gov.ph</span></a>
         <a class="Social" href="tel:+639535795425"><img src="assets/Icons/icon-phone.svg" alt=""><span data-i18n="common.footer.phone">+6395-3579-5425</span></a>
       </div>

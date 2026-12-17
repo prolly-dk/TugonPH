@@ -27,8 +27,7 @@
   cursor: pointer;
 }
 .Doc_Picker_Select:invalid { font-weight: 500; color: var(--light-grey); }
-.Doc_Picker_Select option { font-size: inherit; font-weight: 500; color: var(--black); }
-.Doc_Picker_Select:hover { box-shadow: 0 0.5rem 1.5rem rgba(12, 25, 102, 0.25); }
+.Doc_Picker:hover .Doc_Picker_Select { box-shadow: 0 0.5rem 1.5rem rgba(12, 25, 102, 0.25); }
 .Doc_Picker_Select:focus-visible { outline: 0.1875rem solid var(--main-yellow); outline-offset: 0.25rem; }
 
 /* DROPDOWN ARROW */
@@ -46,7 +45,12 @@
   transform: translateY(-50%);
   pointer-events: none;
 }
-.Doc_Picker_Arrow img { width: 1.5rem; height: 1.5rem; }
+.Doc_Picker_Arrow img { width: 1.5rem; height: 1.5rem; transition: transform 0.2s; }
+.Doc_Picker:has(.Select_List:not([hidden])) .Doc_Picker_Arrow img { transform: rotate(180deg); }
+/* DROPDOWN LIST */
+.Doc_Picker .Select_List { border-width: 0.1875rem 0; border-radius: 0.9375rem; }
+.Doc_Picker .Select_Item { min-height: 4.375rem; padding-inline: 1.875rem; font-size: var(--text-header); }
+.Doc_Picker .Select_Item_Chosen { font-weight: 700; }
 
 /* HINT BOX */
 .Docs_Hint {
@@ -233,6 +237,62 @@
   resize: vertical;
 }
 .Field_Input:focus-visible { outline: 0.1875rem solid rgba(0, 56, 168, 0.3); outline-offset: 0; border-color: var(--dark-blue); }
+
+/* DROPDOWN */
+.Select_Wrap { position: relative; }
+.Select_Wrap::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1.125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-right: 0.1875rem solid var(--main-blue);
+  border-bottom: 0.1875rem solid var(--main-blue);
+  transform: translateY(-70%) rotate(45deg);
+  transition: transform 0.2s;
+  pointer-events: none;
+}
+.Field_Select {
+  padding-right: 3rem;
+  font-weight: 500;
+  color: var(--dark-blue);
+  appearance: none;
+  cursor: pointer;
+}
+.Field_Select:invalid { color: var(--light-grey); }
+.Select_Wrap:has(.Select_List:not([hidden]))::after { transform: translateY(-30%) rotate(-135deg); }
+
+/* DROPDOWN LIST */
+.Select_Ready { cursor: pointer; }
+.Select_Ready select { pointer-events: none; }
+.Select_List {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 5;
+  width: 100%;
+  border: 0.125rem solid var(--main-blue);
+  border-radius: 0.625rem;
+  background: var(--main-white);
+  box-shadow: 0 0.5rem 1.5rem rgba(12, 25, 102, 0.25);
+  overflow: hidden;
+}
+.Select_List[hidden] { display: none; }
+.Select_Item {
+  display: flex;
+  align-items: center;
+  min-height: 3.125rem;
+  padding: 0.375rem 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--dark-blue);
+  text-align: left;
+}
+.Select_Item + .Select_Item { border-top: 0.0625rem solid rgba(12, 25, 102, 0.12); }
+.Select_Item:hover { background: rgba(0, 56, 168, 0.08); }
+.Select_Item_Chosen,
+.Select_Item_Chosen:hover { background: var(--main-blue); color: var(--main-white); }
 
 /* ACTIONS */
 .Form_Actions {
@@ -432,6 +492,7 @@ body:has(.Fee_Panel:popover-open) { overflow: hidden; }
   }
   .Doc_Picker_Arrow { right: 0.875rem; width: 1.875rem; height: 1.875rem; }
   .Doc_Picker_Arrow img { width: 1.25rem; height: 1.25rem; }
+  .Doc_Picker .Select_Item { min-height: 3.5rem; padding-inline: 1.25rem; font-size: var(--text-body); }
   .Docs_Hint { margin-top: 1.875rem; padding: 2.5rem 1.25rem; }
 
   .Doc_Form { margin-top: 2.5rem; gap: 1.25rem; }
@@ -455,5 +516,7 @@ body:has(.Fee_Panel:popover-open) { overflow: hidden; }
   .Fee_Panel,
   .Fee_Panel::backdrop,
   .Choice,
+  .Select_Wrap::after,
+  .Doc_Picker_Arrow img,
   .Requirement_File::file-selector-button { transition: none; }
 }

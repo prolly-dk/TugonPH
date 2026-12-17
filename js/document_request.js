@@ -1,8 +1,9 @@
 import { sendRequirements } from './api.js';
-import { startSignedInPage, showPage, onSubmit } from './common.js';
+import { startSignedInPage, showPage, onSubmit, makeDropdown } from './common.js';
 
 // ------ SECTION 1: PAGE START ----
 await startSignedInPage();
+makeDropdown(document.querySelector('.Doc_Picker_Select'));
 showPage();
 
 // ------ SECTION 2: DOCUMENT FORMS ----
