@@ -149,11 +149,6 @@
     "forgotPassword": "Forgot Password?",
     "submit": "Log In",
     "createAccount": "Create Account",
-    "disabled": {
-      "pageTitle": "Account Disabled – Tugon",
-      "subtitle": "Account Disabled",
-      "body": "This account has been disabled, so you can't log in with it. If you think this is a mistake, please go to the barangay hall."
-    },
     "errors": {
       "invalid": "Incorrect e-mail, phone number or password",
       "unauthorized": "Please Log In to continue"

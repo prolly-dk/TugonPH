@@ -149,11 +149,6 @@
     "forgotPassword": "Nalimutan ang Password?",
     "submit": "Log In",
     "createAccount": "Gumawa ng Account",
-    "disabled": {
-      "pageTitle": "",
-      "subtitle": "",
-      "body": ""
-    },
     "errors": {
       "invalid": "Maling E-mail o Password. Pakisubukang muli",
       "unauthorized": "Mag Log In upang makapagpatuloy"
